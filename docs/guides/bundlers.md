@@ -2,7 +2,7 @@
 title: Bundlers
 section: how-to
 order: 10
-description: Use the card with Vite or webpack: import the element once, in code that runs in the browser, and build with nothing more to configure.
+description: "Use the card with Vite or webpack: import the element once, in code that runs in the browser, and build with nothing more to configure."
 ---
 
 A bundler resolves everything from `node_modules`. Import `@johnmorrisdotca/fuda-cards/element` (and `/collection-element` for the collection) once, anywhere that runs in the browser. The package marks its element files as having side effects, so a bundler keeps the import even though nothing is used from it. Both examples are built by `pnpm test:usage` from the package as npm packs it, and the page they make is opened.
