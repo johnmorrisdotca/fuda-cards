@@ -185,7 +185,7 @@ Set `thickness` in millimetres or pick a `material`. The default, `DEFAULT_CARD_
 
 ## Materials and stacks
 
-`material="<id>"` gives a card the thickness and edge colour of a material, each thickness read from a maker or a standard and cited: card stock at 11, 13 and 16 pt, plastic bank-size and PVC playing cards, thick trading cards from 35 to 180 pt, a 175 pt booklet card, and aluminium, stainless steel, brass, copper and titanium. `thickness` still overrides it. For a patch or relic card, use the thickness measured on the card itself. The materials table also gives the dimensions of a grading holder for display. [Card materials and stacks](docs/materials.md)
+`material="<id>"` gives a card the thickness and edge colour of a material, each thickness read from a maker or a standard and cited: card stock at 11, 13 and 16 pt, plastic bank-size and PVC playing cards, thick trading cards from 35 to 180 pt, a 175 pt booklet card, and aluminium, stainless steel, brass, copper and titanium. `thickness` still overrides it. [docs/materials.md](docs/materials.md) lists every material, its thickness, its source and what the source says, and what was left out because it could not be sourced (a patch or relic card, for one).
 
 `stack="52"` draws that many cards as a stack whose height is the count times a card's thickness (52 cards of the black-core playing-card stock are 16.9 mm). The count is free, 1 to 1000; the Card Studio has presets with a source (52 playing cards, 52 and two jokers, a 60-card Pokémon deck, a booster pack of 10). Turn the card to see the stack's edge, with a line for each card in the material's colour.
 
@@ -440,7 +440,7 @@ Open work includes API and scanned-card importers, collection filters, live Hako
 |---|---|
 | [Getting started](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/getting-started.md) | A first card, a stack, a worn card and a collection |
 | [The card element](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/card-element.md) | Attributes, properties, CSS variables and narrow vintage formats |
-| [Materials and stacks](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/materials-and-stacks.md) | Thickness, seventeen sourced materials, grading holders and stacks |
+| [Materials and stacks](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/materials-and-stacks.md) | Thickness, seventeen sourced materials, stacks |
 | [Wear](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/wear.md) | Presets, the seed, wear as data |
 | [Motion and rotation](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/motion-and-spin.md) | Pan, autoplay, spin, driving the turn |
 | [Collections](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/collections.md) | The element, the input, kinds, ten displays |

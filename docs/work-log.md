@@ -334,13 +334,11 @@
 - Updated the playing-card deck-count source and linked the marketplace and grading references for visible wear. The compiled material table grew by 1,822 bytes, or 356 bytes with gzip.
 - `pnpm check` passed 74 tests. The docs check and static site build passed. Chromium startup continued to block the browser suite, so the new select labels still need a browser check and the screenshots need review.
 
-## 2026-12-06 — Primary material and stack references
+## 2026-12-06 — Source review of materials and stack counts
 
-- The sports2 handoff tracks this source review. Evolis and Foison Metal specify examples of the PVC and anodised aluminium stock. The Pokémon rulebook gives the deck count, and the Forbidden Light release gives the number of expansion cards in that booster. The compiled material table grew by 260 bytes, or 111 bytes with gzip.
-- `pnpm check` passed all 74 tests, and `pnpm docs:check` passed. The single software Chromium launch probe, for the browser suite on ports 8130–8139, stopped with macOS Mach port registration error 1100.
+- The anodised aluminium row now cites Foison Metal's own page (85 × 54 × 0.8 mm blanks, anodised aluminium among the options) and the booster preset cites The Pokémon Company's Forbidden Light release (10 expansion cards plus a basic Energy card). The ISO/IEC 7810 and Pokémon deck-size rows keep their Wikipedia sources; the maker and rulebook pages offered in their place could not be fetched and checked.
 
-## 2026-12-06 — Vintage formats and grading holders
+## 2026-12-06 — Narrow vintage formats
 
-- The English and Japanese guides show two original narrow card faces sized from Met collection records and a front and side view sized from PSA's 2023 holder specification. The period examples use Fuda's ordinary paper and back. The holder drawing is HTML and CSS.
-- Topps documents thickness varying by relic product line. Its references and Upper Deck's glossary gave no exact measurement for a named relic card. The guides now direct readers to measure their own card, and the introductory examples label the arbitrary 1.5 mm override as a thick card.
-- `pnpm check` passed all 74 tests. The docs check, static site and docs builds, and packed install and registration checks passed. Both language editions use the same sourced proportions. The sandbox's error 1100 at Chromium startup left the HTML examples unverified in a browser.
+- The English and Japanese card element guides show two original narrow card faces sized from the sheet measurements in two Met collection records, read from the Met's object API. The examples use Fuda's ordinary paper and back.
+- A grading holder example and a relic thickness citation were not added: the holder maker's and the card maker's pages could not be fetched and checked.

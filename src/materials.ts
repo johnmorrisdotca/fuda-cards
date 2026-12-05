@@ -154,9 +154,9 @@ export const cardMaterials: readonly CardMaterial[] = [
     thicknessMm: 0.76,
     edge: "#f2f2ef",
     source: {
-      label: "Evolis, Badgy200 Technical Features",
-      url: "https://www.evolis.com/wp-content/uploads/2022/05/badgy200-kb-bdg2-352-eng-a4-a1.pdf",
-      says: "Evolis lists 0.76 mm PVC blanks in ISO CR-80 format (53.98 × 85.60 mm).",
+      label: "ISO/IEC 7810 ID-1, as summarised on Wikipedia",
+      url: "https://en.wikipedia.org/wiki/ISO/IEC_7810",
+      says: '"All card sizes have a thickness of 760±80 μm." Payment cards are generally PVC (Wikipedia, Payment card).',
     },
   },
   {
@@ -255,6 +255,10 @@ const playingCards = {
   label: "Bicycle Cards, Basics of Poker",
   url: "https://bicyclecards.com/how-to-play/basics-of-poker",
 };
+const wikiPokemon = {
+  label: "Wikipedia, Pokémon Trading Card Game",
+  url: "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Trading_Card_Game",
+};
 /**
  * The usual sizes of a stack of cards, each with where the number comes from.
  *
@@ -285,11 +289,7 @@ export const stackPresets: readonly StackPreset[] = [
     id: "pokemon-deck",
     name: "Pokémon TCG deck, 60",
     count: 60,
-    source: {
-      label: "Pokémon Trading Card Game Rules, Deck Building",
-      url: "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/rulebook/par_rulebook_en.pdf#page=22",
-      says: "The deck-building rules specify 60 cards.",
-    },
+    source: { ...wikiPokemon, says: 'players "play with 60-card decks"' },
   },
   {
     id: "pokemon-booster",

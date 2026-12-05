@@ -15,7 +15,6 @@ Status key: [x] implemented at prototype level; [~] partial, requires further wo
 - [~] Live 3D in cards, one card at a time on one context (MODULES-55): `live-3d` module, budgets enforced, `demo/live-3d.html` (headless Chromium in software only; no real GPU, phone or Safari yet).
 - [~] The live 3D demo puts Uchusen Rockets in framed cards and a binder. The Hako Devices demo entries still use still drawings. Interactive device integration and real-device testing remain open.
 - [~] Period designs. The card element guide shows original narrow faces sized from two documented baseball cards. More periods, dedicated backs, metadata layouts and finishes remain open.
-- [~] Grading holders. The materials guide shows a front and side display using one grader's published exterior dimensions. A reusable 3D holder is still open. Relic card thickness is supplied by the caller.
 - [ ] Configurable visual presentation, card dimensions, colour and finishes; keyboard, touch and reduced-motion support.
 
 ## Collection display modes

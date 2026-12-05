@@ -11,7 +11,7 @@ Use `material="<id>"` to set the thickness and the edge colour. `thickness` in m
 | `paper-250` | Card stock, 250 gsm (11 pt) | 0.28 | [Qin Printing, Custom Playing Card Printing](https://www.qinprinting.com/poker-card-printing/) | Premium Cardstock, 250gsm, 0.28mm, 11pt |
 | `paper-310-black-core` | Playing-card stock, black core, 310 gsm (13 pt) | 0.325 | [Qin Printing, Custom Playing Card Printing](https://www.qinprinting.com/poker-card-printing/) | Black Core Paper, 310gsm, 0.325mm, 13pt |
 | `paper-350` | Heavy card stock, 350 gsm (16 pt) | 0.405 | [Qin Printing, Custom Playing Card Printing](https://www.qinprinting.com/poker-card-printing/) | Premium Cardstock, 350gsm, 0.405mm, 16pt |
-| `plastic-id1` | Plastic bank-size card (ID-1, PVC) | 0.76 | [Evolis, Badgy200 Technical Features](https://www.evolis.com/wp-content/uploads/2022/05/badgy200-kb-bdg2-352-eng-a4-a1.pdf) | Evolis lists 0.76 mm PVC blanks in ISO CR-80 format (53.98 × 85.60 mm). |
+| `plastic-id1` | Plastic bank-size card (ID-1, PVC) | 0.76 | [ISO/IEC 7810 ID-1, as summarised on Wikipedia](https://en.wikipedia.org/wiki/ISO/IEC_7810) | "All card sizes have a thickness of 760±80 μm." Payment cards are generally PVC (Wikipedia, Payment card). |
 | `plastic-pvc-0.31` | Matte PVC playing-card stock | 0.31 | [Kuo Kau Paper Products, Custom Plastic Poker Cards](https://www.kkplayingcard.com/en/product-713063/Custom-Plastic-Playing-Cards-with-P107-Poker-Size-Plastic-Box-Chocolate-Brand-Promotional-Tool-CPA027P107-A-CPA031P107-A.html) | White matte PVC, 0.31 mm. |
 | `card-35pt` | Thick trading card, 35 pt | 0.889 | [Ultra PRO, 35PT ONE-TOUCH Magnetic Holder](https://ultrapro.com/products/35pt-uv-one-touch-magnetic-holders-5ct) | holds standard cards (2-1/2" x 3-1/2") up to 35pt in thickness |
 | `card-55pt` | Thick trading card, 55 pt | 1.397 | [Ultra PRO, 55PT ONE-TOUCH Magnetic Holder](https://ultrapro.com/products/55pt-uv-one-touch-magnetic-holder) | holds standard cards (2-1/2" x 3-1/2") up to 55pt in thickness |
@@ -30,16 +30,12 @@ How to read the table:
 
 - The three paper stocks are a card printer's published calipers for playing-card and card stock. A real deck varies by maker and finish.
 - The thick trading cards by point size (`card-35pt` to `card-180pt`) take the largest thickness Ultra PRO says its holder for that size holds ("up to"). A card sold as a given point size is at most that thick. A holder's limit is the maker's own number for a card of that size; it is not a measurement of one particular card.
-- `plastic-id1` uses the thickness of Evolis's 0.76 mm PVC blanks in the bank-card format. The PVC playing-card option has its own maker specification of 0.31 mm.
+- `plastic-id1` is the bank-card standard, 760 ± 80 µm. The PVC playing-card option has its own maker specification of 0.31 mm.
 - The metal presets select one maker-listed thickness for each material. To use another thickness with the same edge colour, set `thickness` alongside `material`.
 
+Patch or relic cards and graded-card slabs need a reliable measurement for the item itself before they can be added.
+
 A 52-card stack of 250 gsm stock at 0.28 mm is about 14.6 mm high. The same stack in the default 0.325 mm black-core stock is 16.9 mm high.
-
-## Relic cards and grading holders
-
-Relic cards can contain jersey swatches, patches or other memorabilia. Topps gives a range that varies by product line. Measure the individual card in millimetres and pass that value to `thickness`. [Topps, Protecting Your Trading Card Collection](https://ripped.topps.com/protecting-trading-card-collection-guide/)
-
-PSA's 2023 thinner holder for 25–40 pt cards measures 3.16 × 5.32 × 0.27 inches on the outside (width × height × depth). The holder houses a 2.5 × 3.5 inch card. The [materials guide](guides/materials-and-stacks.md#show-a-card-in-a-grading-holder) uses those dimensions to display the face and edge of a generic holder. [PSA, Thinner Card Holder for Thicker Cards](https://www.psacard.com/articles/articleview/10838)
 
 ## Stacks
 
@@ -49,7 +45,7 @@ PSA's 2023 thinner holder for 25–40 pt cards measures 3.16 × 5.32 × 0.27 inc
 |---|---|---|---|---|
 | `deck-52` | Playing cards, 52 | 52 | [Bicycle Cards, Basics of Poker](https://bicyclecards.com/how-to-play/basics-of-poker) | Standard poker pack. |
 | `deck-54` | Playing cards with two jokers, 54 | 54 | [Bicycle Cards, Basics of Poker](https://bicyclecards.com/how-to-play/basics-of-poker) | Standard 52-card pack with two additional jokers. |
-| `pokemon-deck` | Pokémon TCG deck, 60 | 60 | [Pokémon Trading Card Game Rules, Deck Building](https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/rulebook/par_rulebook_en.pdf#page=22) | The deck-building rules specify 60 cards. |
+| `pokemon-deck` | Pokémon TCG deck, 60 | 60 | [Wikipedia, Pokémon Trading Card Game](https://en.wikipedia.org/wiki/Pok%C3%A9mon_Trading_Card_Game) | players "play with 60-card decks" |
 | `pokemon-booster` | Booster pack, about 10 | 10 | [The Pokémon Company, Sun & Moon—Forbidden Light release](https://press.pokemon.com/en/releases/LATEST-EXPANSION-OF-THE-POKEMON-TRADING-CARD-GAME-SUN-MOONFORBIDDEN-LI) | A booster from this expansion has 10 expansion cards plus a Basic Energy card. The preset counts the expansion cards. |
 
 How a stack is drawn (one 3D context, no loop):

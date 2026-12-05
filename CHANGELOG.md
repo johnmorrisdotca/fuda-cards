@@ -1,12 +1,8 @@
 # Changelog
 
-## Unreleased
-
-- Cited primary sources for ID-1 PVC and anodised aluminium thicknesses and Pokémon deck and booster counts.
-- Added English and Japanese examples for narrow vintage card proportions and a grading holder, with source measurements and guidance for relic cards.
-
 ## 0.12.0 - 2026-12-06
 
+- Docs: English and Japanese examples for narrow vintage card proportions, sized from two public-domain Met collection records. The anodised aluminium and Pokémon booster rows cite the makers' own pages.
 - Fixed: the collection element's TypeScript setter accepts input records with optional ids and objects with a `cards` array. The parser rejects missing array entries with the offending position.
 - Tests: check the card options against the element's watched attributes and import both individual element entries and their combined registration from the packed package. Demo and usage checks use the shared browser launcher.
 - Updated the collection and upgrade guides, corrected the Builder link and added a complete typed live 3D example in English and Japanese.
