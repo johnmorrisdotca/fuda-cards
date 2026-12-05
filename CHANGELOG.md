@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: the collection element's TypeScript setter accepts input records with optional ids and objects with a `cards` array. The parser rejects missing array entries with the offending position.
+
 ## 0.11.0 - 2026-11-17
 
 - Fixed: **the back of a turned card stays the back.** While the back faces the reader the front is not drawn, and the shadow that flattened the card is off, so the front's letters cannot paint through.

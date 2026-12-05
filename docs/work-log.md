@@ -311,3 +311,9 @@
 - Changed: README rewritten into sections; added `docs/guides/` (13 guides) and `docs/guides/ja/` (their Japanese twins), `docs/API.md` (generated), `docs/images/` (24 pictures from `pnpm screenshots:readme`), `demo/builder.html`, `scripts/docs.mjs`, `scripts/check-readme-examples.mjs`, `scripts/readme-pictures.mjs` and `.github/workflows/docs.yml`. No source change and no version taken; the changelog line is under Unreleased.
 - Checks: `pnpm test:readme` (every example, in Node and in headless Chromium in software), `pnpm docs:check`, `pnpm check`.
 - Not done: the pictures were taken in headless Chromium only; the README's Licence section says no licence file exists, which is John's to decide.
+
+## 2026-12-06 — Collection input
+
+- The `gpt/gaps` branch starts at `3e9f2d0`. The lane handoff records the audit, scope and local commits.
+- The collection element now types the formats it already accepts from callers. A sparse array produces the same numbered validation error as an explicit missing entry.
+- `pnpm check` passed all 73 tests and `pnpm docs:check` passed. The browser suite on ports 8130–8139 could not start Chromium because macOS denied Mach port registration (error 1100).

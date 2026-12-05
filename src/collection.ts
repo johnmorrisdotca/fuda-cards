@@ -93,6 +93,18 @@ export interface CollectionCard {
   metadata?: CollectionMetadata;
 }
 /**
+ * A card supplied by a caller. The parser uses the item's position when its id is omitted.
+ *
+ * @example
+ * ```ts
+ * import { parseCollection, type CollectionCardInput } from "@johnmorrisdotca/fuda-cards/collection";
+ *
+ * const card: CollectionCardInput = { name: "Explorer One", image: "front.jpg" };
+ * console.log(parseCollection([card])[0].id); // 0
+ * ```
+ */
+export type CollectionCardInput = Omit<CollectionCard, "id"> & { id?: string };
+/**
  * Whether an item is a card: anything that does not say it is an object. Only a card turns, has a back and lands turned over.
  *
  * @param card - The item, or anything with its `kind`.
@@ -163,7 +175,7 @@ export function parseCollection(input: unknown): CollectionCard[] {
       : input;
   if (!Array.isArray(value)) throw new Error("Collection must be an array or an object containing a cards array.");
   const ids = new Set<string>();
-  return value.map((item: unknown, i: number) => {
+  return Array.from(value, (item: unknown, i: number) => {
     if (!item || typeof item !== "object") throw new Error(`Card ${i + 1} must be an object.`);
     const c = item as Record<string, unknown>;
     if (typeof c.name !== "string" || !c.name.trim() || typeof c.image !== "string" || !c.image.trim())

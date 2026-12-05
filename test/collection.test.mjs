@@ -22,6 +22,9 @@ test("normalizes card input and retains optional back", () => {
 test("rejects malformed cards and duplicate ids", () => {
   assert.throws(() => parseCollection({}), /array/);
   assert.throws(() => parseCollection([{ name: "Card" }]), /image/);
+  const sparse = [{ name: "Card", image: "front.jpg" }];
+  sparse.length = 2;
+  assert.throws(() => parseCollection({ cards: sparse }), /Card 2 must be an object/);
   assert.throws(
     () =>
       parseCollection([

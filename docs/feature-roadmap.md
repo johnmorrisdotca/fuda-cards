@@ -37,7 +37,7 @@ Each needs genuine distinct presentation, responsive layout, selection and keybo
 - [ ] Preserve position and independent controls across selection, flipping, and 3D interaction.
 
 ## Collection data and users
-- [~] JSON imports and host-supplied card records, front/back images, validation, useful errors.
+- [~] JSON imports and host-supplied card records, with optional ids and reverse images. The typed collection element accepts either an array or an object with a `cards` array. Validation rejects incomplete records and missing array entries.
 - [~] Three fictional demo users: two Pokémon collectors and a retro gaming Hako collector; five published Hako SVG URLs returned successful image responses.
 - [~] Named collections saved per demo profile locally, with delete, JSON import/export, legacy import, and storage errors reported; core flows exercised in Chromium. Cross-device sync requires a chosen backend and is not implemented.
 - [~] Pokémon TCGdex set example using API-provided full-card images; verify live API behavior, missing images, source usage rules and back images.

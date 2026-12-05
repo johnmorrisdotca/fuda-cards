@@ -572,7 +572,7 @@ interface LiveScene extends Scene3D {
 
 ## `@johnmorrisdotca/fuda-cards/collection`
 
-10 values and 6 types.
+10 values and 7 types.
 
 ```js
 import { collectionKinds, collectionViewAliases, collectionViews, deckLandings, fanLayout, isCard, movePage, normalizeLanding, parseCollection, randomDrawIndex } from '@johnmorrisdotca/fuda-cards/collection';
@@ -679,6 +679,16 @@ interface CollectionCard {
 }
 ```
 
+### CollectionCardInput
+
+*type*. A card supplied by a caller. The parser uses the item's position when its id is omitted.
+
+```ts
+type CollectionCardInput = Omit<CollectionCard, "id"> & {
+    id?: string;
+};
+```
+
 ### CollectionKind
 
 *type*. What an item is. A `card` (the default, so every collection written before this field existed is still cards) is a flat, thin card with a back: it
@@ -752,8 +762,12 @@ class FudaCollection extends HTMLElement {
     private liveSetup;
     private liveOff;
     static get observedAttributes(): string[];
-    set cards(value: CollectionCard[]);
-    get cards(): CollectionCard[];
+    set cards(value: readonly CollectionCardInput[] | {
+        readonly cards: readonly CollectionCardInput[];
+    });
+    get cards(): readonly CollectionCardInput[] | {
+        readonly cards: readonly CollectionCardInput[];
+    };
     /** Live 3D: the card in focus turns in 3D on the page's one WebGL context, and every other card stays its picture. Nothing 3D loads until a card is focused. */
     set live(value: CollectionLive | null);
     get live(): CollectionLive | null;

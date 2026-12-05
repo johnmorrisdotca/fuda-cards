@@ -25,7 +25,7 @@ Import `@johnmorrisdotca/fuda-cards/collection-element` once, then set the `card
 </script>
 ```
 
-The input may be an array or an object with a `cards` array. Each item needs a `name` and an `image` URL. `id` is optional (the position is used), and must be unique. `backImage` is optional; without one the package draws its own navy back.
+Assign an array of `CollectionCardInput` records or an object with a `cards` array. Each item needs a `name` and an `image` URL. Ids must be unique, and the parser uses the item's zero-based position when `id` is omitted. Reading the property returns normalised `CollectionCard` records with ids. The deck uses a navy back when `backImage` is omitted. The inspection dialog offers a back view when a back image is supplied.
 
 ## Check a list first
 

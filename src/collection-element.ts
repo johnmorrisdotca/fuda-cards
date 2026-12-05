@@ -2,6 +2,7 @@ import { type BinderLayout, binderLayout, sideCount, spreadCount, spreadOf } fro
 import type { ChoiceHandle } from "./choice.js";
 import {
   type CollectionCard,
+  type CollectionCardInput,
   type CollectionView,
   collectionViewAliases,
   collectionViews,
@@ -49,7 +50,7 @@ export interface CollectionLive {
  *
  * const collection = document.createElement("fuda-collection") as FudaCollection;
  * collection.setAttribute("view", "binder");
- * collection.cards = [{ id: "1", name: "Explorer One", image: "one.jpg" }];
+ * collection.cards = { cards: [{ name: "Explorer One", image: "one.jpg" }] };
  * document.body.append(collection);
  * ```
  */
@@ -111,7 +112,7 @@ export class FudaCollection extends HTMLElement {
       "pockets",
     ];
   }
-  set cards(value: CollectionCard[]) {
+  set cards(value: readonly CollectionCardInput[] | { readonly cards: readonly CollectionCardInput[] }) {
     this.data = parseCollection(value);
     this.index = Math.min(this.index, Math.max(0, this.data.length - 1));
     this.flip = null;
