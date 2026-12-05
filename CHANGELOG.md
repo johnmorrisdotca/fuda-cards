@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Fixed: the collection element's TypeScript setter accepts input records with optional ids and objects with a `cards` array. The parser rejects missing array entries with the offending position.
+- Tests: check the card options against the element's watched attributes and import both individual element entries and their combined registration from the packed package. Demo and usage checks use the shared browser launcher.
 
 ## 0.11.0 - 2026-11-17
 

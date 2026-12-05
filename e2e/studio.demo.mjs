@@ -4,7 +4,22 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { expect, test } from "@playwright/test";
+import { test as base, expect } from "@playwright/test";
+import { launch, launchWebKit } from "../test/e2e/support.mjs";
+
+const test = base.extend({
+  browser: [
+    async ({ browserName }, use) => {
+      const browser = await (browserName === "webkit" ? launchWebKit() : launch());
+      try {
+        await use(browser);
+      } finally {
+        await browser.close();
+      }
+    },
+    { scope: "worker" },
+  ],
+});
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const site = join(root, "site");

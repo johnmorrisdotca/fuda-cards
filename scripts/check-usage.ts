@@ -8,7 +8,8 @@ import { createRequire } from "node:module";
 import { extname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build as esbuild } from "esbuild";
-import { type Browser, chromium, type Page } from "playwright";
+import type { Browser, Page } from "playwright";
+import { launch } from "../test/e2e/support.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const at = (...parts: string[]) => join(root, ...parts);
@@ -74,7 +75,9 @@ const serve = async (page: Page, origin: string, folder: string, prefix = ""): P
   });
 };
 
-const opened = async (browser: Browser, run: (page: Page, errors: string[]) => Promise<void>): Promise<void> => {
+let browser: Browser | undefined;
+const opened = async (run: (page: Page, errors: string[]) => Promise<void>): Promise<void> => {
+  browser ??= await launch();
   const context = await browser.newContext({ viewport: { width: 800, height: 700 }, reducedMotion: "reduce" });
   const page = await context.newPage();
   const errors: string[] = [];
@@ -152,11 +155,6 @@ const unpkgAnswer = async (pathname: string): Promise<string | null> => {
 
 const pageOf = (file: string) => readFileSync(file, "utf8");
 
-// WebGL is drawn in software, never on the machine's graphics card (the family's rule; kazoku-ui 0.9.1 exports these as `SOFTWARE_GL_ARGS`).
-const browser = await chromium.launch({
-  args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
-});
-
 await step("readme", () => {
   // The README's TypeScript and JavaScript blocks: each one is type-checked, and run unless it says `no-run` (it needs a browser).
   const folder = join(usage, "readme");
@@ -230,7 +228,7 @@ await step("typescript", () => {
 });
 
 await step("cdn-jsdelivr", async () => {
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await page.route("https://cdn.jsdelivr.net/**", async (route) => {
       const { pathname } = new URL(route.request().url());
       if (pathname !== "/npm/@johnmorrisdotca/fuda-cards/element/+esm") return route.fulfill({ status: 404, body: "" });
@@ -247,7 +245,7 @@ await step("cdn-jsdelivr", async () => {
 });
 
 await step("cdn-unpkg", async () => {
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await page.route("https://unpkg.com/**", async (route) => {
       const { pathname, searchParams } = new URL(route.request().url());
       if (!searchParams.has("module")) return route.fulfill({ status: 404, body: "" });
@@ -266,7 +264,7 @@ await step("cdn-unpkg", async () => {
 
 await step("iframe", async () => {
   if (!existsSync(at("site", "demo", "embed.html"))) throw new Error("site/ is not built: `pnpm test:usage` builds it");
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://johnmorrisdotca.github.io", at("site"), "/fuda-cards");
     await page.route("https://page.test/**", (route) =>
       route.fulfill({ body: pageOf(join(examples(""), "iframe.html")), contentType: "text/html" }),
@@ -292,7 +290,7 @@ const viteApp = async (name: string, plugins: unknown[] = []): Promise<void> => 
     base: "./",
     configFile: false,
   });
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://app.test", out);
     await page.goto("https://app.test/");
     await seesCard(page);
@@ -350,7 +348,7 @@ await step("webpack", async () => {
   if (stats.hasErrors()) throw new Error(stats.toString({ colors: false, errors: true }));
   const out = join(usage, "out", "webpack");
   writeFileSync(join(out, "index.html"), `<!doctype html><html><body><script src="main.js"></script></body></html>`);
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://app.test", out);
     await page.goto("https://app.test/");
     await seesCard(page);
@@ -383,14 +381,14 @@ await step("angular", async () => {
     minify: true,
   });
   writeFileSync(join(out, "index.html"), readFileSync(join(dir, "index.html")));
-  await opened(browser, async (page) => {
+  await opened(async (page) => {
     await serve(page, "https://app.test", out);
     await page.goto("https://app.test/");
     await seesCard(page);
   });
 });
 
-await browser.close();
+await browser?.close();
 
 // 4. The guides hold what was tested, word for word. The README points at the guide for the two it does not paste.
 const everything = only.length === 0;

@@ -42,7 +42,7 @@ test("a setting left undefined is left out, a zero is kept, and nothing is share
   assert.deepEqual(cardAttributes({}), {});
 });
 
-test("every attribute the element watches can be written from an option", () => {
+test("every attribute the element watches can be written from an option", async () => {
   const written = Object.keys(
     cardAttributes({
       title: "a",
@@ -74,7 +74,20 @@ test("every attribute the element watches can be written from an option", () => 
       pileControls: true,
     }),
   );
-  assert.equal(written.length, 27);
+  const previous = {
+    document: globalThis.document,
+    HTMLElement: globalThis.HTMLElement,
+    customElements: globalThis.customElements,
+  };
+  try {
+    globalThis.document = { createElement: () => ({}), addEventListener() {} };
+    globalThis.HTMLElement = class {};
+    globalThis.customElements = { get: () => undefined, define() {} };
+    const { FudaCard } = await import("../dist/element.js");
+    assert.deepEqual(written.sort(), [...FudaCard.observedAttributes].sort());
+  } finally {
+    Object.assign(globalThis, previous);
+  }
 });
 
 test("the looks and finishes are the ones the studio offers", () => {
@@ -86,7 +99,7 @@ test("the version in the code is the version of the package", () => {
   assert.equal(VERSION, pkg.version);
 });
 
-test("both elements are registered by one import, listed as having side effects, and the old entries stay", () => {
+test("the registration entry is marked as having side effects and the other entries stay", () => {
   assert.equal(pkg.exports["./element/define"].import, "./dist/element-define.js");
   assert.ok(pkg.sideEffects.includes("./dist/element-define.js"));
   for (const entry of ["./element", "./collection-element", "./live-3d", "./collection", "."])

@@ -1,7 +1,7 @@
 // Packs the package the way it is published (`npm pack`), installs the tarball into an empty project and uses it as somebody who installed it would: every file that
 // `exports` points at is in the tarball, the entries that run on a server (the main one, the collection helpers) are imported by name, and the elements' modules are
-// imported against a stub of the few browser globals they touch when they are evaluated. No picture and nothing from docs/ guides is in what is installed
-// except what `files` names. `pnpm test:package` builds first.
+// imported against a stub of the few browser globals they touch when they are evaluated. The combined entry is checked in a fresh process. No picture is
+// shipped. `pnpm test:package` builds first.
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -76,17 +76,25 @@ if (main.cardAttributes({ stackMessiness: 0.5, flipped: true }).flipped !== "") 
 if (collection.parseCollection([{ name: "A", image: "a" }])[0].id !== "0") throw new Error("parseCollection is off");
 if (typeof live.createLiveCards !== "function") throw new Error("createLiveCards is missing");
 // The elements extend HTMLElement and register themselves when their module is evaluated: a stub of the globals they touch is enough to evaluate them.
-const registered = [];
+const registered = new Map();
 globalThis.HTMLElement = class {};
-globalThis.customElements = { get: () => undefined, define: (name) => registered.push(name) };
+globalThis.customElements = { get: (name) => registered.get(name), define: (name, element) => registered.set(name, element) };
 globalThis.document = { createElement: () => ({ content: { cloneNode: () => ({}) }, set innerHTML(value) {} }), addEventListener() {} };
-await import(${JSON.stringify(`${pkg.name}/element`)});
-if (!registered.includes("fuda-card")) throw new Error("the card element did not register");
-console.log("ok   the entries import and work: " + Object.keys(main).length + " names in the main one, fuda-card registers");
+if (process.argv[2] === "combined") {
+  await import(${JSON.stringify(`${pkg.name}/element/define`)});
+} else {
+  const { FudaCard } = await import(${JSON.stringify(`${pkg.name}/element`)});
+  const { FudaCollection } = await import(${JSON.stringify(`${pkg.name}/collection-element`)});
+  if (registered.get("fuda-card") !== FudaCard) throw new Error("the card entry did not register FudaCard");
+  if (registered.get("fuda-collection") !== FudaCollection) throw new Error("the collection entry did not register FudaCollection");
+}
+if (!registered.has("fuda-card") || !registered.has("fuda-collection")) throw new Error("both elements must register");
+console.log("ok   " + (process.argv[2] === "combined" ? "the combined entry registers both elements" : "individual entries import and work"));
 `;
 const probeFile = join(project, "probe.mjs");
 writeFileSync(probeFile, probe);
 console.log(run(process.execPath, [probeFile], project).trim());
+console.log(run(process.execPath, [probeFile, "combined"], project).trim());
 console.log(
   `ok   ${pathToFileURL(installed).pathname.split("/").slice(-2).join("/")} ${pkg.version} is installed and used`,
 );
