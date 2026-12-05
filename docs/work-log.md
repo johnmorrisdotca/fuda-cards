@@ -323,3 +323,8 @@
 - The pack check now imports the individual and combined element entries in separate processes. The card option check compares generated attribute names to the element's watched names.
 - The Studio and usage checks now share the software-only Chromium launcher. Running just the Node, TypeScript, README script or server-rendering usage checks skips browser startup.
 - `pnpm check`, `pnpm test:package` and the four non-browser usage checks passed. The browser suite again failed at Chromium startup. A single Studio smoke test using the full Chromium executable also aborted during startup.
+
+## 2026-12-06 — Consumer documentation
+
+- Corrected the Builder URL, collection behavior, supported inputs, demo profile sizes and the 0.11 upgrade notes. Added the local collection import map and a complete typed live 3D example to the English and Japanese guides.
+- `pnpm check` passed 73 tests. `pnpm docs:check` passed with 84 type-checked and 88 executed examples. Chromium startup blocked the element suite on ports 8130–8139 and the HTML example suite on port 8123.

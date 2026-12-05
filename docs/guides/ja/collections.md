@@ -79,7 +79,7 @@ try { parseCollection([{ name: 'No picture' }]); } catch (error) { console.log((
 
 ## URLとテーマ
 
-真偽値の`address`属性を付けると、ズーム、表示、扇、着地、Animate、SpeedがページのURLに保存され（`?view=fan&fan=open&land=face-down&zoom=2`）、リンクを開くと同じ表示になります。`theme="light"`か`theme="dark"`で配色を固定でき、指定がなければ閲覧者の設定に従います。`--fuda-stage-height`は表示の高さを決め（初期値はウィンドウの高さから440 pxを引いた値で、300から620 pxの間）、操作が最初の画面に収まるようにします。
+真偽値の`address`属性を付けると、表示の種類、表示操作の設定、扇、着地、アニメーションのオン・オフと速度、バインダーの設定がURLに保存されます。たとえば、`?view=binder&binder=zip&cover=navy&sheet=black&pockets=12`を開くと、同じ設定のバインダーが表示されます。`theme="light"`か`theme="dark"`で配色を指定できます。初期設定では閲覧者の設定に従います。`--fuda-stage-height`で表示の高さを指定できます。初期値はウィンドウの高さから440 pxを引いた値で、300〜620 pxの範囲に収まります。
 
 ## コレクションでのライブ3D
 

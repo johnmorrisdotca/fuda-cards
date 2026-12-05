@@ -51,7 +51,7 @@ unpkgはパッケージのファイルをそのまま配信します。`?module`
 
 ## CDNから使うコレクションとライブ3D
 
-`<fuda-collection>`はズームバーの描画にkazoku-uiを使い、ライブ3Dは`three`を読み込みます。バンドラーなしでは、インポートマップでそれぞれの場所を指定します。
+`<fuda-collection>`はズームバーにkazoku-uiを使います。jsDelivrのバンドルにはその依存パッケージが含まれます。
 
 ```html
 <script type="importmap">
@@ -66,4 +66,21 @@ unpkgはパッケージのファイルをそのまま配信します。`?module`
 </script>
 ```
 
-1枚のカードには、このどれも必要ありません。同じモジュールをサーバーやバンドラーで読み込む方法は、[バンドラー](bundlers.md)と[フレームワーク](frameworks.md)を見てください。
+ライブ3Dを使うには、`@johnmorrisdotca/fuda-cards/live-3d`と、`createLiveCards`に渡す`three`モジュールのURLを指定します。[ライブ3D](live-3d.md)に設定方法があります。
+
+## インストールしたモジュールを自分で配信する
+
+インストール済みのパッケージを配信する場合は、コレクションをインポートする前に、両方のモジュールのURLをブラウザーに知らせます。相対インポートを解決できるように、各パッケージの`dist`ディレクトリ全体を配信してください。
+
+```html
+<script type="importmap">
+{ "imports": {
+  "@johnmorrisdotca/fuda-cards/collection-element": "/node_modules/@johnmorrisdotca/fuda-cards/dist/collection-element.js",
+  "@johnmorrisdotca/kazoku-ui/view-controls/define": "/node_modules/@johnmorrisdotca/kazoku-ui/dist/view-controls/define.js"
+} }
+</script>
+<script type="module">import '@johnmorrisdotca/fuda-cards/collection-element';</script>
+<fuda-collection view="binder"></fuda-collection>
+```
+
+ライブ3Dを使う場合は、`@johnmorrisdotca/fuda-cards/live-3d`、`@johnmorrisdotca/kazoku-ui/renderer`、`three`のモジュールもインポートマップに追加します。[ライブ3D](live-3d.md) · [バンドラー](bundlers.md) · [フレームワーク](frameworks.md)

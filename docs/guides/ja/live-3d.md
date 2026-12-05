@@ -11,26 +11,48 @@ description: 1つのWebGLコンテキストで、同時に1枚のカードだけ
 
 `three`は利用側で用意します。省略可能なピア依存（`>=0.160.0`）で、最初にフォーカスされたとき、`load`に渡した関数が読み込みます。
 
-```ts no-check
-import { createLiveCards } from '@johnmorrisdotca/fuda-cards/live-3d';
+```ts no-run
+import '@johnmorrisdotca/fuda-cards/element';
+import { type FudaCollection } from '@johnmorrisdotca/fuda-cards/collection-element';
+import '@johnmorrisdotca/fuda-cards/collection-element';
+import { createLiveCards, type LiveItem } from '@johnmorrisdotca/fuda-cards/live-3d';
 
-const live = createLiveCards({ load: () => import('three') });   // loads nothing yet
-
-const rocket = {
-  key: 'rocket:starship',                                         // cards with the same key share their pictures
-  async build({ three, assets, width, height }: any) {
+const live = createLiveCards({ load: () => import('three') });
+const block: LiveItem<typeof import('three')> = {
+  key: 'block',
+  build({ three, width, height }) {
     const scene = new three.Scene();
-    const camera = new three.PerspectiveCamera(30, width / height, 0.01, 1000);
-    const object = new three.Mesh(new three.BoxGeometry(1, 2, 1), new three.MeshNormalMaterial());
+    const camera = new three.PerspectiveCamera(30, width / height, 0.01, 100);
+    const geometry = new three.BoxGeometry(1, 2, 1);
+    const material = new three.MeshNormalMaterial();
+    const object = new three.Mesh(geometry, material);
     scene.add(object);
     camera.position.z = 5;
-    return { scene, camera, object, resize: (w: number, h: number) => { camera.aspect = w / h; camera.updateProjectionMatrix(); } };
+    return {
+      scene, camera, object,
+      resize(w, h) {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      },
+      dispose() {
+        geometry.dispose();
+        material.dispose();
+      },
+    };
   },
 };
 
-const card = document.querySelector('fuda-card') as HTMLElement;
-const off = live.add(card, rocket, { still: card.querySelector('img') as HTMLImageElement });
-// later: off() takes the card out; live.dispose() lets go of the renderer
+const card = document.querySelector<HTMLElement>('fuda-card');
+if (card) {
+  card.tabIndex = 0;
+  live.add(card, block, { still: card.querySelector('img') ?? undefined });
+}
+
+const collection = document.querySelector<FudaCollection>('fuda-collection');
+if (collection) {
+  collection.cards = [{ id: 'block', name: 'Block', image: '/cards/block.jpg' }];
+  collection.live = { cards: live, item: (card) => card.id === 'block' ? block : undefined };
+}
 ```
 
 `item.build`は、シーン、カメラ、そして`object`（縦軸のまわりで回るもの）を返します。複数のカードで共有するジオメトリ、マテリアル、テクスチャ、モデルは、すべて`assets.acquire`を通して取得してください。実体が1つだけ保たれます（[共有レンダラーのガイド](https://github.com/johnmorrisdotca/kazoku-ui/blob/main/docs/renderer.md)を参照）。
@@ -51,16 +73,7 @@ const off = live.add(card, rocket, { still: card.querySelector('img') as HTMLIma
 
 ## コレクションの中で
 
-```ts no-check
-import '@johnmorrisdotca/fuda-cards/collection-element';
-import { createLiveCards } from '@johnmorrisdotca/fuda-cards/live-3d';
-
-const live = createLiveCards({ load: () => import('three') });
-const collection = document.querySelector('fuda-collection') as HTMLElement & { live: unknown };
-collection.live = { cards: live, item: (card: { id: string }) => ({ key: card.id, build: async () => { throw new Error('make your scene here'); } }) };
-```
-
-どの表示でも、フォーカスされたカードがライブになります。
+この例では、カード枠とコレクションで1つのコントローラーを使います。静止画を子要素に持つ`<fuda-card>`か`<fuda-collection>`をページに追加し、`/cards/block.jpg`を静止画のパスに置き換えてください。`item`コールバックはIDが一致する項目のシーンを返します。ほかの項目は元の画像を表示します。ビューアーをページから取り外すときは`live.dispose()`を呼び出します。
 
 ## ルール
 

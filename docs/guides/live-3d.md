@@ -11,26 +11,48 @@ A shelf of fifty cards cannot each hold a WebGL context: every card live was mea
 
 `three` is yours: an optional peer dependency (`>=0.160.0`), loaded by the function you give as `load` at the first focus.
 
-```ts no-check
-import { createLiveCards } from '@johnmorrisdotca/fuda-cards/live-3d';
+```ts no-run
+import '@johnmorrisdotca/fuda-cards/element';
+import { type FudaCollection } from '@johnmorrisdotca/fuda-cards/collection-element';
+import '@johnmorrisdotca/fuda-cards/collection-element';
+import { createLiveCards, type LiveItem } from '@johnmorrisdotca/fuda-cards/live-3d';
 
-const live = createLiveCards({ load: () => import('three') });   // loads nothing yet
-
-const rocket = {
-  key: 'rocket:starship',                                         // cards with the same key share their pictures
-  async build({ three, assets, width, height }: any) {
+const live = createLiveCards({ load: () => import('three') });
+const block: LiveItem<typeof import('three')> = {
+  key: 'block',
+  build({ three, width, height }) {
     const scene = new three.Scene();
-    const camera = new three.PerspectiveCamera(30, width / height, 0.01, 1000);
-    const object = new three.Mesh(new three.BoxGeometry(1, 2, 1), new three.MeshNormalMaterial());
+    const camera = new three.PerspectiveCamera(30, width / height, 0.01, 100);
+    const geometry = new three.BoxGeometry(1, 2, 1);
+    const material = new three.MeshNormalMaterial();
+    const object = new three.Mesh(geometry, material);
     scene.add(object);
     camera.position.z = 5;
-    return { scene, camera, object, resize: (w: number, h: number) => { camera.aspect = w / h; camera.updateProjectionMatrix(); } };
+    return {
+      scene, camera, object,
+      resize(w, h) {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      },
+      dispose() {
+        geometry.dispose();
+        material.dispose();
+      },
+    };
   },
 };
 
-const card = document.querySelector('fuda-card') as HTMLElement;
-const off = live.add(card, rocket, { still: card.querySelector('img') as HTMLImageElement });
-// later: off() takes the card out; live.dispose() lets go of the renderer
+const card = document.querySelector<HTMLElement>('fuda-card');
+if (card) {
+  card.tabIndex = 0;
+  live.add(card, block, { still: card.querySelector('img') ?? undefined });
+}
+
+const collection = document.querySelector<FudaCollection>('fuda-collection');
+if (collection) {
+  collection.cards = [{ id: 'block', name: 'Block', image: '/cards/block.jpg' }];
+  collection.live = { cards: live, item: (card) => card.id === 'block' ? block : undefined };
+}
 ```
 
 `item.build` returns a scene, a camera and `object`, the thing that turns about its upright axis. Take every geometry, material, texture and model through `assets.acquire` when several cards share them, so one copy is kept ([the shared renderer's guide](https://github.com/johnmorrisdotca/kazoku-ui/blob/main/docs/renderer.md) explains it).
@@ -51,16 +73,7 @@ Options: `turnSeconds` (12 seconds for a turn; 0 does not turn it), `dwellMs` (1
 
 ## In a collection
 
-```ts no-check
-import '@johnmorrisdotca/fuda-cards/collection-element';
-import { createLiveCards } from '@johnmorrisdotca/fuda-cards/live-3d';
-
-const live = createLiveCards({ load: () => import('three') });
-const collection = document.querySelector('fuda-collection') as HTMLElement & { live: unknown };
-collection.live = { cards: live, item: (card: { id: string }) => ({ key: card.id, build: async () => { throw new Error('make your scene here'); } }) };
-```
-
-Every display then goes live on the card in focus.
+The example uses one controller for a framed card and a collection. Add a `<fuda-card>` with a slotted still image or a `<fuda-collection>` to your page and replace `/cards/block.jpg` with the path to your poster. The `item` callback returns the scene for the matching id. Other items keep their pictures. Call `live.dispose()` when removing the viewer from the page.
 
 ## The rules
 

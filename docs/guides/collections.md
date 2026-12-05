@@ -79,7 +79,7 @@ try { parseCollection([{ name: 'No picture' }]); } catch (error) { console.log((
 
 ## The address and theme
 
-Add the boolean `address` attribute and the zoom, the display, the fan, the landing, Animate and Speed are kept in the page address (`?view=fan&fan=open&land=face-down&zoom=2`), so a link opens the same view. `theme="light"` or `theme="dark"` fixes the colours; without it they follow the reader. `--fuda-stage-height` sets the height of the view (default: the window less 440 px, between 300 and 620 px) so the controls stay on the first screen.
+Add the boolean `address` attribute to keep the display, view controls, fan, landing, Animate, Speed and binder options in the link. For example, `?view=binder&binder=zip&cover=navy&sheet=black&pockets=12` opens the same binder. `theme="light"` or `theme="dark"` sets the colours explicitly. By default they follow the reader's preference. `--fuda-stage-height` sets the view height, which defaults to the window height minus 440 px within a range of 300 to 620 px.
 
 ## Live 3D in a collection
 

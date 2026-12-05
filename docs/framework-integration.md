@@ -1,6 +1,6 @@
 # Framework integration
 
-Build with `pnpm build`, then install or link the package in the host application. The package is not published yet. Import each element's registration entry once in browser code. `cards` is a JavaScript **property**, not an HTML attribute: assign an array of `{ id, name, image, backImage? }` objects. Image URLs are supplied by the host. Equivalent integrations were bundled and exercised in Chromium using React 19, Angular 19, Vue 3 and Svelte 4; check your framework version and server-rendering setup.
+Install `@johnmorrisdotca/fuda-cards` in the host application. Import the element's registration entry once in browser code. Assign the collection to its JavaScript `cards` property. The [frameworks guide](guides/frameworks.md) covers the current built examples and server rendering.
 
 ## Plain HTML
 

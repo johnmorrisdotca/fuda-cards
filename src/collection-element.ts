@@ -29,7 +29,7 @@ import type { ZoomView } from "./zoom.js";
  * import type { CollectionLive } from "@johnmorrisdotca/fuda-cards/collection-element";
  * import { createLiveCards } from "@johnmorrisdotca/fuda-cards/live-3d";
  *
- * const live: CollectionLive = { cards: createLiveCards({ load: () => import("three") }) as never, item: () => undefined };
+ * const live: CollectionLive = { cards: createLiveCards({ load: () => import("three") }), item: () => undefined };
  * console.log(typeof live.item);
  * ```
  */

@@ -6,24 +6,7 @@ Why it exists: every card live was measured at 41 WebGL contexts (16 alive, the 
 
 ## Use
 
-```js
-import { createLiveCards } from '@johnmorrisdotca/fuda-cards/live-3d';
-
-const live = createLiveCards({ load: () => import('three') }); // loads nothing yet
-
-const rocket = {
-  key: 'rocket:starship',                          // cards with the same key share their pictures
-  async build({ three, assets, width, height }) {
-    const gltf = await assets.acquire('glb:starship', () => new GLTFLoader().loadAsync(url), (loading) => loading.then((g) => disposeDeep(g.scene)));
-    const object = gltf.scene.clone(true);         // shares the geometry and the materials
-    const scene = new three.Scene(); scene.add(object /* and lights */);
-    const camera = new three.PerspectiveCamera(30, width / height, 0.01, 1000);
-    return { scene, camera, object, resize: (w, h) => { camera.aspect = w / h; camera.updateProjectionMatrix(); } };
-  },
-};
-
-const off = live.add(card, rocket, { still: card.querySelector('img') });
-```
+The live 3D guide shows a complete scene, a single card and a collection. The rocket demo shows how to share loaded models. [Live 3D guide](guides/live-3d.md) · [Rocket demo source](../demo/live-3d.js)
 
 - `add(card, item, { still })` works on a `<fuda-card>` or any element with a size, and gives back the function that takes it off. `still` is a picture the card already has: with one, the card costs no 3D code until it is in focus. Without one, the renderer makes its picture when the card comes within `lookAheadPx` of the view, one at a time.
 - `item.build` is a kazoku-ui item plus `object`, what turns about its upright axis. Take every geometry, material, texture and model through `assets.acquire`.

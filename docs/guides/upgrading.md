@@ -2,10 +2,15 @@
 title: Upgrading
 section: upgrading
 order: 13
-description: What changed in each version that you must act on, from 0.1 to 0.10, and what still works from earlier versions.
+description: What changed from 0.1 to 0.11 and how to keep settings from earlier versions.
 ---
 
 The package is in early development (0.x), and each minor release can add to the interface. This page lists only what asks something of you. The complete record, dated, is in the [changelog](../../CHANGELOG.md).
+
+## To 0.11
+
+- The default card thickness is 0.325 mm, previously 0.3 mm. Set `thickness="0.3"` to keep the old thickness. A 52-card stack that uses the default is now 16.9 mm high.
+- `@johnmorrisdotca/kazoku-ui` is now `^0.12.0`. Update the kazoku-ui URL if your import map pins an earlier version. See [HTML and CDN](html-and-cdn.md).
 
 ## To 0.10
 

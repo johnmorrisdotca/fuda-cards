@@ -4,15 +4,15 @@ These are fictional product personas for design and testing, not real accounts o
 
 ## Alex — Pokémon nostalgia
 
-Alex enjoys the original Pokémon era and wants to browse familiar favourites in a binder or overlapping deck. Alex's **First partners** collection currently contains Charizard (#4), Blastoise (#2), Venusaur (#15), and Clefairy (#5), all from the Pokémon Base Set via TCGdex.
+Alex enjoys the original Pokémon era and wants to browse familiar favourites in a binder or overlapping deck. Alex's **First partners** collection holds Base Set cards #1 through #25, including Charizard, Blastoise, Venusaur and Clefairy. The demo uses TCGdex image URLs.
 
 Alex's useful scenarios: open the collection on a phone, swipe between cards, tap to inspect an image, and browse in a binder. Alex's preferences and history are fictional design assumptions; the application does not yet maintain an account or ownership history.
 
 ## Sam — Pokémon favourites
 
-Sam likes collecting striking Pokémon and wants a quick way to display favourites and find a card by name. Sam's **Powerhouse Pokémon** collection currently contains Mewtwo (#10), Gyarados (#6), Machamp (#8), and Nidoking (#11), from the Pokémon Base Set via TCGdex.
+Sam likes collecting striking Pokémon and wants a quick way to display favourites and find a card by name. Sam's **A fresh pack of 10** collection includes Mewtwo, Gyarados, Machamp and Nidoking among its ten Base Set cards. The demo uses TCGdex image URLs.
 
-Sam's useful scenarios: compare layouts, draw a random card, search the collection, and open a card for detail. Search is a goal for the collection viewer, not a promise that it currently works in all views.
+Sam's useful scenarios include switching layouts, filtering Random Draw by name and opening a card for detail. The separate Pokémon binder supports search by name or number.
 
 ## Riley — Retro gaming and Hako Devices
 
