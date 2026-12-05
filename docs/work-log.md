@@ -314,7 +314,6 @@
 
 ## 2026-12-06 — Collection input
 
-- The `gpt/gaps` branch starts at `3e9f2d0`. The lane handoff records the audit, scope and local commits.
 - The collection element now types the formats it already accepts from callers. A sparse array produces the same numbered validation error as an explicit missing entry.
 - `pnpm check` passed all 73 tests and `pnpm docs:check` passed. The browser suite on ports 8130–8139 could not start Chromium because macOS denied Mach port registration (error 1100).
 
@@ -332,5 +331,5 @@
 ## 2026-12-06 — Materials and source notes
 
 - Added matte PVC playing-card stock (0.31 mm), brass (0.5 mm), copper (0.5 mm) and titanium (0.8 mm). Each thickness is listed by its maker. The Studio and Builder have Japanese names for all 17 materials.
-- Updated the stock and deck-count sources and linked the marketplace and grading references for visible wear. The compiled material table grew by 1,822 bytes, or 356 bytes with gzip.
+- Updated the playing-card deck-count source and linked the marketplace and grading references for visible wear. The compiled material table grew by 1,822 bytes, or 356 bytes with gzip.
 - `pnpm check` passed 74 tests. The docs check and static site build passed. Chromium startup continued to block the browser suite, so the new select labels still need a browser check and the screenshots need review.

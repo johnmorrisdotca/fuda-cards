@@ -154,9 +154,9 @@ export const cardMaterials: readonly CardMaterial[] = [
     thicknessMm: 0.76,
     edge: "#f2f2ef",
     source: {
-      label: "ISO/IEC 7810:2003, Identification cards — Physical characteristics",
-      url: "https://www.iso.org/standard/31432.html",
-      says: "The published abstract gives 0.76 mm as the nominal thickness for ID-1.",
+      label: "ISO/IEC 7810 ID-1, as summarised on Wikipedia",
+      url: "https://en.wikipedia.org/wiki/ISO/IEC_7810",
+      says: '"All card sizes have a thickness of 760±80 μm." Payment cards are generally PVC (Wikipedia, Payment card).',
     },
   },
   {
@@ -196,9 +196,9 @@ export const cardMaterials: readonly CardMaterial[] = [
     thicknessMm: 0.8,
     edge: "#c9ced4",
     source: {
-      label: "Live Free or Die Laser Engraving, Anodized Aluminum Business Cards",
-      url: "https://livefreelaser.com/products/custom-laser-engraved-aluminum-business-cards",
-      says: "The engraver offers a heavy-duty 0.8 mm anodised aluminium card.",
+      label: "ebamaz anodised aluminium business card blank, 86 x 54 x 0.8 mm (Wood Art Supply listing)",
+      url: "https://woodartsupply.com/products/ebamaz-metal-business-cards-anodized-aluminum-plaque-plate-86x54x0-8mm-silver-blank-10pcs",
+      says: '"Material: Anodized Aluminum", "Size: 86X54X0.8mm"',
     },
   },
   {
@@ -255,9 +255,9 @@ const playingCards = {
   label: "Bicycle Cards, Basics of Poker",
   url: "https://bicyclecards.com/how-to-play/basics-of-poker",
 };
-const pokemonProducts = {
-  label: "Pokémon Support, Trading Card Game products",
-  url: "https://support.pokemon.com/hc/en-us/articles/360001024394-What-types-of-Trading-Card-Game-products-are-available",
+const wikiPokemon = {
+  label: "Wikipedia, Pokémon Trading Card Game",
+  url: "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Trading_Card_Game",
 };
 /**
  * The usual sizes of a stack of cards, each with where the number comes from.
@@ -289,13 +289,13 @@ export const stackPresets: readonly StackPreset[] = [
     id: "pokemon-deck",
     name: "Pokémon TCG deck, 60",
     count: 60,
-    source: { ...pokemonProducts, says: "A preconstructed deck contains 60 cards." },
+    source: { ...wikiPokemon, says: 'players "play with 60-card decks"' },
   },
   {
     id: "pokemon-booster",
     name: "Booster pack, about 10",
     count: 10,
-    source: { ...pokemonProducts, says: "A booster contains 10 game cards plus an Energy card and a code card." },
+    source: { ...wikiPokemon, says: '"a collector can pull 10 cards in total" from a booster pack' },
   },
 ];
 
