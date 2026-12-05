@@ -38,8 +38,30 @@ const materialChoices = cardMaterials.map((material) => material.id);
 const materialLabels = Object.fromEntries(
   cardMaterials.map((material) => [
     material.id,
-    `${material.name.replace(/ \(.*\)$/, "")} (${material.thicknessMm} mm)`,
+    `${material.name.replace(/ \(.*\)$|, [\d.]+ mm$/, "")} (${material.thicknessMm} mm)`,
   ]),
+);
+const materialNamesJa = {
+  "paper-250": "カード用紙（250 g/m²）",
+  "paper-310-black-core": "黒芯のトランプ用紙（310 g/m²）",
+  "paper-350": "厚手のカード用紙（350 g/m²）",
+  "plastic-id1": "ID-1サイズのプラスチックカード",
+  "plastic-pvc-0.31": "つや消しのPVC製トランプ",
+  "card-35pt": "厚手のトレーディングカード（35 pt）",
+  "card-55pt": "厚手のトレーディングカード（55 pt）",
+  "card-75pt": "厚手のトレーディングカード（75 pt）",
+  "card-100pt": "厚手のトレーディングカード（100 pt）",
+  "card-130pt": "厚手のトレーディングカード（130 pt）",
+  "card-180pt": "厚手のトレーディングカード（180 pt）",
+  "booklet-175pt": "ブックレットカード（175 pt）",
+  "aluminium-0.8": "陽極酸化アルミニウム",
+  "steel-0.5": "ステンレス鋼",
+  "brass-0.5": "真ちゅう",
+  "copper-0.5": "銅",
+  "titanium-0.8": "チタン",
+};
+const materialLabelsJa = Object.fromEntries(
+  cardMaterials.map(({ id, thicknessMm }) => [id, `${materialNamesJa[id]}（${thicknessMm} mm）`]),
 );
 
 export const OPTIONS = [
@@ -143,12 +165,12 @@ export const OPTIONS = [
     "material",
     "choice",
     card("material"),
-    ["Material", "A real card stock or metal: it sets the thickness and the colour of the edge."],
-    ["素材", "実際の紙や金属の厚みと縁の色になります。"],
+    ["Material", "Choose the thickness and edge colour for paper, plastic or metal."],
+    ["素材", "紙、プラスチック、金属の素材を選ぶと、厚みと縁の色が決まります。"],
     {
       choices: materialChoices,
       control: "select",
-      choiceLabels: { en: materialLabels, ja: materialLabels },
+      choiceLabels: { en: materialLabels, ja: materialLabelsJa },
     },
   ),
   row(

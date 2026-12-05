@@ -20,19 +20,11 @@ In script: `card.wear = 'near-mint'`; the options object has `wear`, `wearSeed`,
 
 ## What real wear looks like, and where the words come from
 
-Grading looks at four things: **centering, corners, edges and surface**, with creases, scratches, tears and staining counted as wear. The Wikipedia article on trading cards (section Value, Condition) lists the scale from pristine through mint, near mint, excellent, very good and good to poor, and says that "centering, corners, edges and surface are taken into consideration for imperfections".
+TCGplayer uses five marketplace conditions from Near Mint through Damaged. Its overview describes how surface marks, edge wear and creases become more noticeable as the condition worsens. It also considers whether damage affects the card's structure. [TCGplayer, Card Conditioning Overview](https://help.tcgplayer.com/hc/en-us/articles/221430307-Card-Conditioning-Overview)
 
-The five terms most used for cards sold singly are near mint, lightly played, moderately played, heavily played and damaged. A guide that states its own conventions ("marketplace conventions, not official grades", Rare Candy, Pokémon card condition guide) describes them like this, and the presets follow it:
+PSA's numbered grade descriptions use visible features such as corner sharpness, surface scratches, creases, staining and print centering. Its notes describe corners, edges, surface and centering as distinct areas to inspect. [PSA, Grading Standards](https://www.psacard.com/gradingstandards) · [PSA, Grader Notes](https://www.psacard.com/articles/articleview/11063/grader-notes-for-greater-clarity)
 
-- **Near mint**: corners "sharp, no rounding or fraying"; edges "crisp, no whitening or chipping"; no scratch lines; no creases or staining.
-- **Lightly played**: "very slight corner rounding"; "edge whitening on one or two sides"; scratch lines "you'd only notice if you tilted the card".
-- **Moderately played**: corners "clearly soft or rounded"; whitening "consistent around multiple sides"; "obvious scratch lines"; still no creases or bends.
-- **Heavily played**: "corners that have lost their shape entirely"; "heavy whitening on all four edges", possible chipping; "deep scratches"; minor bends or creases.
-- **Damaged**: "punched corners"; "visible creases, hard bends, tears"; "water staining".
-
-For the numbered scale, a third-party summary of PSA's standards (cardgrading.app, which says it is not PSA) lists, for the top grades, "factory-sharp points on every corner" at 10, "one corner is allowed to have very slight wear" at 9, "multiple corners with light wear" at 8, "moderate corner wear" at 7, "rounded corners" at 5, and creases and staining at 4 and below; and, for centering, front tolerances widening from 55/45 at 10 to 85/15 at 5. Older cards are held to a softer standard (Wikipedia, same section).
-
-**What was not read.** The grading companies' own pages (PSA, Beckett, SGC) and TCGplayer's condition guide returned HTTP 403 to the tools used, so the numbers above come from the secondary sources named, not from the graders. The preset levels are this package's reading of those words, not a grade: no preset is "a PSA 7". The grading companies' names and grades are not used in any preset.
+Fuda uses these references for the visible signs of wear. Its numeric preset levels control the drawing and have no grading conversion. `perfect` and `mint` are also available as drawing presets. The original prototype compared secondary descriptions. The primary references above were checked on 2026-12-06.
 
 ## Presets
 
@@ -59,7 +51,7 @@ Each level runs from 0 (none) to 1 (the worst the preset names). Levels never fa
 
 ## Limits
 
-- The 3D edge planes (the card's thickness) keep the perfect card's outline; at 0.3 mm that is about 1 px. A chipped or folded corner shows the thickness's normal corner behind it.
+- The 3D edge planes (the card's thickness) keep the perfect card's outline; at the default 0.325 mm it is about 1.5 px on a 300 px card. A chipped or folded corner shows the thickness's normal corner behind it.
 - Warping and bending of the whole card, rubbed foil patterns, dents and tears across the card are not drawn.
 - Cards under the top one of a `stack` are drawn without wear; only the live top card is worn.
 - `<fuda-collection>` draws the caller's pictures, so it does not apply wear; scans that are already worn show their own wear.

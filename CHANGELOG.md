@@ -5,6 +5,8 @@
 - Fixed: the collection element's TypeScript setter accepts input records with optional ids and objects with a `cards` array. The parser rejects missing array entries with the offending position.
 - Tests: check the card options against the element's watched attributes and import both individual element entries and their combined registration from the packed package. Demo and usage checks use the shared browser launcher.
 - Updated the collection and upgrade guides, corrected the Builder link and added a complete typed live 3D example in English and Japanese.
+- Added material presets for matte PVC playing cards, brass, copper and titanium. The Studio and Builder now show Japanese labels for all materials.
+- Cited manufacturer specifications for deck counts and material thicknesses, and marketplace and grading references for card wear.
 
 ## 0.11.0 - 2026-11-17
 

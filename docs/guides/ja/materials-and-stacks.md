@@ -20,7 +20,7 @@ Fudaのカードには厚みがあり、カードの山の高さは、枚数に�
 <fuda-card title="Metal" material="steel-0.5"></fuda-card>
 ```
 
-素材の厚みはすべて、メーカーのページまたは規格から読み取ったもので、[docs/materials.md](../../materials.md)の表に出典と引用があります（英語）。IDは4つのグループに分かれます。カード用紙の`paper-250`、`paper-310-black-core`、`paper-350`、銀行カードサイズの`plastic-id1`、厚手のトレーディングカードの`card-35pt`から`card-180pt`と`booklet-175pt`、金属の`aluminium-0.8`と`steel-0.5`です。コードからも読めます。
+素材はカード用紙、プラスチック、厚手のトレーディングカード、金属の4グループです。プラスチックにはトランプ用の`plastic-pvc-0.31`があります。金属には`brass-0.5`（真ちゅう）、`copper-0.5`（銅）、`titanium-0.8`（チタン）があります。各素材の厚みと出典は表にまとめています。[素材と出典](../../materials.md)（英語）
 
 ```ts
 import { cardMaterials, mmPerPoint } from '@johnmorrisdotca/fuda-cards';

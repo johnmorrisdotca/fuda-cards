@@ -76,7 +76,7 @@ console.log(wearPresets.map((preset) => preset.id).join(' '));
 ## Features
 
 - **A true-scale card.** Thickness in millimetres at the 63 mm card size, a drawn edge, a back, a foil or matte finish, three frame variants.
-- **Sourced materials.** Thirteen materials, each thickness read from a maker or a standard and cited.
+- **Sourced materials.** Seventeen materials with cited thicknesses, including paper stocks, plastics and metals.
 - **Stacks.** One card to a thousand, as high as the count times the thickness, a seeded messiness.
 - **Wear.** Six grading presets, a seed, and one dial for corners, edges, surface and creases.
 - **Motion.** A pan over a tall picture, autoplay on the card in focus, a spin about the centre or a corner.
@@ -185,7 +185,7 @@ Set `thickness` in millimetres or pick a `material`. The default, `DEFAULT_CARD_
 
 ## Materials and stacks
 
-`material="<id>"` gives a card the thickness and edge colour of a material, each thickness read from a maker or a standard and cited: card stock at 11, 13 and 16 pt, a plastic bank-size card (0.76 mm), thick trading cards from 35 to 180 pt, a 175 pt booklet card, anodised aluminium (0.8 mm) and stainless steel (0.5 mm). `thickness` still overrides it. [docs/materials.md](docs/materials.md) lists every material, its thickness, its source and what the source says, and what was left out because it could not be sourced (a patch or relic card, for one).
+`material="<id>"` gives a card the thickness and edge colour of a material, each thickness read from a maker or a standard and cited: card stock at 11, 13 and 16 pt, plastic bank-size and PVC playing cards, thick trading cards from 35 to 180 pt, a 175 pt booklet card, and aluminium, stainless steel, brass, copper and titanium. `thickness` still overrides it. [docs/materials.md](docs/materials.md) lists every material, its thickness, its source and what the source says, and what was left out because it could not be sourced (a patch or relic card, for one).
 
 `stack="52"` draws that many cards as a stack whose height is the count times a card's thickness (52 cards of the black-core playing-card stock are 16.9 mm). The count is free, 1 to 1000; the Card Studio has presets with a source (52 playing cards, 52 and two jokers, a 60-card Pokémon deck, a booster pack of 10). Turn the card to see the stack's edge, with a line for each card in the material's colour.
 
@@ -432,7 +432,7 @@ Open work includes API and scanned-card importers, collection filters, live Hako
 
 ## Architecture
 
-`element.js` is the card and loads the wear, pile and stack code only when a card asks for them; `collection-element.js` draws the ten displays; `live-3d.js` is the focus policy for one WebGL context. A page pays only for what it uses. The files and their sizes are in the [architecture guide](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/architecture.md).
+`element.js` is the card and loads the wear and pile code when a card asks for them; `collection-element.js` draws the ten displays; `live-3d.js` is the focus policy for one WebGL context. A page pays only for what it uses. The files and their sizes are in the [architecture guide](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/architecture.md).
 
 ## Documentation
 

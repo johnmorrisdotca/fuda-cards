@@ -57,4 +57,4 @@ export default {
 
 ## What you get
 
-The element's modules for stacks, wear and piles are loaded only when a card asks for one, so a plain card costs little. The sizes of every entry point are in [Architecture](architecture.md).
+The element loads wear and pile rendering when a card uses them. The standard card module imports the stack layout helpers. The sizes of every entry point are in [Architecture](architecture.md).

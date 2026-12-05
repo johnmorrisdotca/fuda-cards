@@ -20,7 +20,7 @@ A Fuda card has a thickness, and a stack of cards is as high as its count times 
 <fuda-card title="Metal" material="steel-0.5"></fuda-card>
 ```
 
-Every material's thickness was read from a maker's page or a standard, and the table in [docs/materials.md](../materials.md) names the source and quotes what it says. The ids come in four groups: `paper-250`, `paper-310-black-core` and `paper-350` (card stock), `plastic-id1` (a bank-size card), `card-35pt` to `card-180pt` and `booklet-175pt` (thick trading cards) and `aluminium-0.8` and `steel-0.5` (metal). Read them in code:
+Fuda groups the materials into paper, plastic, thick trading-card stock and metal. The plastic choices include `plastic-pvc-0.31` for playing cards. The metal choices include `brass-0.5`, `copper-0.5` and `titanium-0.8`. The materials table lists each thickness and its source. [Sourced materials](../materials.md)
 
 ```ts
 import { cardMaterials, mmPerPoint } from '@johnmorrisdotca/fuda-cards';

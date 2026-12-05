@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { OPTIONS } from "../demo/options.js";
 import { cardMaterial, cardMaterials, mmPerPoint, stackHeightMm, stackLayout, stackPresets } from "../dist/index.js";
 
 const docs = await readFile(new URL("../docs/materials.md", import.meta.url), "utf8");
@@ -12,10 +13,21 @@ test("every material has a unique id, a thickness and a source, and the docs lis
     assert.match(m.source.url, /^https:\/\//, m.id);
     assert.ok(m.source.says.length > 10, m.id);
     assert.match(m.edge, /^#[0-9a-f]{6}$/, m.id);
-    assert.ok(
-      docs.includes(`\`${m.id}\``) && docs.includes(m.source.url) && docs.includes(`| ${m.thicknessMm} |`),
-      `docs/materials.md lacks ${m.id}`,
-    );
+    const row = docs.split("\n").find((line) => line.startsWith(`| \`${m.id}\` |`));
+    assert.ok(row?.includes(m.source.url) && row.includes(`| ${m.thicknessMm} |`), `docs/materials.md lacks ${m.id}`);
+  }
+});
+
+test("the studio and builder offer every material with English and Japanese labels", () => {
+  const option = OPTIONS.find((row) => row.id === "material");
+  assert.deepEqual(
+    option.choices,
+    cardMaterials.map(({ id }) => id),
+  );
+  for (const { id, thicknessMm } of cardMaterials) {
+    assert.ok(option.choiceLabels.en[id].endsWith(`(${thicknessMm} mm)`), id);
+    assert.match(option.choiceLabels.ja[id], /[ぁ-ヿ一-龯]/u, id);
+    assert.ok(option.choiceLabels.ja[id].endsWith(`（${thicknessMm} mm）`), id);
   }
 });
 

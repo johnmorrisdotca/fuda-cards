@@ -328,3 +328,9 @@
 
 - Corrected the Builder URL, collection behavior, supported inputs, demo profile sizes and the 0.11 upgrade notes. Added the local collection import map and a complete typed live 3D example to the English and Japanese guides.
 - `pnpm check` passed 73 tests. `pnpm docs:check` passed with 84 type-checked and 88 executed examples. Chromium startup blocked the element suite on ports 8130–8139 and the HTML example suite on port 8123.
+
+## 2026-12-06 — Materials and source notes
+
+- Added matte PVC playing-card stock (0.31 mm), brass (0.5 mm), copper (0.5 mm) and titanium (0.8 mm). Each thickness is listed by its maker. The Studio and Builder have Japanese names for all 17 materials.
+- Updated the stock and deck-count sources and linked the marketplace and grading references for visible wear. The compiled material table grew by 1,822 bytes, or 356 bytes with gzip.
+- `pnpm check` passed 74 tests. The docs check and static site build passed. Chromium startup continued to block the browser suite, so the new select labels still need a browser check and the screenshots need review.

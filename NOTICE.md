@@ -1,6 +1,6 @@
 # Third-party material
 
-The code of Fuda Cards is MIT licensed (see [LICENSE](LICENSE)). Nothing below is part of the published npm package except where it says so; it is the pictures and data the repository and its demo pages use, each with its source and licence as read on 2026-11-03.
+The code of Fuda Cards is MIT licensed (see [LICENSE](LICENSE)). Nothing below is part of the published npm package except where it says so; it is the pictures and data the repository and its demo pages use, with sources and licences at the dates recorded in the notes.
 
 | What | Where | Source and licence |
 |---|---|---|
@@ -10,5 +10,6 @@ The code of Fuda Cards is MIT licensed (see [LICENSE](LICENSE)). Nothing below i
 | Vintage hockey cards | `demo/vintage-hockey.js` keeps only addresses and credits; the pictures load from Wikimedia Commons | 1910-11 Imperial Tobacco Canada cards, each file marked public domain on its Commons page (checked 2026-11-02). |
 | Pokémon Base Set card pictures and data | `demo/tcgdex.html` loads them from TCGdex when the demo opens; none is stored here | Supplied by [TCGdex](https://tcgdex.dev/). The card artwork and the Pokémon names are the property of their owners (Nintendo, Creatures, GAME FREAK, The Pokémon Company) and are shown in the demo only as an example of a collection; they are not licensed by this project and are not in the package. |
 | Card thicknesses and deck sizes | `src/materials.ts`, `docs/materials.md` | Facts read from the makers' and standards' own pages, each cited with its address. No text or table was copied. |
+| Wear terminology and visual references | `docs/wear.md` | TCGplayer's Card Conditioning Overview and PSA's Grading Standards and Grader Notes, checked 2026-12-06. Fuda defines its own drawing presets. |
 
 The card designs, the wear marks, the binder and every other picture drawn by the package are drawn in code from public facts and are MIT licensed with the rest.

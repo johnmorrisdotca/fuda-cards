@@ -60,4 +60,4 @@ console.log(wearLevels({ wear: 'perfect' }));
 | Toning and staining | A yellow-brown darkening towards the edges, and from heavy wear a soft stain. | `lightly-played` and up |
 | Centering | The print sits off centre by up to 7 px across and 5 px down, at 300 px wide. | Any |
 
-The grading words come from secondary sources, because the grading companies' own pages did not answer; [docs/wear.md](../wear.md) lists them, with the level of every preset. The presets are this package's reading of those words, not a grade. Wear is not drawn on the images of a `<fuda-collection>` or on the cards under the top of a stack.
+The presets control the drawing. [Wear reference](../wear.md) lists the settings and links to TCGplayer's marketplace conditions and PSA's grade descriptions. The collection viewer and the cards under the top of a stack use their original images or frames.

@@ -20,8 +20,8 @@ Fudaは、フレームワークも3Dエンジンも使わず、ESモジュール
 ## 各エントリーを支えるモジュール
 
 - **`element.ts`**はカードを描きます。2つの面、薄い面を重ねた縁、画像のスロット、Animateボタンとパン、回転です。`materials.ts`と`stack.ts`をインポートし、残りは必要なときに読み込みます。登録するクラス`FudaCard`もエクスポートされるので、サブクラスや型に使えます。
-- **`wear.ts`**（17 KB）は独立したモジュールで、カードに`wear`属性があるときだけ`import()`で読み込まれます。摩耗のないカードは、以前とまったく同じに描かれます。
-- **`pile-card.ts`**（13.7 KB）は、`<fuda-card stack>`の扇、取り出し、脇の山を受け持ち、カードが`fan`、`taken-off`、`pile-controls`を求めたときだけ読み込まれます。
+- **`wear.ts`**（20.6 KB）は独立したモジュールで、カードに`wear`属性があるときだけ`import()`で読み込まれます。摩耗のないカードは、以前とまったく同じに描かれます。
+- **`pile-card.ts`**（14.3 KB）は、`<fuda-card stack>`の扇、取り出し、脇の山を受け持ち、カードが`fan`、`taken-off`、`pile-controls`を求めたときだけ読み込まれます。
 - **`pile.ts`**は、すべての山が共有するものです。着地、扇の配置、時間の扱い（`animate`、`speed`、動きの軽減）です。カードとコレクションの両方が使うので、山はどこでも同じように動きます。
 - **`stack.ts`**は、一番上の下にあるカードを、シードから毎回同じように並べます（シード付きの小さな乱数生成器mulberry32）。
 - **`materials.ts`**は、出典のある厚みの表と、山のプリセットです。
@@ -35,7 +35,7 @@ import { cardMaterials, stackLayout, wearLayout, wearLevels } from '@johnmorrisd
 
 const levels = wearLevels({ wear: 'damaged' });
 console.log(cardMaterials.length, stackLayout(11).length, Boolean(levels && wearLayout(levels, 1)));
-// 13 10 true
+// 17 10 true
 ```
 
 ## 描画
@@ -50,4 +50,4 @@ console.log(cardMaterials.length, stackLayout(11).length, Boolean(levels && wear
 
 ## テスト
 
-`pnpm test`は、表と規則の単体テストを実行します。`pnpm test:e2e`は、ソフトウェア描画のヘッドレスChromiumを、デスクトップとスマートフォンの大きさで、1ファイルずつ動かします。どちらも`pnpm check`とリリースに含まれます。[開発](../../../README.md#development)を参照してください。
+`pnpm test`は、表と規則の単体テストを実行します。`pnpm test:e2e`は、ソフトウェア描画のヘッドレスChromiumを、デスクトップとスマートフォンの大きさで、1ファイルずつ動かします。`pnpm check`には単体テストが含まれます。ブラウザーのテストは別に実行し、CIでも確認します。[開発](../../../README.md#development)を参照してください。

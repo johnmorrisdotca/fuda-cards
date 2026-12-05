@@ -23,7 +23,7 @@ export interface CardMaterialSource {
  * import { cardMaterials, type CardMaterialGroup } from "@johnmorrisdotca/fuda-cards";
  *
  * const group: CardMaterialGroup = "metal";
- * console.log(cardMaterials.filter((material) => material.group === group).map((material) => material.id)); // [ 'aluminium-0.8', 'steel-0.5' ]
+ * console.log(cardMaterials.filter((material) => material.group === group).map((material) => material.id)); // [ 'aluminium-0.8', 'steel-0.5', 'brass-0.5', 'copper-0.5', 'titanium-0.8' ]
  * ```
  */
 export type CardMaterialGroup = "paper" | "plastic" | "thick-card" | "metal";
@@ -154,9 +154,21 @@ export const cardMaterials: readonly CardMaterial[] = [
     thicknessMm: 0.76,
     edge: "#f2f2ef",
     source: {
-      label: "ISO/IEC 7810 ID-1, as summarised on Wikipedia",
-      url: "https://en.wikipedia.org/wiki/ISO/IEC_7810",
-      says: '"All card sizes have a thickness of 760±80 μm." Payment cards are generally PVC (Wikipedia, Payment card).',
+      label: "ISO/IEC 7810:2003, Identification cards — Physical characteristics",
+      url: "https://www.iso.org/standard/31432.html",
+      says: "The published abstract gives 0.76 mm as the nominal thickness for ID-1.",
+    },
+  },
+  {
+    id: "plastic-pvc-0.31",
+    name: "Matte PVC playing-card stock",
+    group: "plastic",
+    thicknessMm: 0.31,
+    edge: "#f2f2ef",
+    source: {
+      label: "Kuo Kau Paper Products, Custom Plastic Poker Cards",
+      url: "https://www.kkplayingcard.com/en/product-713063/Custom-Plastic-Playing-Cards-with-P107-Poker-Size-Plastic-Box-Chocolate-Brand-Promotional-Tool-CPA027P107-A-CPA031P107-A.html",
+      says: "The maker lists 0.31 mm white PVC with a matte finish.",
     },
   },
   thick(35, "35pt-uv-one-touch-magnetic-holders-5ct"),
@@ -184,9 +196,9 @@ export const cardMaterials: readonly CardMaterial[] = [
     thicknessMm: 0.8,
     edge: "#c9ced4",
     source: {
-      label: "ebamaz anodised aluminium business card blank, 86 x 54 x 0.8 mm (Wood Art Supply listing)",
-      url: "https://woodartsupply.com/products/ebamaz-metal-business-cards-anodized-aluminum-plaque-plate-86x54x0-8mm-silver-blank-10pcs",
-      says: '"Material: Anodized Aluminum", "Size: 86X54X0.8mm"',
+      label: "Live Free or Die Laser Engraving, Anodized Aluminum Business Cards",
+      url: "https://livefreelaser.com/products/custom-laser-engraved-aluminum-business-cards",
+      says: "The engraver offers a heavy-duty 0.8 mm anodised aluminium card.",
     },
   },
   {
@@ -201,12 +213,51 @@ export const cardMaterials: readonly CardMaterial[] = [
       says: '"our standard metal business card thickness is 0.5mm"; "A 0.5mm stainless steel business card"',
     },
   },
+  {
+    id: "brass-0.5",
+    name: "Brass card, 0.5 mm",
+    group: "metal",
+    thicknessMm: 0.5,
+    edge: "#b59a52",
+    source: {
+      label: "Pure Metal Cards, Standard Brass Cards",
+      url: "https://www.puremetalcards.com/order-cards/brass-gold-cards/standard-brass-gold-cards/",
+      says: "The maker lists brass as the metal and offers a 0.5 mm thickness.",
+    },
+  },
+  {
+    id: "copper-0.5",
+    name: "Copper card, 0.5 mm",
+    group: "metal",
+    thicknessMm: 0.5,
+    edge: "#bd7757",
+    source: {
+      label: "Pure Metal Cards, Copper Brushed Cards",
+      url: "https://www.puremetalcards.com/order-cards/copper-cards/copper-brushed-cards/",
+      says: "The maker offers brushed copper cards in 0.5 mm.",
+    },
+  },
+  {
+    id: "titanium-0.8",
+    name: "Titanium card, 0.8 mm",
+    group: "metal",
+    thicknessMm: 0.8,
+    edge: "#9b9fa6",
+    source: {
+      label: "Pure Metal Cards, Brushed Titanium Cards",
+      url: "https://www.puremetalcards.com/order-cards/titanium-cards/brushed-titanium-cards/",
+      says: "The maker specifies 0.8 mm for brushed titanium cards.",
+    },
+  },
 ];
 
-const wikiDeck = { label: "Wikipedia, Playing card", url: "https://en.wikipedia.org/wiki/Playing_card" };
-const wikiPokemon = {
-  label: "Wikipedia, Pokémon Trading Card Game",
-  url: "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Trading_Card_Game",
+const playingCards = {
+  label: "Bicycle Cards, Basics of Poker",
+  url: "https://bicyclecards.com/how-to-play/basics-of-poker",
+};
+const pokemonProducts = {
+  label: "Pokémon Support, Trading Card Game products",
+  url: "https://support.pokemon.com/hc/en-us/articles/360001024394-What-types-of-Trading-Card-Game-products-are-available",
 };
 /**
  * The usual sizes of a stack of cards, each with where the number comes from.
@@ -223,28 +274,28 @@ export const stackPresets: readonly StackPreset[] = [
     id: "deck-52",
     name: "Playing cards, 52",
     count: 52,
-    source: { ...wikiDeck, says: '"The 52-card deck is the most popular deck"' },
+    source: { ...playingCards, says: "The standard poker pack has 52 cards." },
   },
   {
     id: "deck-54",
     name: "Playing cards with two jokers, 54",
     count: 54,
     source: {
-      ...wikiDeck,
-      says: 'commercial packs "often include between one and six jokers, most often two", so 52 + 2',
+      ...playingCards,
+      says: "A 52-card pack with two added jokers has 54 cards.",
     },
   },
   {
     id: "pokemon-deck",
     name: "Pokémon TCG deck, 60",
     count: 60,
-    source: { ...wikiPokemon, says: 'players "play with 60-card decks"' },
+    source: { ...pokemonProducts, says: "A preconstructed deck contains 60 cards." },
   },
   {
     id: "pokemon-booster",
     name: "Booster pack, about 10",
     count: 10,
-    source: { ...wikiPokemon, says: '"a collector can pull 10 cards in total" from a booster pack' },
+    source: { ...pokemonProducts, says: "A booster contains 10 game cards plus an Energy card and a code card." },
   },
 ];
 
