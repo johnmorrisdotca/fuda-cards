@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Cited primary sources for ID-1 PVC and anodised aluminium thicknesses and Pokémon deck and booster counts.
+
 ## 0.12.0 - 2026-12-06
 
 - Fixed: the collection element's TypeScript setter accepts input records with optional ids and objects with a `cards` array. The parser rejects missing array entries with the offending position.

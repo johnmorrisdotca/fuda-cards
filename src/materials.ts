@@ -154,9 +154,9 @@ export const cardMaterials: readonly CardMaterial[] = [
     thicknessMm: 0.76,
     edge: "#f2f2ef",
     source: {
-      label: "ISO/IEC 7810 ID-1, as summarised on Wikipedia",
-      url: "https://en.wikipedia.org/wiki/ISO/IEC_7810",
-      says: '"All card sizes have a thickness of 760±80 μm." Payment cards are generally PVC (Wikipedia, Payment card).',
+      label: "Evolis, Badgy200 Technical Features",
+      url: "https://www.evolis.com/wp-content/uploads/2022/05/badgy200-kb-bdg2-352-eng-a4-a1.pdf",
+      says: "Evolis lists 0.76 mm PVC blanks in ISO CR-80 format (53.98 × 85.60 mm).",
     },
   },
   {
@@ -196,9 +196,9 @@ export const cardMaterials: readonly CardMaterial[] = [
     thicknessMm: 0.8,
     edge: "#c9ced4",
     source: {
-      label: "ebamaz anodised aluminium business card blank, 86 x 54 x 0.8 mm (Wood Art Supply listing)",
-      url: "https://woodartsupply.com/products/ebamaz-metal-business-cards-anodized-aluminum-plaque-plate-86x54x0-8mm-silver-blank-10pcs",
-      says: '"Material: Anodized Aluminum", "Size: 86X54X0.8mm"',
+      label: "Foison Metal, Blank Metal Business Cards",
+      url: "https://www.foismetal.com/product/blank-metal-business-cards-wholesale/",
+      says: "The maker lists anodised aluminium among the options for its 85 × 54 × 0.8 mm blanks.",
     },
   },
   {
@@ -255,10 +255,6 @@ const playingCards = {
   label: "Bicycle Cards, Basics of Poker",
   url: "https://bicyclecards.com/how-to-play/basics-of-poker",
 };
-const wikiPokemon = {
-  label: "Wikipedia, Pokémon Trading Card Game",
-  url: "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Trading_Card_Game",
-};
 /**
  * The usual sizes of a stack of cards, each with where the number comes from.
  *
@@ -289,13 +285,21 @@ export const stackPresets: readonly StackPreset[] = [
     id: "pokemon-deck",
     name: "Pokémon TCG deck, 60",
     count: 60,
-    source: { ...wikiPokemon, says: 'players "play with 60-card decks"' },
+    source: {
+      label: "Pokémon Trading Card Game Rules, Deck Building",
+      url: "https://assets.pokemon.com/assets/cms2-en-uk/pdf/trading-card-game/rulebook/par_rulebook_en.pdf#page=22",
+      says: "The deck-building rules specify 60 cards.",
+    },
   },
   {
     id: "pokemon-booster",
     name: "Booster pack, about 10",
     count: 10,
-    source: { ...wikiPokemon, says: '"a collector can pull 10 cards in total" from a booster pack' },
+    source: {
+      label: "The Pokémon Company, Sun & Moon—Forbidden Light release",
+      url: "https://press.pokemon.com/en/releases/LATEST-EXPANSION-OF-THE-POKEMON-TRADING-CARD-GAME-SUN-MOONFORBIDDEN-LI",
+      says: "A booster from this expansion has 10 expansion cards plus a Basic Energy card. The preset counts the expansion cards.",
+    },
   },
 ];
 
