@@ -33,9 +33,13 @@ How to read the table:
 - `plastic-id1` uses the thickness of Evolis's 0.76 mm PVC blanks in the bank-card format. The PVC playing-card option has its own maker specification of 0.31 mm.
 - The metal presets select one maker-listed thickness for each material. To use another thickness with the same edge colour, set `thickness` alongside `material`.
 
-Patch or relic cards and graded-card slabs need a reliable measurement for the item itself before they can be added.
-
 A 52-card stack of 250 gsm stock at 0.28 mm is about 14.6 mm high. The same stack in the default 0.325 mm black-core stock is 16.9 mm high.
+
+## Relic cards and grading holders
+
+Relic cards can contain jersey swatches, patches or other memorabilia. Topps gives a range that varies by product line. Measure the individual card in millimetres and pass that value to `thickness`. [Topps, Protecting Your Trading Card Collection](https://ripped.topps.com/protecting-trading-card-collection-guide/)
+
+PSA's 2023 thinner holder for 25–40 pt cards measures 3.16 × 5.32 × 0.27 inches on the outside (width × height × depth). The holder houses a 2.5 × 3.5 inch card. The [materials guide](guides/materials-and-stacks.md#show-a-card-in-a-grading-holder) uses those dimensions to display the face and edge of a generic holder. [PSA, Thinner Card Holder for Thicker Cards](https://www.psacard.com/articles/articleview/10838)
 
 ## Stacks
 

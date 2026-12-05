@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Cited primary sources for ID-1 PVC and anodised aluminium thicknesses and Pokémon deck and booster counts.
+- Added English and Japanese examples for narrow vintage card proportions and a grading holder, with source measurements and guidance for relic cards.
 
 ## 0.12.0 - 2026-12-06
 

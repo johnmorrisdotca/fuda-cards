@@ -43,6 +43,30 @@ The element is 300 px wide by default, `aspect-ratio: 2.5 / 3.5`, and every meas
 
 The perspective for 3D turns is `--fuda-perspective` (default `1000px`). The edge colour is `--fuda-edge`, any CSS background; the default is gold for the classic frame and card-stock cream for the others. The drop shadow is on the element itself, so do not put a `filter` on anything between the card and its faces.
 
+### Narrow vintage formats
+
+Use CSS `aspect-ratio` to set the proportions of the card's face. These original baseball card layouts use sheet measurements from two Met objects. The 1887–90 Old Judge card measures 3.5 × 6.9 cm and the 1909–11 White Border card measures 3.7 × 6.7 cm. The stock in the example is Fuda's default black-core paper. Fuda still scales the drawn edge using its default 63 mm reference width. [Met record for Old Judge](https://collectionapi.metmuseum.org/public/collection/v1/objects/402300) · [Met record for White Border](https://collectionapi.metmuseum.org/public/collection/v1/objects/413225)
+
+```html
+<script type="module">import '@johnmorrisdotca/fuda-cards/element';</script>
+<style>
+  .vintage-cards { display: flex; flex-wrap: wrap; align-items: start; gap: 1rem; }
+  .vintage-cards fuda-card { width: min(100%, 11rem); }
+  .vintage-cards .early-photo { aspect-ratio: 35 / 69; }
+  .vintage-cards .early-print { aspect-ratio: 37 / 67; }
+  .early-photo .field { background: radial-gradient(ellipse at 50% 70%, #a18562 28%, #565348 29% 58%, #c1aa83 59%); }
+  .early-print .field { background: radial-gradient(ellipse at 50% 70%, #b58958 28%, #536346 29% 58%, #bdceb7 59%); }
+</style>
+<div class="vintage-cards">
+  <fuda-card class="early-photo" title="Ballpark" subtitle="Infield" finish="matte">
+    <span class="field" aria-hidden="true"></span>
+  </fuda-card>
+  <fuda-card class="early-print" title="Ballpark" subtitle="Outfield" variant="sport" finish="matte">
+    <span class="field" aria-hidden="true"></span>
+  </fuda-card>
+</div>
+```
+
 ## Properties and methods
 
 | Member | What it gives |

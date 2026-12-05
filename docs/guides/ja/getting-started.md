@@ -42,7 +42,7 @@ npm install @johnmorrisdotca/fuda-cards
 
 ```html
 <script type="module">import '@johnmorrisdotca/fuda-cards/element';</script>
-<fuda-card title="Relic" thickness="1.5" flipped></fuda-card>
+<fuda-card title="厚手のカード" thickness="1.5" flipped></fuda-card>
 ```
 
 ## カードの山と、使い込んだカード

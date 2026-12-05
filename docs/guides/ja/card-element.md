@@ -43,6 +43,30 @@ console.log(options.variant, options.finish);
 
 3Dで回すときの遠近は`--fuda-perspective`（初期値`1000px`）です。縁の色は`--fuda-edge`で、任意のCSS背景を指定できます。初期値は、classicの枠が金、ほかの枠がカード用紙のクリーム色です。ドロップシャドウは要素そのものに付いているので、カードとその面の間にある要素に`filter`を付けないでください。
 
+### 昔の細長いカード
+
+CSSの`aspect-ratio`でカードの表面の縦横比を指定できます。このオリジナルの野球カードの例は、メトロポリタン美術館が所蔵する2枚の実測寸法を使っています。1887〜1890年のOld Judgeは幅3.5 × 高さ6.9 cm、1909〜1911年のWhite Borderは幅3.7 × 高さ6.7 cmです。用紙はFudaの既定の黒芯用紙を使います。縁の描画に使う基準幅は既定の63 mmです。[Old Judgeの所蔵品情報](https://collectionapi.metmuseum.org/public/collection/v1/objects/402300) · [White Borderの所蔵品情報](https://collectionapi.metmuseum.org/public/collection/v1/objects/413225)（英語）
+
+```html
+<script type="module">import '@johnmorrisdotca/fuda-cards/element';</script>
+<style>
+  .vintage-cards { display: flex; flex-wrap: wrap; align-items: start; gap: 1rem; }
+  .vintage-cards fuda-card { width: min(100%, 11rem); }
+  .vintage-cards .early-photo { aspect-ratio: 35 / 69; }
+  .vintage-cards .early-print { aspect-ratio: 37 / 67; }
+  .early-photo .field { background: radial-gradient(ellipse at 50% 70%, #a18562 28%, #565348 29% 58%, #c1aa83 59%); }
+  .early-print .field { background: radial-gradient(ellipse at 50% 70%, #b58958 28%, #536346 29% 58%, #bdceb7 59%); }
+</style>
+<div class="vintage-cards">
+  <fuda-card class="early-photo" title="球場" subtitle="内野" finish="matte">
+    <span class="field" aria-hidden="true"></span>
+  </fuda-card>
+  <fuda-card class="early-print" title="球場" subtitle="外野" variant="sport" finish="matte">
+    <span class="field" aria-hidden="true"></span>
+  </fuda-card>
+</div>
+```
+
 ## プロパティとメソッド
 
 | メンバー | 内容 |

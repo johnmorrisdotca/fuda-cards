@@ -34,6 +34,45 @@ console.log(130 * mmPerPoint);
 
 The edge colour is a look, not a measurement. Set `--fuda-edge` on the card to any CSS background to use your own.
 
+### Show a card in a grading holder
+
+You can frame a Fuda card with ordinary HTML and CSS. This label-free example shows the front and side of a holder together, using the 3.16 × 5.32 × 0.27 inch exterior that PSA lists for its 2023 thinner holder. The card inside uses the standard 2.5 × 3.5 inch proportions. [Source notes](../materials.md#relic-cards-and-grading-holders)
+
+```html
+<script type="module">import '@johnmorrisdotca/fuda-cards/element';</script>
+<style>
+  .holder {
+    display: grid;
+    grid-template-columns: minmax(0, 3.16fr) minmax(0, 0.27fr);
+    gap: 0.5rem;
+    width: min(100%, 16rem);
+    margin: 0;
+  }
+  .holder-front, .holder-side {
+    border-radius: 0.35rem;
+    background: linear-gradient(135deg, #e3eef4, #a1bbc9);
+    box-shadow: inset 0 0 0 1px #637f90;
+  }
+  .holder-front {
+    aspect-ratio: 3.16 / 5.32;
+    display: grid;
+    align-content: end;
+    justify-items: center;
+  }
+  .holder-front fuda-card { width: calc(100% * 2.5 / 3.16); margin-bottom: 8%; }
+  .holder figcaption { grid-column: 1 / -1; }
+</style>
+<figure class="holder">
+  <div class="holder-front">
+    <fuda-card title="Ballpark" variant="sport" finish="matte"></fuda-card>
+  </div>
+  <div class="holder-side" aria-hidden="true"></div>
+  <figcaption>Grading holder from the front and side, at the same scale.</figcaption>
+</figure>
+```
+
+For a loose patch or relic card, measure the card itself and set `thickness` in millimetres. Relic thickness varies by product line. [Topps, Protecting Your Trading Card Collection](https://ripped.topps.com/protecting-trading-card-collection-guide/)
+
 ## Stacks
 
 `stack="52"` draws 52 cards: the top card is the live card and the block under it is one piece with a fine line for each card. The count is free, 1 to 1000.

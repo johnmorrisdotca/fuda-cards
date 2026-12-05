@@ -42,7 +42,7 @@ A card has two faces and an edge. `flipped` shows the back; `thickness` is in mi
 
 ```html
 <script type="module">import '@johnmorrisdotca/fuda-cards/element';</script>
-<fuda-card title="Relic" thickness="1.5" flipped></fuda-card>
+<fuda-card title="Thick card" thickness="1.5" flipped></fuda-card>
 ```
 
 ## A stack, and a card that has been used

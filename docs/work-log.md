@@ -338,3 +338,9 @@
 
 - The sports2 handoff tracks this source review. Evolis and Foison Metal specify examples of the PVC and anodised aluminium stock. The Pokémon rulebook gives the deck count, and the Forbidden Light release gives the number of expansion cards in that booster. The compiled material table grew by 260 bytes, or 111 bytes with gzip.
 - `pnpm check` passed all 74 tests, and `pnpm docs:check` passed. The single software Chromium launch probe, for the browser suite on ports 8130–8139, stopped with macOS Mach port registration error 1100.
+
+## 2026-12-06 — Vintage formats and grading holders
+
+- The English and Japanese guides show two original narrow card faces sized from Met collection records and a front and side view sized from PSA's 2023 holder specification. The period examples use Fuda's ordinary paper and back. The holder drawing is HTML and CSS.
+- Topps documents thickness varying by relic product line. Its references and Upper Deck's glossary gave no exact measurement for a named relic card. The guides now direct readers to measure their own card, and the introductory examples label the arbitrary 1.5 mm override as a thick card.
+- `pnpm check` passed all 74 tests. The docs check, static site and docs builds, and packed install and registration checks passed. Both language editions use the same sourced proportions. The sandbox's error 1100 at Chromium startup left the HTML examples unverified in a browser.

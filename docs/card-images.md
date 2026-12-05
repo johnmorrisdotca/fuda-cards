@@ -37,3 +37,12 @@ John (2026-11-02): "are there not any hockey card APIs with images? we should tr
 
 - `demo/collections-component.html`: Pokémon Base Set cards by TCGdex (Alex 25, Sam a pack of 10) and Hako Devices drawings (Riley 5).
 - `demo/vintage.html`: the public-domain hockey and baseball cards, in every display, with each card's source named.
+
+## Reference sizes for narrow baseball cards
+
+The Met gives physical sheet dimensions for these two objects in the Jefferson R. Burdick Collection. Its object API marked both public domain on 2026-12-06. The [card element guide](guides/card-element.md#narrow-vintage-formats) uses the width and height for original layouts.
+
+| Series | Example | Sheet width × height |
+|---|---|---|
+| Old Judge (N172), 1887–90 | [Bill George, Met object 402300](https://collectionapi.metmuseum.org/public/collection/v1/objects/402300) | 3.5 × 6.9 cm |
+| White Border (T206), 1909–11 | [Pelty, Met object 413225](https://collectionapi.metmuseum.org/public/collection/v1/objects/413225) | 3.7 × 6.7 cm |

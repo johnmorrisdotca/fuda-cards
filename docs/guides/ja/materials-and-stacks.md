@@ -34,6 +34,45 @@ console.log(130 * mmPerPoint);
 
 縁の色は見た目の設定で、測定値ではありません。好みの色にするには、カードに`--fuda-edge`を指定します。任意のCSS背景が使えます。
 
+### 鑑定ケースに入れたカードを表示する
+
+HTMLとCSSでFudaのカードの周りにケースを描けます。この例は、PSAが2023年に発表した薄型ケースの外寸（幅3.16 × 高さ5.32 × 厚さ0.27インチ）を使い、ラベルを付けずに正面と側面を並べています。中のカードは標準的な幅2.5 × 高さ3.5インチの比率です。[出典](../../materials.md#relic-cards-and-grading-holders)（英語）
+
+```html
+<script type="module">import '@johnmorrisdotca/fuda-cards/element';</script>
+<style>
+  .holder {
+    display: grid;
+    grid-template-columns: minmax(0, 3.16fr) minmax(0, 0.27fr);
+    gap: 0.5rem;
+    width: min(100%, 16rem);
+    margin: 0;
+  }
+  .holder-front, .holder-side {
+    border-radius: 0.35rem;
+    background: linear-gradient(135deg, #e3eef4, #a1bbc9);
+    box-shadow: inset 0 0 0 1px #637f90;
+  }
+  .holder-front {
+    aspect-ratio: 3.16 / 5.32;
+    display: grid;
+    align-content: end;
+    justify-items: center;
+  }
+  .holder-front fuda-card { width: calc(100% * 2.5 / 3.16); margin-bottom: 8%; }
+  .holder figcaption { grid-column: 1 / -1; }
+</style>
+<figure class="holder">
+  <div class="holder-front">
+    <fuda-card title="球場" variant="sport" finish="matte"></fuda-card>
+  </div>
+  <div class="holder-side" aria-hidden="true"></div>
+  <figcaption>鑑定ケースの正面と側面を同じ縮尺で表示。</figcaption>
+</figure>
+```
+
+ケースに入っていないパッチカードやレリックカードは、カード本体を測り、ミリメートル単位で`thickness`を設定してください。厚みはシリーズによって異なります。[Toppsのカード保護ガイド](https://ripped.topps.com/protecting-trading-card-collection-guide/)（英語）
+
 ## 山
 
 `stack="52"`は52枚のカードを描きます。一番上は実際のカード要素で、その下のかたまりは、カード1枚ごとに細い線を引いた1つのブロックです。枚数は自由で、1から1000です。
