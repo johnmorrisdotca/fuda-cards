@@ -1,18 +1,19 @@
 <!doctype html>
-<!-- The Card Studio's source. `pnpm site` fills each "family:" line from scripts/family-template.mjs, which every package of the family shares, and writes site/index.html; the paths
+<!-- The Card Studio's source. `pnpm site` fills each "family:" line from kazoku-ui, and writes site/index.html; the paths
      below are the paths of that page (the site's root), where demo/ and dist/ are folders beside it. scripts/pages.mjs does the same for the tests' server. -->
 <html lang="en">
   <head>
-    <!-- family:head -->
+    <!--family:head-->
     <style>fuda-card:where(:not(:defined)){display:inline-block;width:300px;aspect-ratio:2.5/3.5;overflow:hidden;visibility:hidden}fuda-collection:where(:not(:defined)){display:block;min-height:calc(var(--fuda-stage-height,clamp(300px,calc(100svh - 440px),620px)) + 380px)}</style>
     <!-- family:icon -->
-    <link rel="stylesheet" href="demo/family.css" />
+    <link rel="stylesheet" href="family.css" />
     <link rel="stylesheet" href="demo/studio.css" />
     <!-- family:importmap -->
   </head>
   <body>
     <main>
       <!-- family:header -->
+      <!--frame:header-->
       <div class="studio">
         <section class="fam-felt studio-felt" aria-label="Card">
           <div class="studio-stage" id="stage" tabindex="0" role="group">
@@ -43,9 +44,11 @@
         </div>
       </div>
       <!-- family:unreviewed -->
+      <!--frame:credits-->
       <!-- family:footer -->
     </main>
     <!-- family:script -->
+    <!--frame:script-->
     <script type="module" src="demo/studio.js"></script>
   </body>
 </html>

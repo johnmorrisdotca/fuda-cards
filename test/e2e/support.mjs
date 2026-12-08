@@ -122,24 +122,23 @@ export async function pressFit(scope) {
 }
 
 /**
- * A static server for the repository. The Card Studio and the Builder are written from their templates with the family's header and footer, by the same
- * function that `pnpm site` uses, so a test opens the page the site publishes; everything else is a file of the repository.
+ * A static server for the repository. The demo pages are rendered by the same function that `pnpm site` uses.
  */
 export function serve(port, dir = root) {
   return createServer(async (req, res) => {
-    const pathname = req.url.split("?")[0];
+    const address = req.url.split("?")[0];
+    const pathname = address === "/" ? "/index.html" : address;
     try {
       if (dir === root && PAGE_ADDRESSES[pathname]) {
         res.writeHead(200, { "Content-Type": "text/html" }).end(renderPage(PAGE_ADDRESSES[pathname]));
         return;
       }
       if (dir === root && MADE_FILES[pathname]) {
-        res.writeHead(200, { "Content-Type": "text/javascript" }).end(MADE_FILES[pathname]());
+        res.writeHead(200, { "Content-Type": types[extname(pathname)] }).end(MADE_FILES[pathname]());
         return;
       }
-      const path = pathname === "/" ? "/index.html" : pathname;
-      const body = await readFile(resolve(dir, `.${path}`));
-      res.writeHead(200, { "Content-Type": types[extname(path)] ?? "text/plain" }).end(body);
+      const body = await readFile(resolve(dir, `.${pathname}`));
+      res.writeHead(200, { "Content-Type": types[extname(pathname)] ?? "text/plain" }).end(body);
     } catch {
       res.writeHead(404).end();
     }

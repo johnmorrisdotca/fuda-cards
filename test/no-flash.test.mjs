@@ -18,7 +18,7 @@ test("every demo page that uses a fuda element carries the line in its head befo
     "demo/collections-component.html",
     "demo/live-3d.html",
     "demo/embed.html",
-    "demo/embed-collection.html",
+    "demo/collection-embed.html",
   ];
   const made = { "the Card Studio": renderPage("index"), "the Builder": renderPage("builder") };
   for (const page of [...pages, ...Object.keys(made)]) {

@@ -46,6 +46,7 @@ Each needs genuine distinct presentation, responsive layout, selection and keybo
 - [~] Collection records accept complete card images and flat object images. The host can supply a live scene for an item through `collection.live`. Custom-framed collection records remain planned.
 
 ## Delivery and quality
+- [~] The demos use the shared page frame and the Builder uses the shared embed panel. Static checks cover the generated pages. Browser review of the new layout and controls remains open.
 - [~] The local check covers lint, types, build, size and unit tests. The browser gate and packed examples cover separate entry points. Real-device and assistive-technology testing remain open.
 - [~] Static demo site built and GitHub Pages workflow deployed successfully; public URL accessibility remains unverified from this cloud environment.
 - [ ] Large-collection performance, lazy loading, network errors, security, image and model attribution.

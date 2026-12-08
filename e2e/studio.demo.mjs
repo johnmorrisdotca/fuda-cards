@@ -130,12 +130,13 @@ test.describe("the Card Studio", () => {
     await open(page, "/");
     await drawn(page);
     const before = await page.locator("#card").boundingBox();
-    await page
-      .locator('kazoku-language-picker button[data-lang="ja"], kazoku-language-picker [lang="ja"]')
-      .first()
-      .click();
+    await page.locator("kazoku-menu.fam-menu button.opener").click();
+    await page.locator('kazoku-language-picker button[data-v="ja"]').click();
+    await page.keyboard.press("Escape");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
     await expect(page.locator("#opt-tab-look")).toHaveText("見た目");
+    await expect(page.locator("kazoku-page-header")).toContainText("カードスタジオ");
+    await expect(page).toHaveTitle(/カードスタジオ/);
     const after = await page.locator("#card").boundingBox();
     expect(Math.abs(after.x - before.x) + Math.abs(after.y - before.y)).toBeLessThan(4);
   });
@@ -253,30 +254,34 @@ test.describe("the Builder", () => {
     const errors = await open(page, "/builder.html");
     await page.waitForFunction(() => document.documentElement.dataset.ready === "true");
     expect(await fits(page)).toBe(true);
-    await expect(page.locator("#bld-code")).toContainText("<fuda-card");
+    const panel = page.locator("#bld-embed");
+    const code = panel.locator('[part="code"]');
+    await expect(code).toContainText("<fuda-card");
+    await expect(code).toContainText("/+esm");
     await page.locator("#opt-tab-look").click();
     await page.locator('[data-option="variant"] button[data-value="sport"]').click();
-    await expect(page.locator("#bld-code")).toContainText('variant="sport"');
+    await expect(code).toContainText('variant="sport"');
     await page.waitForFunction(() => /variant=sport/.test(location.hash));
     for (const format of ["iframe", "react", "vue", "svelte", "angular", "module", "url"]) {
-      await page.locator(`#bld-tab-${format}`).click();
-      await expect(page.locator("#bld-code")).not.toHaveText("");
+      await panel.locator(`button[data-kind="${format}"]`).click();
+      await expect(code).not.toHaveText("");
     }
-    await page.locator("#bld-tab-iframe").click();
-    await expect(page.locator("#bld-code")).toContainText("demo/embed.html?");
+    await panel.locator('button[data-kind="iframe"]').click();
+    await expect(code).toContainText("demo/embed.html?");
+    await expect(page).toHaveURL(/show=iframe$/);
+    await expect(panel.locator('[part="open"]')).toHaveAttribute("href", /demo\/embed\.html\?.*variant=sport/);
+    await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/index.html");
     await page.locator('#bld-makers button[data-maker="collection"]').click();
     await expect(page.locator("#bld-stage fuda-collection")).toBeVisible();
-    await page.locator("#bld-tab-element").click();
-    await expect(page.locator("#bld-code")).toContainText("<fuda-collection");
+    await panel.locator('button[data-kind="element"]').click();
+    await expect(code).toContainText("<fuda-collection");
     expect(await page.locator("details, summary").count(), "nothing folds open").toBe(0);
     expect(errors).toEqual([]);
   });
 });
 
 test.describe("the embed pages", () => {
-  test("a card from its address: the settings and the picture are the address's, and nothing else is on the page", async ({
-    page,
-  }) => {
+  test("a card from its address, with a compact credits link", async ({ page }) => {
     const errors = await open(
       page,
       "/demo/embed.html?title=Explorer+One&variant=sport&finish=matte&stack=10&wear=mint",
@@ -284,7 +289,8 @@ test.describe("the embed pages", () => {
     await page.waitForFunction(() => document.querySelector("fuda-card")?.shadowRoot?.querySelector(".front"));
     await expect(page.locator("fuda-card")).toHaveAttribute("variant", "sport");
     await expect(page.locator("fuda-card")).toHaveAttribute("stack", "10");
-    expect(await page.locator("body > *:not(script)").count()).toBe(1);
+    await expect(page.locator("kazoku-page-credits[embed]")).toBeVisible();
+    await expect(page.locator("kazoku-page-header")).toHaveCount(0);
     expect(await fits(page)).toBe(true);
     expect(errors).toEqual([]);
   });
@@ -293,6 +299,8 @@ test.describe("the embed pages", () => {
     const errors = await open(page, "/demo/embed-collection.html?view=binder&cover=navy");
     await page.waitForFunction(() => document.querySelector("fuda-collection")?.shadowRoot?.querySelector(".book"));
     await expect(page.locator("fuda-collection")).toHaveAttribute("cover", "navy");
+    await expect(page.locator("kazoku-page-credits[embed]")).toBeVisible();
+    await expect(page.locator("kazoku-page-header")).toHaveCount(0);
     expect(await fits(page)).toBe(true);
     expect(errors).toEqual([]);
   });

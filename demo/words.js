@@ -41,9 +41,9 @@ export const WORDS = {
     makerCollection: "A collection",
     makerCardSays: "One <fuda-card>: its look, its words, its material, a stack of it, its wear and its motion.",
     makerCollectionSays: "A <fuda-collection> of eighteen sample cards, in any of its ten displays.",
-    codeTitle: "The code",
     codeText: "Choose how to put it on your page. Only the choices that differ from the defaults are in the code.",
-    copy: "Copy the code",
+    previewCredits: "The preview uses sample artwork. ",
+    creditsLink: "Data and credits",
     copied: "Copied.",
   },
   ja: {
@@ -86,9 +86,9 @@ export const WORDS = {
     makerCollection: "コレクション",
     makerCardSays: "<fuda-card>1枚です。見た目、文字、素材、山、傷み、動きを選べます。",
     makerCollectionSays: "18枚の見本カードを入れた<fuda-collection>です。10種類の表示から選べます。",
-    codeTitle: "コード",
     codeText: "ページへの載せ方を選んでください。コードには、初期値と違う選択だけが入ります。",
-    copy: "コードをコピー",
+    previewCredits: "プレビューには見本の絵柄を使っています。",
+    creditsLink: "データと出典",
     copied: "コピーしました。",
   },
 };
