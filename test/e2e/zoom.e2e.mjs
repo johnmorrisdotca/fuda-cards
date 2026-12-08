@@ -1,5 +1,5 @@
 // Browser test: run with `pnpm test:e2e` (needs Playwright; skipped when missing).
-// Every display view gets Zoom in and out, Fit, Ctrl+wheel, pinch and a drag to move, on a desk and on a phone.
+// Every display view gets Zoom in and out, Fit, Ctrl+wheel, pinch and a drag to turn and the middle button to move, on a desk and on a phone.
 
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
@@ -21,7 +21,7 @@ const geometry = (p, stage) =>
     const inner = { left: box.left + st.clientLeft, top: box.top + st.clientTop }; inner.right = inner.left + st.clientWidth; inner.bottom = inner.top + st.clientHeight;
     const cards = all('.card').map((c) => c.getBoundingClientRect()).filter((r) => r.width > 0);
     const outside = Math.max(0, ...cards.map((r) => Math.max(inner.left - r.left, r.right - inner.right, inner.top - r.top, r.bottom - inner.bottom)));
-    return { zoom: bar.state.zoom, panX: bar.state.panX, panY: bar.state.panY, outside, cards: cards.length, width: cards[0]?.width ?? 0, barTop: bar.getBoundingClientRect().top, barBottom: bar.getBoundingClientRect().bottom, scrollWidth: document.documentElement.scrollWidth, innerWidth, innerHeight };`,
+    return { zoom: bar.state.zoom, panX: bar.state.panX, panY: bar.state.panY, yaw: bar.state.yaw, outside, cards: cards.length, width: cards[0]?.width ?? 0, barTop: bar.getBoundingClientRect().top, barBottom: bar.getBoundingClientRect().bottom, scrollWidth: document.documentElement.scrollWidth, innerWidth, innerHeight };`,
       );
       return read(stage);
     },
@@ -60,7 +60,17 @@ async function exercise(p, name, spec) {
   const idle = await spec.clicked(p);
   const size = p.viewportSize();
   const bar = (label) => p.getByRole("button", { name: label, exact: true });
-  const geo = () => geometry(p, stage);
+  const glided = () =>
+    p.waitForFunction(
+      ({ stage, find }) =>
+        new Function("stage", `${find} return q(stage).getAnimations({ subtree: true }).length === 0;`)(stage),
+      { stage, find },
+    );
+  // Read where a glide ends, not on the way.
+  const geo = async () => {
+    await glided();
+    return geometry(p, stage);
+  };
   const settle = () => p.waitForTimeout(450);
   await settle();
 
@@ -95,20 +105,24 @@ async function exercise(p, name, spec) {
   assert.ok((await geo()).panX < 0, here("the arrow pad did not move the view"));
   await bar("More").click(); // back to the basic bar, for the views after this one: the reader's choice is remembered
 
+  await p.locator(stage).scrollIntoViewIfNeeded();
   const grab = await aim(p, stage, spec.cards);
-  const before = await geo();
-  await p.mouse.move(grab.x, grab.y);
-  await p.mouse.down();
-  await p.mouse.move(grab.x + 40, grab.y + 30, { steps: 4 });
-  await p.mouse.up();
-  const moved = await geo();
-  assert.ok(
-    Math.hypot(moved.panX - before.panX, moved.panY - before.panY) > 20,
-    here("a drag over a card did not move the view"),
-  );
+  const dragOver = async (button) => {
+    const at = await geo();
+    await p.mouse.move(grab.x, grab.y);
+    await p.mouse.down({ button });
+    await p.mouse.move(grab.x + 40, grab.y + 30, { steps: 4 });
+    await p.mouse.up({ button });
+    const now = await geo();
+    return { turned: Math.abs(now.yaw - at.yaw), moved: Math.hypot(now.panX - at.panX, now.panY - at.panY) };
+  };
+  // The middle button and a drag moves the view, and never clicks the card under it (a plain drag turns it: checked at the end).
+  const middle = await dragOver("middle");
+  assert.ok(middle.moved > 20, here("a middle-button drag over a card did not move the view"));
   assert.equal(await spec.clicked(p), idle, here("a drag over a card must not click it"));
 
   await pressFit(p);
+  await glided();
   const back = await geo();
   assert.equal(back.zoom, 1, here("Fit after + must return to zoom 1"));
   assert.equal(Math.round(back.width), Math.round(fit.width), here("Fit after + must show the cards as before"));
@@ -126,6 +140,10 @@ async function exercise(p, name, spec) {
   await p.locator(stage).focus();
   await p.keyboard.press("+");
   assert.ok((await geo()).zoom > 1, here("the + key must zoom"));
+  // A plain drag over a card turns the view (a view that cannot turn moves instead), and never clicks the card; the 0 key then puts the angle back.
+  const plain = await dragOver("left");
+  assert.ok(plain.turned > 2 || plain.moved > 20, here("a drag over a card neither turned nor moved the view"));
+  assert.equal(await spec.clicked(p), idle, here("a drag over a card must not click it"));
   await p.keyboard.press("0");
   assert.equal((await geo()).zoom, 1, here("the 0 key must return to Fit"));
 
@@ -155,11 +173,7 @@ async function exercise(p, name, spec) {
     assert.ok((await geo()).zoom > zoomed, here("moving on must keep the zoom"));
   }
   await pressFit(p);
-  await p.waitForFunction(
-    ({ stage, find }) =>
-      new Function("stage", `${find} return q(stage).getAnimations({ subtree: true }).length === 0;`)(stage),
-    { stage, find },
-  ); // Fit after moving on glides back: measured where it ends, not on the way
+  await glided(); // Fit after moving on glides back: measured where it ends, not on the way
   const end = await geo();
   assert.ok(end.outside <= 2 && end.zoom === 1, here("the last Fit does not show everything"));
   assert.ok(end.scrollWidth <= end.innerWidth, here("the page is wider than the window"));

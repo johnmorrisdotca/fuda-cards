@@ -98,9 +98,9 @@
   min-width: 5rem;
   border-radius: 8px;
 }
-/* The choosers have no size until they are defined, and the nav's words arrive after the page. Reserve both so the studio does not jump when they appear. The pill widths are the Japanese ones, the wider of the two languages. */
+/* The Menu has no size until it is defined, and the nav's words arrive after the page. Reserve both so the studio does not jump when they appear. The pill widths are the Japanese ones, the wider of the two languages. */
 header nav {
-  min-height: 6.5rem;
+  min-height: 3rem;
 }
 header nav a[data-say="toStudio"] {
   min-width: 131px;
@@ -123,21 +123,23 @@ header nav a[data-say="toLive"] {
 header nav a[data-say="pageDocs"] {
   min-width: 116px;
 }
-kazoku-language-picker:where(:not(:defined)) {
+kazoku-menu:where(:not(:defined)) {
   display: inline-block;
-  width: 158px;
-  height: 48px;
-  vertical-align: middle;
-}
-kazoku-theme-switch:where(:not(:defined)) {
-  display: inline-block;
-  width: 270px;
+  overflow: hidden;
+  width: 89px;
   height: 48px;
   vertical-align: middle;
 }
 @media (max-width: 700px) {
+  /* The page frame's header takes a line of its own here, so the line about the name leaves to keep the zoom number on the first screen. */
+  header .intro {
+    min-height: 110px;
+  }
+  header .intro .name {
+    display: none;
+  }
   header nav {
-    min-height: 264px;
+    min-height: 156px;
   }
   /* The wider Japanese pills add a row here, and the zoom number leaves the first screen. The phone reserves the English pills. */
   header nav a[data-say="toStudio"] {
@@ -161,9 +163,6 @@ kazoku-theme-switch:where(:not(:defined)) {
   header nav a[data-say="pageDocs"] {
     min-width: 65px;
   }
-  kazoku-theme-switch:where(:not(:defined)) {
-    width: 152px;
-  }
 }
 @media (max-width: 860px) {
   .studio {
@@ -176,6 +175,10 @@ kazoku-theme-switch:where(:not(:defined)) {
   .studio-felt {
     padding: 0 12px;
     gap: 4px;
+  }
+  .studio-felt kazoku-view-controls:where(:not(:defined)) {
+    display: block;
+    min-height: 220px;
   }
   .studio-stage {
     height: 230px;

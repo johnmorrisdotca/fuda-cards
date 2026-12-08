@@ -174,7 +174,8 @@ for (const [name, path, ready] of pages.slice(0, 2)) {
       await p.goto(origin + path + (name === "collection" ? "?view=deck" : ""));
       await p.waitForFunction(ready);
       await p.locator("kazoku-view-controls").getByRole("button", { name: "Auto-turn", exact: true }).click();
-      await sleep(400);
+      // A turn started in the first moments of the page can take a second or two to begin (kazoku-ui 1.3): wait for it, then count.
+      for (let i = 0; i < 24 && !(await inPage(p, "return Math.abs(bar.state.yaw) > 0.5;")); i++) await sleep(250);
       const seen = await framesOver(p, 1000);
       assert.ok(seen.requests > 3 && seen.moved, `${name}: the turn should run while seen (${JSON.stringify(seen)})`);
       assert.ok(
@@ -227,9 +228,12 @@ test("the speed is in sight while the view turns and the basic bar stays small",
       await p.waitForFunction(() => document.querySelector("#view").state.turning);
       assert.equal(await pace.isVisible(), true, `${device}: the speed shows while it turns`);
       if (SHOTS) await p.screenshot({ path: `${SHOTS}/bar-turning-${device}.png` });
-      assert.match(await pace.textContent(), /Medium/);
+      const speed = await pace.textContent();
+      assert.match(speed, /\d+ (s|min)/, `${device}: the speed says how long one turn takes`);
       await pace.click();
-      assert.match(await pace.textContent(), /Fast/, `${device}: a press steps to the next speed`);
+      const faster = await pace.textContent();
+      assert.match(faster, /\d+ (s|min)/, `${device}: the speed still says how long one turn takes`);
+      assert.notEqual(faster, speed, `${device}: a press steps to the next speed`);
       await p.locator("#view").getByRole("button", { name: "Auto-turn", exact: true }).click();
       await p.locator("#view").getByRole("button", { name: "More", exact: true }).click();
       assert.equal(
