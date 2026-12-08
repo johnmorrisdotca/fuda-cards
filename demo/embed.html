@@ -9,15 +9,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex" />
     <meta name="color-scheme" content="light dark" />
-    <title>Fuda Cards: a card</title>
+    <!--frame:head-->
     <style>fuda-card:where(:not(:defined)){display:inline-block;width:300px;aspect-ratio:2.5/3.5;overflow:hidden;visibility:hidden}fuda-collection:where(:not(:defined)){display:block;min-height:calc(var(--fuda-stage-height,clamp(300px,calc(100svh - 440px),620px)) + 380px)}</style>
     <style>
       html, body { margin: 0; height: 100%; background: transparent; }
-      body { display: flex; align-items: center; justify-content: center; overflow: hidden; }
-      fuda-card { --fuda-perspective: 2400px; width: min(300px, calc(100vw - 32px), calc((100vh - 32px) / 1.4)); }
+      body { display: grid; grid-template-rows: minmax(0, 1fr) auto; place-items: center; }
+      kazoku-page-credits { grid-row: 2; }
+      fuda-card { --fuda-perspective: 2400px; width: min(300px, calc(100vw - 32px), calc((100vh - 40px) / 1.4)); }
     </style>
   </head>
   <body>
+    <!--frame:credits-->
+    <!--frame:script-->
     <script type="module" src="embed.js"></script>
   </body>
 </html>

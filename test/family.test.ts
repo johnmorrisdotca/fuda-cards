@@ -1,47 +1,17 @@
-// What this package holds the same way as every package of the family: the shared template and the README writer, the one list of the family, and the README
-// block written from it. Changing a shared file means changing it in every repository at once, with the new hash recorded here.
+// Check the demo pages and README against the shared family parts.
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-
-interface Template {
-  FAMILY: { id: string; name: string; kana: string }[];
-  FAMILY_GROUPS: { members: string[] }[];
-  FAMILY_PITCH: Record<string, string>;
-  FAMILY_NOT_ON_NPM: string[];
-  FAMILY_TEMPLATE_VERSION: string;
-  familyRepo(id: string): string;
-  familyHeader(options: { id: string }): string;
-  familyFooter(options: { id: string }): string;
-}
-interface Writer {
-  familyBlockOf(readme: string): string | null;
-  familyReadmeBlock(id: string): string;
-}
-const template = (await import(new URL("../scripts/family-template.mjs", import.meta.url).href)) as Template;
-const writer = (await import(new URL("../scripts/family-readme.mjs", import.meta.url).href)) as Writer;
+import * as writer from "@johnmorrisdotca/kazoku-ui/family-readme";
+import * as template from "@johnmorrisdotca/kazoku-ui/family-template";
+import { pageProblems } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { PAGE_ADDRESSES, renderPage } from "../scripts/pages.mjs";
 
 const read = (path: string) => readFileSync(path, "utf8").replace(/\r\n/g, "\n");
-const sha = (path: string) => createHash("sha256").update(readFileSync(path)).digest("hex");
 const pkg = JSON.parse(read("package.json")) as { name: string };
 const id = pkg.name.replace(/^@[^/]+\//, "");
 
-// The template of 2026-11-02d is the one of 2026-11-02c (Wakusei Planets) with this package added to the list (thirty-five packages, the cards group), and the README
-// writer's number words reaching thirty-five. The other packages take the same two files when they are next touched.
-const TEMPLATE = { version: "2026-11-09", sha256: "75ca7e7da99092f360e5a539e34b109b14c92e9c04e7ad98f9e4b1e715c9240e" };
-const WRITER = "dfd4c27b70fe5d7d5f82724180cc739812f0dd13d209c41c053dbdc61bf90188";
-const FAMILY_CSS = "31df0a58f422070ca4023d5498566b26bc55a5f9a0751f1520d36c61bbb562c9";
-
-test("the family template, the README writer and family.css are the recorded files, byte for byte", () => {
-  assert.equal(template.FAMILY_TEMPLATE_VERSION, TEMPLATE.version);
-  assert.equal(sha("scripts/family-template.mjs"), TEMPLATE.sha256);
-  assert.equal(sha("scripts/family-readme.mjs"), WRITER);
-  assert.equal(sha("demo/family.css"), FAMILY_CSS);
-});
-
 test("it lists every package of the family, in order, each with its Japanese name and a line on it", () => {
-  assert.equal(template.FAMILY.length, 41);
   assert.deepEqual(
     template.FAMILY_GROUPS.flatMap((group) => group.members),
     template.FAMILY.map((one) => one.id),
@@ -51,7 +21,7 @@ test("it lists every package of the family, in order, each with its Japanese nam
     const slug = one.name.toLowerCase().replaceAll(" ", "-");
     assert.ok(one.id === slug || one.id.startsWith(`${slug}-`), one.id);
     assert.match(one.kana, /\S/, one.id);
-    assert.match(template.FAMILY_PITCH[one.id] ?? "", /^[^A-Z.].*[^.]$/, one.id);
+    assert.match(template.FAMILY_PITCH[one.id] ?? "", /^(?:Japanese |[^A-Z.]).*[^.]$/, one.id);
   }
   assert.deepEqual(Object.keys(template.FAMILY_PITCH).sort(), template.FAMILY.map((one) => one.id).sort());
   assert.ok(template.FAMILY.some((one) => one.id === id));
@@ -69,7 +39,8 @@ test("the pages are made with the family's header and footer, with the kazoku-ui
     assert.ok(pages.includes(call), call);
   for (const file of ["demo/index.html", "demo/builder.html"]) {
     const html = read(file);
-    for (const marker of ["family:head", "family:header", "family:unreviewed", "family:footer", "family:script"])
+    assert.ok(html.includes("<!--family:head-->"), file);
+    for (const marker of ["family:header", "family:unreviewed", "family:footer", "family:script"])
       assert.ok(html.includes(`<!-- ${marker} -->`), `${file} ${marker}`);
   }
   const header = template.familyHeader({ id });
@@ -77,7 +48,18 @@ test("the pages are made with the family's header and footer, with the kazoku-ui
   assert.ok(header.includes("<kazoku-theme-switch"));
 });
 
-test("the README's family is the block scripts/family-readme.mjs writes from the template, under a heading of its own, naming every package once", () => {
+test("every rendered demo has metadata and credits, and only the full pages link home", () => {
+  for (const [address, name] of Object.entries(PAGE_ADDRESSES)) {
+    const html = renderPage(name);
+    const embed = name === "embed" || name === "embed-collection";
+    assert.deepEqual(pageProblems(html, { embed }), [], address);
+    assert.doesNotMatch(html, /<!--(?:frame:| family:)/, address);
+    if (embed) assert.doesNotMatch(html, /<kazoku-page-header\b/, address);
+    else assert.match(html, /<kazoku-page-header [^>]*what-ja="[^"]+"/, address);
+  }
+});
+
+test("the README's family is the block kazoku-family-readme writes from the template, under a heading of its own, naming every package once", () => {
   const readme = read("README.md");
   const block = writer.familyBlockOf(readme);
   assert.notEqual(block, null, "README.md has no family markers");

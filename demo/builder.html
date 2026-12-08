@@ -2,16 +2,17 @@
 <!-- The Builder's source: see demo/index.html for how the "family:" lines are filled. -->
 <html lang="en">
   <head>
-    <!-- family:head -->
+    <!--family:head-->
     <style>fuda-card:where(:not(:defined)){display:inline-block;width:300px;aspect-ratio:2.5/3.5;overflow:hidden;visibility:hidden}fuda-collection:where(:not(:defined)){display:block;min-height:calc(var(--fuda-stage-height,clamp(300px,calc(100svh - 440px),620px)) + 380px)}</style>
     <!-- family:icon -->
-    <link rel="stylesheet" href="demo/family.css" />
+    <link rel="stylesheet" href="family.css" />
     <link rel="stylesheet" href="demo/studio.css" />
     <!-- family:importmap -->
   </head>
   <body>
     <main>
       <!-- family:header -->
+      <!--frame:header-->
       <div class="studio builder">
         <div class="studio-side">
           <section class="fam-felt studio-felt" aria-labelledby="bld-preview-title">
@@ -36,20 +37,13 @@
           <div class="fam-panels" id="controls" data-testid="controls"></div>
         </div>
       </div>
-      <section class="more builder-code" aria-labelledby="bld-code-title">
-        <h2 id="bld-code-title" data-say="codeTitle"></h2>
-        <p data-say="codeText"></p>
-        <div class="fam-tabs" role="tablist" id="bld-formats" data-testid="bld-formats"></div>
-        <div id="bld-panel" role="tabpanel" data-testid="bld-panel">
-          <pre><code id="bld-code" data-testid="bld-code"></code></pre>
-          <div class="fam-actions"><button class="fam-button" data-primary="true" id="bld-copy" type="button" data-say="copy" data-testid="bld-copy"></button></div>
-          <p class="fam-fine" id="bld-code-copied" aria-live="polite"></p>
-        </div>
-      </section>
+      <kazoku-embed-panel id="bld-embed" class="builder-code" heading no-preview no-size></kazoku-embed-panel>
       <!-- family:unreviewed -->
+      <!--frame:credits-->
       <!-- family:footer -->
     </main>
     <!-- family:script -->
+    <!--frame:script-->
     <script type="module" src="demo/builder.js"></script>
   </body>
 </html>

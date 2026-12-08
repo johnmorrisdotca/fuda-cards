@@ -2,6 +2,7 @@
 // embed builder (formats, defaults left out, the address of a setup), and the controls are the Studio's own tabs. The setup is in the address after the #, so a link opens the same one.
 import "../dist/element-define.js";
 import { VERSION } from "../dist/index.js";
+import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import { mountControls } from "./controls.js";
 import { FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder } from "./family-embed-builder.js";
 import { GROUPS, LEFT_OUT, OPTIONS } from "./options.js";
@@ -22,6 +23,9 @@ const api = familyEmbedBuilder({
   leftOut: LEFT_OUT,
   component: "FudaCard",
   selector: "app-fuda-card",
+  code: ({ format, cdn, tagOf, spec, attrs }) => {
+    if (format === "element") return `<script type="module" src="${cdn}/+esm"></script>\n${tagOf(spec, attrs)}`;
+  },
   makers: {
     card: {
       names: "card",
@@ -68,7 +72,10 @@ const SAMPLE = Array.from({ length: 18 }, (_, i) => ({ id: `c${i + 1}`, name: `C
 const state = api.restoreState(location.hash, INITIAL);
 let { maker } = state;
 const { settings } = state;
-let format = new URLSearchParams(location.hash.replace(/^#/, "")).get("show") ?? "";
+const requestedFormat = new URLSearchParams(location.hash.slice(1)).get("show");
+const panel = $("bld-embed");
+panel.kinds = FORMATS;
+panel.kind = FORMATS.includes(requestedFormat) ? requestedFormat : FORMATS[0];
 
 const page = globalThis.familyLanguage({ id: "fuda-cards", words: WORDS, onChange: () => draw() });
 const say = (key, values = {}) =>
@@ -98,64 +105,46 @@ function drawPreview() {
   preview = element;
 }
 
+panel.generate = ({ kind }) => api.codeFor(maker, kind, OPTIONS, settings) ?? "";
+panel.note = () => say("codeText");
+panel.credits = () => [
+  say("previewCredits"),
+  { text: say("creditsLink"), href: "https://github.com/johnmorrisdotca/fuda-cards/blob/main/NOTICE.md" },
+];
+panel.addEventListener("kazoku-embedchange", ({ detail }) => {
+  if (detail.reason === "kind") keepAddress();
+});
+
 function drawCode() {
-  const formats = api.makers[maker].formats;
-  if (!formats.includes(format)) format = formats[0];
-  const tabs = $("bld-formats");
-  tabs.replaceChildren(
-    ...formats.map((name) => {
-      const tab = document.createElement("button");
-      tab.type = "button";
-      tab.setAttribute("role", "tab");
-      tab.id = `bld-tab-${name}`;
-      tab.dataset.format = name;
-      tab.setAttribute("aria-controls", "bld-panel");
-      tab.setAttribute("aria-selected", String(name === format));
-      tab.tabIndex = name === format ? 0 : -1;
-      tab.textContent = api.formats[name].label[page.lang];
-      tab.addEventListener("click", () => {
-        format = name;
-        drawCode();
-        keepAddress();
-        $(`bld-tab-${format}`).focus();
-      });
-      tab.addEventListener("keydown", (event) => {
-        const at = formats.indexOf(format);
-        const to = {
-          ArrowRight: Math.min(formats.length - 1, at + 1),
-          ArrowLeft: Math.max(0, at - 1),
-          Home: 0,
-          End: formats.length - 1,
-        }[event.key];
-        if (to === undefined) return;
-        event.preventDefault();
-        format = formats[to];
-        drawCode();
-        keepAddress();
-        $(`bld-tab-${format}`).focus();
-      });
-      return tab;
-    }),
-  );
-  $("bld-panel").setAttribute("aria-labelledby", `bld-tab-${format}`);
-  $("bld-code").textContent = api.codeFor(maker, format, OPTIONS, settings) ?? "";
-  $("bld-code").dataset.format = format;
-  $("bld-copy").disabled = $("bld-code").textContent === "";
+  if (panel.lang !== page.lang) {
+    panel.lang = page.lang;
+    panel.labels = Object.fromEntries(FORMATS.map((format) => [format, api.formats[format].label[page.lang]]));
+    panel.docsHref = page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html";
+  }
+  panel.openHref = api.embedAddress(OPTIONS, settings, maker);
+  panel.update();
 }
 
 function keepAddress() {
-  history.replaceState(null, "", `#${api.toAddress(maker, OPTIONS, settings)}&show=${format}`);
+  history.replaceState(null, "", `#${api.toAddress(maker, OPTIONS, settings)}&show=${panel.kind}`);
 }
 
 let typing = 0;
 function changed() {
   clearTimeout(typing);
-  typing = setTimeout(() => {
-    drawPreview();
-    drawCode();
-    keepAddress();
-  }, 120);
+  typing = 0;
+  drawPreview();
+  drawCode();
+  keepAddress();
 }
+
+panel.addEventListener(
+  "click",
+  () => {
+    if (typing) changed();
+  },
+  true,
+);
 
 const controls = mountControls({
   into: $("controls"),
@@ -163,7 +152,10 @@ const controls = mountControls({
   settings,
   lang: () => page.lang,
   say,
-  onChange: changed,
+  onChange: () => {
+    clearTimeout(typing);
+    typing = setTimeout(changed, 120);
+  },
 });
 
 function draw() {
@@ -172,9 +164,7 @@ function draw() {
   $("bld-maker-says").textContent = say(api.makers[maker].description);
   controls.draw();
   previewKey = "";
-  drawPreview();
-  drawCode();
-  keepAddress();
+  changed();
 }
 
 for (const button of $("bld-makers").children) {
@@ -199,7 +189,6 @@ const copy = async (text, into, word) => {
     into.textContent = "";
   }
 };
-$("bld-copy").addEventListener("click", () => void copy($("bld-code").textContent, $("bld-code-copied"), "copied"));
 $("bld-link").addEventListener("click", () => {
   keepAddress();
   void copy(location.href, $("bld-copied"), "linkCopied");

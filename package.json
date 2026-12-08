@@ -64,25 +64,25 @@
     "check": "pnpm lint && pnpm typecheck && pnpm build && pnpm check:size && pnpm test",
     "test:e2e": "pnpm build && node scripts/e2e.mjs",
     "test:freeze": "pnpm site && node scripts/e2e.mjs live-3d",
-    "dev": "pnpm build && node scripts/dev.mjs",
-    "site": "pnpm build && node scripts/site.mjs",
+    "dev": "pnpm site && node scripts/dev.mjs",
+    "site": "pnpm build && node scripts/site.mjs && kazoku-family-css site && kazoku-parts site",
     "screenshots:readme": "pnpm site && node scripts/readme-pictures.mjs",
     "docs:api": "pnpm build && node scripts/docs.mjs api",
-    "docs:check": "pnpm build && node scripts/docs.mjs check && node scripts/docs-site.mjs check",
+    "docs:check": "pnpm build && node scripts/docs.mjs check && kazoku-docs-site check",
     "test:readme": "pnpm build && node scripts/check-readme-examples.mjs",
     "lint": "biome check .",
     "format": "biome check --write .",
     "check:size": "node scripts/check-size.mjs",
     "test:package": "pnpm build && node scripts/check-package.mjs",
     "check:standard": "node scripts/check-standard.mjs",
-    "family:readme": "node scripts/family-readme.mjs",
-    "docs:site": "pnpm build && node scripts/docs-site.mjs build",
-    "size": "node scripts/docs-site.mjs size",
+    "family:readme": "kazoku-family-readme",
+    "docs:site": "pnpm build && kazoku-docs-site build",
+    "size": "kazoku-docs-site size",
     "test:usage": "pnpm site && node scripts/check-usage.ts",
-    "test:demo": "pnpm site && node scripts/docs-site.mjs build && playwright test"
+    "test:demo": "pnpm site && kazoku-docs-site build && playwright test"
   },
   "dependencies": {
-    "@johnmorrisdotca/kazoku-ui": "^0.12.0"
+    "@johnmorrisdotca/kazoku-ui": "^1.3.0"
   },
   "peerDependencies": {
     "three": ">=0.160.0"

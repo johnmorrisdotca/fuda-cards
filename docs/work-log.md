@@ -342,3 +342,9 @@
 
 - The English and Japanese card element guides show two original narrow card faces sized from the sheet measurements in two Met collection records, read from the Met's object API. The examples use Fuda's ordinary paper and back.
 - A grading holder example and a relic thickness citation were not added: the holder maker's and the card maker's pages could not be fetched and checked.
+
+## 2026-12-09 — Shared demo frame (KAZOKU-UI-164)
+
+- Migrated the demo and docs build to kazoku-ui 1.3.0. Each of the ten demo pages has generated metadata and credits, and the full pages have a Home link. Both iframe addresses still work.
+- The Builder uses the shared embed panel with the existing card and collection previews, choices, eight code formats and saved format in the URL. The Custom element tab uses the CDN’s bundled ESM entry.
+- The shared standard, all 74 package tests, the site and docs builds, the docs and generated README checks, bundle measurement, the packed-package check and four usage checks passed. All ten demo URLs answered on port 8102. Browser checks remain for the lander.

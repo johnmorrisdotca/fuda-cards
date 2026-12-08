@@ -195,8 +195,6 @@ kazoku-theme-switch:where(:not(:defined)) {
   width: 100%;
 }
 .builder-code {
+  display: block;
   margin-top: 24px;
-}
-.builder-code pre {
-  max-height: 22rem;
 }

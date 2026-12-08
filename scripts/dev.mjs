@@ -1,12 +1,16 @@
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
+import process from "node:process";
 
-const root = resolve(".");
+const root = resolve("site");
+const port = Number(process.env.PORT ?? 8100);
 const types = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".glb": "model/gltf-binary",
   ".svg": "image/svg+xml",
   ".jpg": "image/jpeg",
   ".png": "image/png",
@@ -32,4 +36,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404).end("Not found");
   }
-}).listen(8100, "127.0.0.1", () => console.log("Fuda: http://localhost:8100"));
+}).listen(port, "127.0.0.1", () => console.log(`Fuda: http://localhost:${port}`));
