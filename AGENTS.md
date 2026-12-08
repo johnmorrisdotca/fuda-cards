@@ -6,7 +6,7 @@ Everything above the marker is the same in every package repo: change it here, t
 Everything below the marker belongs to the repo. Public repo: no private hosts, addresses, home paths, logins or keys.
 -->
 
-This repo is one of a family of npm packages. The rules every package repo shares are below; what differs is in the **Facts** table under the marker.
+This repo is one of the family of John Morris's npm packages. The rules every package repo shares are below; what differs is in the **Facts** table under the marker.
 
 ## Read first
 
@@ -20,16 +20,16 @@ This repo is one of a family of npm packages. The rules every package repo share
 - **A gap in a shared part** (the view controls, theme switch, language picker, address state, save-as-image) is a `kazoku-ui:` ticket on the `kazoku-ui` board, not a copy or a workaround here.
 - **One agent per repo**, in a new git worktree from `origin/main`. Never work in the main checkout or in another agent's worktree.
 - **Ports.** Only the block in Facts. Check `lsof -iTCP:<port> -sTCP:LISTEN` first, stop only your own process by its PID, never `pkill`.
-- **Commits.** Under the maintainer's own name and email, Conventional Commits, subject 50 characters or less, no AI attribution, files added by name (never `git add -A`). Push fast-forward to `main` after `git fetch` and a rebase.
-- **Never.** GitHub issues, pull requests, discussions or comments; a token, key or private address in any file, commit or ticket; the maintainer's SPX, SPXN or SPXIS marks in an MIT package; anything that bills; a new package name, first publish, major version, deprecation or licence change without the maintainer's approval.
-- **Japanese.** Whatever is written in Japanese for the maintainer, give the English beside it. A docs page is in one language.
+- **Commits.** As John Morris <john@johnmorris.ca>, Conventional Commits, subject 50 characters or less, no AI attribution, files added by name (never `git add -A`). Push fast-forward to `main` after `git fetch` and a rebase.
+- **Never.** GitHub issues, pull requests, discussions or comments; a token, key or private address in any file, commit or ticket; John's SPX, SPXN or SPXIS marks in an MIT package; anything that bills; a new package name, first publish, major version, deprecation or licence change without John's yes.
+- **Japanese.** Whatever you write for John, give the English beside it. A docs page is in one language.
 
 ## Checks, release, hand-off
 
 - **Before every push** run the checks in Facts. Green locally, then green in CI after the push (`gh run watch`).
-- **Release.** Make a release commit (bump `package.json`, move the CHANGELOG's Unreleased block under the version), push it, wait for CI. **Do not tag and do not publish.** The maintainer runs the Release workflow (Actions → Release → Run workflow, from `main`). It checks the tag against `package.json`, runs the repo's check script, skips a version already on npm, tags `v<version>`, and publishes by trusted publishing. The repo's `release.yml` should call kazoku-ui's `reusable-release.yml` (kazoku-ui `docs/release-workflow.md`); the trusted-publisher entry on npmjs.com names `release.yml`.
+- **Release.** Make a release commit (bump `package.json`, move the CHANGELOG's Unreleased block under the version), push it, wait for CI. **Do not tag and do not publish.** John runs the Release workflow (Actions → Release → Run workflow, from `main`). It checks the tag against `package.json`, runs the repo's check script, skips a version already on npm, tags `v<version>`, and publishes by trusted publishing. The repo's `release.yml` should call kazoku-ui's `reusable-release.yml` (kazoku-ui `docs/release-workflow.md`); the trusted-publisher entry on npmjs.com names `release.yml`.
 - **Hand-off** for every finished ticket: write `<ticket-id>.json` and run `SPX_HANDOFF_PROJECT=<hand-off project> python3 -I scripts/handoff/handoff.py check|write <file>` from the spx-stats checkout (the variable on the same command line; the id is the ticket's whole id). Read the replies at the start and before you finish. Then release your hold: `pnpm task --board <board> release <id> --by "<who>"`.
-- **Report** in under 12 lines, first line `<your name>, ticket <id> (<title>)` (`subagent of <name>` for a subagent): what changed, shas, CI, anything the maintainer must decide, new tickets, and last `HAND-OFF WRITTEN: <path>`. If you stop for any reason, say so at once.
+- **Report** in under 12 lines, first line `<your name>, ticket <id> (<title>)` (`subagent of <name>` for a subagent): what changed, shas, CI, anything John must decide, new tickets, and last `HAND-OFF WRITTEN: <path>`. If you stop for any reason, say so at once.
 
 <!-- repo-specific: everything below this line belongs to this repo. A template update never touches it. -->
 
@@ -41,7 +41,7 @@ This repo is one of a family of npm packages. The rules every package repo share
 | Repo | `johnmorrisdotca/fuda-cards` |
 | Board | `modules` (tickets are `fuda-cards: F<n> ...`; `docs/task-board.md` keeps only the Done rows) |
 | Title prefix and `--area` | `fuda-cards` |
-| Ports | 8100-8199 (the port table): 8100 `pnpm dev`, 8101 reserved for tests, the browser tests use 8110-8119 (`FUDA_E2E_PORT_SHIFT=20` moves a second session's to 8130-8139), worktrees and scratch servers 8102-8109 and 8120 up |
+| Ports | 8100-8199 (John's port table): 8100 `pnpm dev`, 8101 reserved for tests, the browser tests use 8110-8119 (`FUDA_E2E_PORT_SHIFT=20` moves a second session's to 8130-8139), worktrees and scratch servers 8102-8109 and 8120 up |
 | Checks before a push | `pnpm check` (typecheck, build, tests), `pnpm test:e2e` (Playwright; set `PLAYWRIGHT_FROM` to a package.json that can resolve `playwright`) |
 | Release | `release.yml` calls kazoku-ui `reusable-release.yml`; trusted publisher entry: `release.yml` |
 | Hand-off project | `fuda-cards` |
