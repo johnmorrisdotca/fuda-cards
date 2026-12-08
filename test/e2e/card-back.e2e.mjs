@@ -45,6 +45,26 @@ test("a turned card shows its back, not the mirrored front, and has a true-scale
           height: Math.min(size.height, r.height + 40),
         };
       };
+      // The most one colour channel of one pixel differs between two screenshots. The same screen shot twice differs by 1 in a few edge pixels (the drawing of an edge at a slight angle is not exact), so a front glyph is a difference far above that.
+      const biggestDifference = (a, b) =>
+        p.evaluate(
+          async ([x, y]) => {
+            const read = async (data) => {
+              const image = new Image();
+              image.src = `data:image/png;base64,${data}`;
+              await image.decode();
+              const canvas = new OffscreenCanvas(image.width, image.height);
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(image, 0, 0);
+              return ctx.getImageData(0, 0, image.width, image.height).data;
+            };
+            const [one, two] = await Promise.all([read(x), read(y)]);
+            let most = one.length === two.length ? 0 : 255;
+            for (let i = 0; i < one.length && i < two.length; i++) most = Math.max(most, Math.abs(one[i] - two[i]));
+            return most;
+          },
+          [a.toString("base64"), b.toString("base64")],
+        );
       const shot = async (hide) => {
         await p.evaluate((css) => {
           document.querySelector("#card").shadowRoot.querySelector("#test-hide")?.remove();
@@ -75,7 +95,10 @@ test("a turned card shows its back, not the mirrored front, and has a true-scale
           assert.ok(hit.includes("face back"), `${name} ${yaw}: the back is not shown (${hit})`);
         const withFront = await shot("");
         const noFront = await shot(".front{display:none}");
-        assert.ok(withFront.equals(noFront), `${name} ${yaw}: front glyphs are drawn behind the back`);
+        assert.ok(
+          (await biggestDifference(withFront, noFront)) <= 3,
+          `${name} ${yaw}: front glyphs are drawn behind the back`,
+        );
       }
 
       await p.evaluate(() => document.querySelector("#card").shadowRoot.querySelector("#test-hide")?.remove());

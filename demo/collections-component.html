@@ -10,9 +10,10 @@
 <style>
 main{max-width:1100px;margin:auto;padding:1rem}
 h1{font-size:1.4rem;margin:.2rem 0}
-.top{margin:.3rem 0 .8rem;color:var(--fc-muted)}
+.top{margin:.2rem 0 .4rem;color:var(--fc-muted)}
 .top a{display:inline-flex;align-items:center;min-height:48px}
-fuda-collection{--fuda-stage-height:clamp(260px,calc(100svh - 620px),620px)}
+fuda-collection{--fuda-stage-height:clamp(180px,calc(100svh - 670px),620px)}
+@media(max-width:699px){fuda-collection:where(:not(:defined)){min-height:calc(var(--fuda-stage-height) + 780px)}}
 @media(max-width:600px){.long{display:none}.top{margin:.1rem 0 .4rem}}
 @media(min-width:700px){fuda-collection{--fuda-stage-height:clamp(300px,calc(100svh - 520px),620px)}}
 .tools{display:grid;gap:1rem;margin-top:1.2rem}
@@ -26,7 +27,7 @@ small{color:var(--fc-muted)}
 <!--frame:header-->
 
 <h1>Fuda collection views</h1>
-<p class="top"><a href="../index.html">← Card studio</a> · Choose a display, browse, select a card to inspect it. <span class="long">Zoom, Fit and move work in every view; the piles turn in 3D, fan open and give up a card to a pile beside them; the binder turns its pages.</span></p>
+<p class="top"><a href="../index.html">← Card studio</a><span class="long"> · Choose a display, browse, select a card to inspect it. Zoom, Fit and move work in every view; the piles turn in 3D, fan open and give up a card to a pile beside them; the binder turns its pages.</span></p>
 <fuda-collection address></fuda-collection>
 <section class="tools" aria-label="Collection tools">
   <label class="demo-field">Demo collector<select id="demo-user" aria-label="Demo user"></select></label>
