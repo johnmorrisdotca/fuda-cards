@@ -176,10 +176,6 @@ kazoku-menu:where(:not(:defined)) {
     padding: 0 12px;
     gap: 4px;
   }
-  .studio-felt kazoku-view-controls:where(:not(:defined)) {
-    display: block;
-    min-height: 220px;
-  }
   .studio-stage {
     height: 230px;
   }

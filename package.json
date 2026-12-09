@@ -82,7 +82,7 @@
     "test:demo": "pnpm site && kazoku-docs-site build && playwright test"
   },
   "dependencies": {
-    "@johnmorrisdotca/kazoku-ui": "^1.3.0"
+    "@johnmorrisdotca/kazoku-ui": "^1.3.3"
   },
   "peerDependencies": {
     "three": ">=0.160.0"
