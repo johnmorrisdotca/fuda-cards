@@ -126,6 +126,7 @@ test("binder options: ring or zip, cover colour, clear or black sheets, 4, 9 or 
     await pick(p, "Sheet", "black");
     await choice(p, "12");
     await p.waitForTimeout(400);
+    await p.waitForFunction(() => new URL(location.href).searchParams.get("pockets") === "12", null, { timeout: 8000 });
     const info = await shadow(
       p,
       `const book = root.querySelector('.book'), s = root.querySelector('.side'); return { zip: book.classList.contains('b-zip'), cover: getComputedStyle(book).backgroundColor, sheet: s.className, pockets: s.querySelectorAll('.pocket').length, cols: getComputedStyle(s).gridTemplateColumns.split(' ').length, tab: getComputedStyle(root.querySelector('.tab')).display, zipEdge: getComputedStyle(book, '::after').borderTopStyle }`,

@@ -311,6 +311,9 @@ test("the Animate and Speed choices are buttons, kept in the address, and the ad
     await choice(p, "open");
     await choice(p, "face-down");
     await p.waitForTimeout(400);
+    await p.waitForFunction(() => new URL(location.href).searchParams.get("land") === "face-down", null, {
+      timeout: 8000,
+    });
     const query = new URL(p.url()).searchParams;
     assert.deepEqual(
       [query.get("animate"), query.get("speed"), query.get("fan"), query.get("land")],
