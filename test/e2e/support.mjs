@@ -28,6 +28,7 @@ export const SOFTWARE_GL_ARGS = [
   "--use-angle=swiftshader",
   "--enable-unsafe-swiftshader",
   "--ignore-gpu-blocklist",
+  "--disable-gpu-rasterization",
 ];
 /** No browser outlives this; a test that needs longer is too long. */
 export const BROWSER_LIFE_MS = Number(process.env.FUDA_BROWSER_LIFE_MS) || 5 * 60_000;

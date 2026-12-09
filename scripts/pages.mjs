@@ -147,10 +147,6 @@ export const PAGE_ADDRESSES = Object.fromEntries(
   Object.entries(PAGES).map(([name, page]) => [`/${page.here ? "" : "demo/"}${name}.html`, name]),
 );
 
-/** The header's own height until its script defines it, so the page below does not move when it arrives. */
-const FRAME_HEADER_ROOM =
-  "<style>kazoku-page-header:where(:not(:defined)){display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;min-height:48px;overflow:hidden}kazoku-page-header:where(:not(:defined)) p{margin:0}kazoku-page-header:where(:not(:defined)) p:first-child{flex:1 1 20rem}@media (max-width:640px){kazoku-page-header:where(:not(:defined)){min-height:72px}kazoku-page-header:where(:not(:defined)) p:first-child{flex-basis:100%}}</style>";
-
 export function renderPage(name, thumbnails = "") {
   const page = PAGES[name];
   if (page === undefined) throw new Error(`There is no page called ${name}`);
@@ -178,9 +174,10 @@ export function renderPage(name, thumbnails = "") {
     "family:footer": familyFooter({ id: ID }),
     "family:script": `<script>${FAMILY_SCRIPT}</script>`,
     "frame:head": pageHeadHtml(texts),
-    "frame:header":
-      FRAME_HEADER_ROOM +
-      pageHeaderHtml(texts, { home, meta: true }).replace("<kazoku-page-header", `<kazoku-page-header${theme}`),
+    "frame:header": pageHeaderHtml(texts, { home, meta: true }).replace(
+      "<kazoku-page-header",
+      `<kazoku-page-header${theme}`,
+    ),
     "frame:credits": pageCreditsHtml(page.credits, { href: NOTICE, embed: page.embed }).replace(
       "<kazoku-page-credits",
       `<kazoku-page-credits${theme}`,
