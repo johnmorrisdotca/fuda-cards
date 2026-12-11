@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import { test } from "node:test";
 import { choose, chromium, launch, portShift, pressFit, serve } from "./support.mjs";
 
-const PORT = 8111 + portShift;
+const PORT = 8055 + portShift;
 const _root = resolve(import.meta.dirname, "../..");
 
 const sizes = [

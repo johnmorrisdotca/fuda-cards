@@ -7,7 +7,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { chromium, launch, offline, portShift, quiet, serve, sizes } from "./support.mjs";
 
-const PORT = 8114 + portShift;
+const PORT = 8058 + portShift;
 const origin = `http://127.0.0.1:${PORT}`;
 const ready = (p) =>
   p.waitForFunction(() => {

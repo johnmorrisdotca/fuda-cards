@@ -8,7 +8,7 @@ const root = resolve(import.meta.dirname, "..");
 const FILE_MS = Number(process.env.FUDA_E2E_FILE_MS) || 20 * 60_000;
 const MEMORY_KB = (Number(process.env.FUDA_E2E_MEMORY_GB) || 3) * 1024 * 1024;
 const SHIFT = Number(process.env.FUDA_E2E_PORT_SHIFT) || 0;
-const PORTS = Array.from({ length: 10 }, (_, i) => 8110 + i + SHIFT);
+const PORTS = Array.from({ length: 10 }, (_, i) => 8054 + i + SHIFT);
 const wanted = process.argv.slice(2);
 const files = readdirSync(resolve(root, "test/e2e"))
   .filter((f) => f.endsWith(".e2e.mjs") && (!wanted.length || wanted.some((w) => f.includes(w))))

@@ -41,7 +41,7 @@ This repo is one of the family of John Morris's npm packages. The rules every pa
 | Repo | `johnmorrisdotca/fuda-cards` |
 | Board | `modules` (tickets are `fuda-cards: F<n> ...`; `docs/task-board.md` keeps only the Done rows) |
 | Title prefix and `--area` | `fuda-cards` |
-| Ports | 8100-8199 (John's port table): 8100 `pnpm dev`, 8101 reserved for tests, the browser tests use 8110-8119 (`FUDA_E2E_PORT_SHIFT=20` moves a second session's to 8130-8139), worktrees and scratch servers 8102-8109 and 8120 up |
+| Ports | 8050-8074 (John's port table): 8050 `pnpm dev`, 8051 reserved for tests, 8052 the picture script, 8053 the README examples check, the browser tests use 8054-8063 (`FUDA_E2E_PORT_SHIFT=10` moves a second session's to 8064-8073), worktrees and scratch servers 8074 and any free port of the block |
 | Checks before a push | `pnpm check` (typecheck, build, tests), `pnpm test:e2e` (Playwright; set `PLAYWRIGHT_FROM` to a package.json that can resolve `playwright`) |
 | Release | `release.yml` calls kazoku-ui `reusable-release.yml`; trusted publisher entry: `release.yml` |
 | Hand-off project | `fuda-cards` |

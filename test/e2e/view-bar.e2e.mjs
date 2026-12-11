@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { COUNT_SCRIPT, readCounts } from "@johnmorrisdotca/kazoku-ui/testing";
 import { chromium, launch, offline, portShift, pressFit, serve, sizes } from "./support.mjs";
 
-const PORT = 8116 + portShift;
+const PORT = 8060 + portShift;
 const origin = `http://127.0.0.1:${PORT}`;
 const SHOTS = process.env.FUDA_SHOTS;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

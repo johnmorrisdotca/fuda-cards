@@ -4,7 +4,7 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { chromium, launch, portShift, serve, sizes } from "./support.mjs";
 
-const PORT = 8116 + portShift;
+const PORT = 8060 + portShift;
 // A running pan is the card's art with the pan animation on it. The animation comes from the card's shadow styles (::slotted), and Chromium 147 hands it back as a plain Animation with no `animationName`; Chromium builds differ in whether the image's or only the shadow root's getAnimations lists it, so both are asked and the name is read from the computed style.
 const moving = (page) =>
   page.evaluate(() =>

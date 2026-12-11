@@ -4,7 +4,7 @@ import { extname, resolve, sep } from "node:path";
 import process from "node:process";
 
 const root = resolve("site");
-const port = Number(process.env.PORT ?? 8100);
+const port = Number(process.env.PORT ?? 8050);
 const types = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
