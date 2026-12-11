@@ -1,4 +1,4 @@
-// Browser test: run with `pnpm test:e2e` (needs Playwright; skipped when missing).
+// Browser test: run with `pnpm test:e2e`.
 
 import { strict as assert } from "node:assert";
 import { resolve } from "node:path";

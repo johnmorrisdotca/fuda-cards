@@ -1,4 +1,4 @@
-// Browser test: run with `pnpm test:e2e` (needs Playwright; skipped when missing).
+// Browser test: run with `pnpm test:e2e`.
 // The shared view controls of kazoku-ui 0.10: one true zoom number on the bar, always in sight, and no animation frame asked for while nothing can see the view.
 
 import { strict as assert } from "node:assert";

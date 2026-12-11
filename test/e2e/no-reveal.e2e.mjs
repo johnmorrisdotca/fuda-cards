@@ -1,4 +1,4 @@
-// Browser test: run with `pnpm test:e2e` (needs Playwright; skipped when missing).
+// Browser test: run with `pnpm test:e2e`.
 // While a page loads, slowly, the art inside a card must never be seen outside the card's frame, nor before the card is ready,
 // and no page may shift (CLS). The art is a solid magenta picture the size of the real one, so any unframed pixel is found in a screenshot.
 
@@ -329,18 +329,19 @@ async function filmPage(browser, path, size) {
 const everyView = ["deck", "rolodex", "binder", "case", "random", "story", "wall", "spotlight", "atlas", "fan"].map(
   (v) => `/demo/collections-component.html?view=${v}`,
 );
-test("on a slow network with the cache off, no page and no display shows a picture outside a card, on a desk or a phone", async () => {
-  const browser = await launch();
-  const server = serve(port);
-  try {
-    for (const path of [
-      "/demo/collections.html",
-      "/demo/rolodex.html",
-      "/demo/tcgdex.html",
-      "/demo/live-3d.html",
-      ...everyView,
-    ])
-      for (const [device, size] of sizes) {
+// Give each viewport its own browser so the capture loop stays within the browser lifetime.
+for (const [device, size] of sizes) {
+  test(`${device}: on a slow network with the cache off, no page or display shows a picture outside a card`, async () => {
+    const browser = await launch();
+    const server = serve(port);
+    try {
+      for (const path of [
+        "/demo/collections.html",
+        "/demo/rolodex.html",
+        "/demo/tcgdex.html",
+        "/demo/live-3d.html",
+        ...everyView,
+      ]) {
         const r = await filmPage(browser, path, size);
         const where = `${device} ${path}`;
         console.log(`NO-REVEAL ${where}: ${r.frames} frames, most outside ${r.worst}, most inside ${r.shown}`);
@@ -350,8 +351,9 @@ test("on a slow network with the cache off, no page and no display shows a pictu
         assert.equal(r.worst, 0, `${where}: ${r.worst} art pixels outside every card at ${r.at} ms`);
         assert.ok(r.shown > 0, `${where}: the art never showed, so this proves nothing`);
       }
-  } finally {
-    await browser.close();
-    server.close();
-  }
-});
+    } finally {
+      await browser.close();
+      server.close();
+    }
+  });
+}

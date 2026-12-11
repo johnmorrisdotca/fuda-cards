@@ -1,4 +1,4 @@
-// Browser test: run with `pnpm test:e2e` (needs Playwright; skipped when missing).
+// Browser test: run with `pnpm test:e2e`.
 // Every display view gets Zoom in and out, Fit, Ctrl+wheel, pinch and a drag to turn and the middle button to move, on a desk and on a phone.
 
 import { strict as assert } from "node:assert";

@@ -1,4 +1,4 @@
-// Browser test: run with `pnpm test:e2e` (needs Playwright; skipped when missing).
+// Browser test: run with `pnpm test:e2e`.
 
 import { strict as assert } from "node:assert";
 import { resolve } from "node:path";
@@ -22,10 +22,11 @@ test("a turned card shows its back, not the mirrored front, and has a true-scale
       await p.goto(`http://127.0.0.1:${PORT}/`);
       await p.waitForFunction(
         () =>
-          customElements.get("fuda-card") &&
+          document.querySelector("#card")?.shadowRoot?.querySelector(".art.ready") &&
           customElements.get("kazoku-view-controls") &&
           document.querySelector("#view").state,
       );
+      await p.evaluate(() => document.fonts.ready);
       const turn = (yaw) =>
         p.evaluate(async (y) => {
           document.querySelector("#view").set({ yaw: y, tilt: 0 });
@@ -63,7 +64,7 @@ test("a turned card shows its back, not the mirrored front, and has a true-scale
           },
           [a.toString("base64"), b.toString("base64")],
         );
-      const shot = async (hide) => {
+      const shot = async (hide, clip) => {
         await p.evaluate((css) => {
           document.querySelector("#card").shadowRoot.querySelector("#test-hide")?.remove();
           if (css) {
@@ -73,7 +74,7 @@ test("a turned card shows its back, not the mirrored front, and has a true-scale
             document.querySelector("#card").shadowRoot.append(s);
           }
         }, hide);
-        return p.screenshot({ clip: await box(), animations: "disabled" });
+        return p.screenshot({ clip, animations: "disabled" });
       };
       await p.evaluate(() => document.querySelector("#card").setAttribute("card-spin", "center"));
 
@@ -91,12 +92,11 @@ test("a turned card shows its back, not the mirrored front, and has a true-scale
         );
         if (yaw >= 140 && yaw <= 220)
           assert.ok(hit.includes("face back"), `${name} ${yaw}: the back is not shown (${hit})`);
-        const withFront = await shot("");
-        const noFront = await shot(".front{display:none}");
-        assert.ok(
-          (await biggestDifference(withFront, noFront)) <= 3,
-          `${name} ${yaw}: front glyphs are drawn behind the back`,
-        );
+        const clip = await box();
+        const withFront = await shot("", clip);
+        const noFront = await shot(".front{display:none}", clip);
+        const difference = await biggestDifference(withFront, noFront);
+        assert.ok(difference <= 3, `${name} ${yaw}: front glyphs are drawn behind the back (difference ${difference})`);
       }
 
       await p.evaluate(() => document.querySelector("#card").shadowRoot.querySelector("#test-hide")?.remove());
@@ -166,8 +166,9 @@ test("a turned card shows its back, not the mirrored front, and has a true-scale
         return { width: side.width, height: side.height, x: side.x, y: side.y };
       });
       assert.ok(on.width > 0, `${name}: the edge has no width at 90 degrees`);
-      const withEdge = await shot("");
-      const without = await shot(".edge{display:none}");
+      const clip = await box();
+      const withEdge = await shot("", clip);
+      const without = await shot(".edge{display:none}", clip);
       assert.ok(!withEdge.equals(without), `${name}: the edge draws nothing at 90 degrees`);
       const covered = await p.evaluate(
         async ({ b64, y, height, clip }) => {
@@ -194,7 +195,7 @@ test("a turned card shows its back, not the mirrored front, and has a true-scale
           const rows = Math.min(y + height, stage.bottom, clip.y + clip.height) - Math.max(y, stage.top, clip.y);
           return best / (rows * 2);
         },
-        { b64: withEdge.toString("base64"), ...on, clip: await box() },
+        { b64: withEdge.toString("base64"), ...on, clip },
       );
       assert.ok(covered >= 0.97, `${name}: the edge has a gap (${Math.round(covered * 100)}% drawn)`);
       await p.close();
