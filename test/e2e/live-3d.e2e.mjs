@@ -5,7 +5,6 @@
 import { strict as assert } from "node:assert";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { test } from "node:test";
 import { gzipSync } from "node:zlib";
 import {
   COUNT_SCRIPT,
@@ -14,15 +13,15 @@ import {
   readCounts,
   withinPixelBudget,
 } from "@johnmorrisdotca/kazoku-ui/testing";
-import { chromium, launch, portShift, root, serve } from "./support.mjs";
+import { test } from "@playwright/test";
+import { elementPort, launch, root, serve } from "./support.mjs";
 
-const PORT = 8055 + portShift;
+const PORT = elementPort;
 const origin = `http://127.0.0.1:${PORT}`;
 const SHOTS = process.env.FUDA_SHOTS;
 const SWITCHES = Number(process.env.FUDA_LIVE_SWITCHES) || 30;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const KAZOKU = "/node_modules/@johnmorrisdotca/kazoku-ui/dist/renderer/";
-const skip = { skip: !chromium && "Playwright not installed" };
 
 async function open(
   browser,
@@ -244,7 +243,7 @@ async function budgetBundle(requests) {
   if (threeD.length) throw new Error(`BUDGET bundle: a page of pictures fetched 3D code: ${threeD.join(", ")}`);
 }
 
-test("contexts stay at one over a run of focus changes (reads SwiftShader, see launch)", skip, async () => {
+test("contexts stay at one over a run of focus changes (reads SwiftShader, see launch)", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -258,7 +257,7 @@ test("contexts stay at one over a run of focus changes (reads SwiftShader, see l
   }
 });
 
-test("nothing draws at rest and no frame is asked for", skip, async () => {
+test("nothing draws at rest and no frame is asked for", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -270,7 +269,7 @@ test("nothing draws at rest and no frame is asked for", skip, async () => {
   }
 });
 
-test("nothing draws out of sight or in a hidden tab; one frame at a time while seen", skip, async () => {
+test("nothing draws out of sight or in a hidden tab; one frame at a time while seen", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -282,7 +281,7 @@ test("nothing draws out of sight or in a hidden tab; one frame at a time while s
   }
 });
 
-test("GPU objects stay flat over many focus changes, and the heap with them", skip, async () => {
+test("GPU objects stay flat over many focus changes, and the heap with them", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -296,7 +295,7 @@ test("GPU objects stay flat over many focus changes, and the heap with them", sk
   }
 });
 
-test("the canvas stays within 6 MP and 4096 a side on a 5K screen at ratio 2", skip, async () => {
+test("the canvas stays within 6 MP and 4096 a side on a 5K screen at ratio 2", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -308,7 +307,7 @@ test("the canvas stays within 6 MP and 4096 a side on a 5K screen at ratio 2", s
   }
 });
 
-test("a page of pictures ships no 3D: three.js and the renderer come in at the first focus", skip, async () => {
+test("a page of pictures ships no 3D: three.js and the renderer come in at the first focus", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -342,7 +341,7 @@ test("a page of pictures ships no 3D: three.js and the renderer come in at the f
   }
 });
 
-test("focus by pointer, keyboard and tap: one card live, the old one a picture at its last angle", skip, async () => {
+test("focus by pointer, keyboard and tap: one card live, the old one a picture at its last angle", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -431,7 +430,7 @@ test("focus by pointer, keyboard and tap: one card live, the old one a picture a
   }
 });
 
-test("reduced motion: a card in focus stays its picture, and no 3D is loaded", skip, async () => {
+test("reduced motion: a card in focus stays its picture, and no 3D is loaded", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -450,7 +449,7 @@ test("reduced motion: a card in focus stays its picture, and no 3D is loaded", s
   }
 });
 
-test("a lost context: the card shows its picture and draws again when it comes back", skip, async () => {
+test("a lost context: the card shows its picture and draws again when it comes back", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -481,127 +480,108 @@ test("a lost context: the card shows its picture and draws again when it comes b
   }
 });
 
-test(
-  "every display of the collection goes live on the card in focus, on the one context, and every move keeps it at one",
-  skip,
-  async () => {
-    const browser = await launch();
-    const server = serve(PORT);
-    try {
-      const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-      const page = await context.newPage();
-      const problems = [];
-      page.on("pageerror", (e) => problems.push(e.message));
-      await page.addInitScript(COUNT_SCRIPT);
-      await page.goto(`${origin}/demo/live-3d.html`);
-      await page.waitForFunction(() => window.fudaLive);
-      for (const view of [
-        "binder",
-        "deck",
-        "rolodex",
-        "case",
-        "random",
-        "story",
-        "wall",
-        "spotlight",
-        "atlas",
-        "fan",
-      ]) {
-        const result = await page.evaluate(async (view) => {
-          const binder = document.querySelector("#binder");
-          const root = binder.shadowRoot;
-          binder.setAttribute("view", view);
-          const visible = () =>
-            [...root.querySelectorAll(".card[data-i]")].filter(
-              (c) =>
-                !c.classList.contains("ghost") && c.getBoundingClientRect().width > 0 && c.querySelector(".fuda-live"),
-            );
-          const end = performance.now() + 3000;
-          while (!visible().length && performance.now() < end) await new Promise((r) => setTimeout(r, 30));
-          const cards = visible();
-          const card = cards[cards.length - 1];
-          if (!card) return { view, cards: 0 };
-          const ok = await fudaLive.focus(card);
-          const canvases = root.querySelectorAll(".card canvas").length;
-          const size = card.querySelector("canvas")?.getBoundingClientRect();
-          fudaLive.blur();
-          return {
-            view,
-            cards: cards.length,
-            ok,
-            canvases,
-            width: size?.width ?? 0,
-            contexts: window.__kazokuCount.contexts,
-          };
-        }, view);
-        console.log(`LIVE ${JSON.stringify(result)}`);
-        assert.ok(result.cards > 0, `${view}: no card took a live view`);
-        assert.equal(result.ok, true, `${view}: the card did not go live`);
-        assert.equal(result.canvases, 1, `${view}: one canvas in the card in focus`);
-        assert.ok(result.width > 10, `${view}: the canvas has a size`);
-        assert.equal(result.contexts, 1, `${view}: one context`);
+test("every display of the collection goes live on the card in focus, on the one context, and every move keeps it at one", async () => {
+  const browser = await launch();
+  const server = serve(PORT);
+  try {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    const problems = [];
+    page.on("pageerror", (e) => problems.push(e.message));
+    await page.addInitScript(COUNT_SCRIPT);
+    await page.goto(`${origin}/demo/live-3d.html`);
+    await page.waitForFunction(() => window.fudaLive);
+    for (const view of ["binder", "deck", "rolodex", "case", "random", "story", "wall", "spotlight", "atlas", "fan"]) {
+      const result = await page.evaluate(async (view) => {
+        const binder = document.querySelector("#binder");
+        const root = binder.shadowRoot;
+        binder.setAttribute("view", view);
+        const visible = () =>
+          [...root.querySelectorAll(".card[data-i]")].filter(
+            (c) =>
+              !c.classList.contains("ghost") && c.getBoundingClientRect().width > 0 && c.querySelector(".fuda-live"),
+          );
+        const end = performance.now() + 3000;
+        while (!visible().length && performance.now() < end) await new Promise((r) => setTimeout(r, 30));
+        const cards = visible();
+        const card = cards[cards.length - 1];
+        if (!card) return { view, cards: 0 };
+        const ok = await fudaLive.focus(card);
+        const canvases = root.querySelectorAll(".card canvas").length;
+        const size = card.querySelector("canvas")?.getBoundingClientRect();
+        fudaLive.blur();
+        return {
+          view,
+          cards: cards.length,
+          ok,
+          canvases,
+          width: size?.width ?? 0,
+          contexts: window.__kazokuCount.contexts,
+        };
+      }, view);
+      console.log(`LIVE ${JSON.stringify(result)}`);
+      assert.ok(result.cards > 0, `${view}: no card took a live view`);
+      assert.equal(result.ok, true, `${view}: the card did not go live`);
+      assert.equal(result.canvases, 1, `${view}: one canvas in the card in focus`);
+      assert.ok(result.width > 10, `${view}: the canvas has a size`);
+      assert.equal(result.contexts, 1, `${view}: one context`);
+    }
+    assert.deepEqual(problems, []);
+    await context.close();
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
+
+test("a card with no picture of its own gets one only when it comes near the view, one at a time from the one context", async () => {
+  const browser = await launch();
+  const server = serve(PORT);
+  try {
+    const { page } = await open(browser);
+    const count = 40;
+    await page.evaluate((n) => {
+      const list = document.createElement("div");
+      list.id = "column";
+      document.querySelector("main").append(list);
+      for (let i = 0; i < n; i++) {
+        const el = document.createElement("div");
+        el.style.cssText = "width:200px;height:280px;margin:2000px 0 0;background:#223";
+        list.append(el);
+        const item = fudaRocket("dragon-dragon-1-capsule");
+        fudaLive.add(el, { key: `no-picture-${i}`, build: item.build });
       }
-      assert.deepEqual(problems, []);
-      await context.close();
-    } finally {
-      await browser.close();
-      server.close();
-    }
-  },
-);
+    }, count);
+    await sleep(1500);
+    assert.equal(
+      (await readCounts(page)).contexts,
+      0,
+      "every card without a picture is far off screen, so nothing 3D has started",
+    );
+    await page.evaluate(() => document.querySelector("#column").children[3].scrollIntoView());
+    await page.waitForFunction(() => fudaLive.stats?.snapshots >= 1, null, { timeout: 20000 });
+    await sleep(1500);
+    const stats = await page.evaluate(() => fudaLive.stats);
+    console.log(
+      `BUDGET stills: ${count} cards with no picture, ${stats.snapshots} still(s) made for the one in view, ${stats.contexts} context, ${(stats.stills.bytes / 1048576).toFixed(2)} MB`,
+    );
+    assert.ok(
+      stats.snapshots >= 1 && stats.snapshots <= 3,
+      `only the cards near the view get a still, not ${stats.snapshots}`,
+    );
+    assert.equal(stats.contexts, 1);
+    assert.match(
+      await page.evaluate(() => document.querySelector("#column").children[3].querySelector("img")?.src ?? ""),
+      /^blob:/,
+      "the card shows its still",
+    );
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
 
-test(
-  "a card with no picture of its own gets one only when it comes near the view, one at a time from the one context",
-  skip,
-  async () => {
-    const browser = await launch();
-    const server = serve(PORT);
-    try {
-      const { page } = await open(browser);
-      const count = 40;
-      await page.evaluate((n) => {
-        const list = document.createElement("div");
-        list.id = "column";
-        document.querySelector("main").append(list);
-        for (let i = 0; i < n; i++) {
-          const el = document.createElement("div");
-          el.style.cssText = "width:200px;height:280px;margin:2000px 0 0;background:#223";
-          list.append(el);
-          const item = fudaRocket("dragon-dragon-1-capsule");
-          fudaLive.add(el, { key: `no-picture-${i}`, build: item.build });
-        }
-      }, count);
-      await sleep(1500);
-      assert.equal(
-        (await readCounts(page)).contexts,
-        0,
-        "every card without a picture is far off screen, so nothing 3D has started",
-      );
-      await page.evaluate(() => document.querySelector("#column").children[3].scrollIntoView());
-      await page.waitForFunction(() => fudaLive.stats?.snapshots >= 1, null, { timeout: 20000 });
-      await sleep(1500);
-      const stats = await page.evaluate(() => fudaLive.stats);
-      console.log(
-        `BUDGET stills: ${count} cards with no picture, ${stats.snapshots} still(s) made for the one in view, ${stats.contexts} context, ${(stats.stills.bytes / 1048576).toFixed(2)} MB`,
-      );
-      assert.ok(
-        stats.snapshots >= 1 && stats.snapshots <= 3,
-        `only the cards near the view get a still, not ${stats.snapshots}`,
-      );
-      assert.equal(stats.contexts, 1);
-      assert.match(
-        await page.evaluate(() => document.querySelector("#column").children[3].querySelector("img")?.src ?? ""),
-        /^blob:/,
-        "the card shows its still",
-      );
-    } finally {
-      await browser.close();
-      server.close();
-    }
-  },
-);
-
-test("the built demo site carries what the page needs", skip, async () => {
+test("the built demo site carries what the page needs", async () => {
   const browser = await launch();
   const server = serve(PORT, resolve(root, "site"));
   try {
@@ -691,7 +671,7 @@ const broken = [
   ],
 ];
 for (const [name, how, breaks, options, check, expected] of broken) {
-  test(`the ${name} budget fails when it is broken on purpose: ${how}`, skip, async () => {
+  test(`the ${name} budget fails when it is broken on purpose: ${how}`, async () => {
     const browser = await launch();
     const server = serve(PORT);
     try {

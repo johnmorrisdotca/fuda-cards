@@ -42,9 +42,9 @@ test("the launch is headless, draws in software, checks it and has a time limit"
 });
 
 test("the browser tests run one file at a time, with limits", () => {
-  assert.match(read("package.json"), /"test:e2e": "pnpm build && node scripts\/e2e\.mjs"/);
+  assert.match(read("package.json"), /"test:e2e": "pnpm site && node scripts\/e2e\.mjs"/);
   const runner = read("scripts/e2e.mjs");
-  assert.match(runner, /--test-concurrency=1/);
+  assert.match(runner, /--workers=1/);
   assert.match(runner, /FUDA_E2E_MEMORY_GB\) \|\| 3/);
   assert.doesNotMatch(
     runner,

@@ -4,10 +4,10 @@
 
 import { strict as assert } from "node:assert";
 import { readFile } from "node:fs/promises";
-import { test } from "node:test";
-import { chromium, launch, offline, portShift, quiet, serve, sizes } from "./support.mjs";
+import { test } from "@playwright/test";
+import { elementPort, launch, offline, quiet, serve, sizes } from "./support.mjs";
 
-const PORT = 8058 + portShift;
+const PORT = elementPort;
 const origin = `http://127.0.0.1:${PORT}`;
 const ready = (p) =>
   p.waitForFunction(() => {
@@ -57,9 +57,7 @@ const same = (a, b, message) => {
 };
 const PILES = ["deck", "random"];
 
-test("every pile display fans open and closes back exactly, shows up to ten cards, fits a phone and keeps the choice in the address", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("every pile display fans open and closes back exactly, shows up to ten cards, fits a phone and keeps the choice in the address", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -148,9 +146,7 @@ test("every pile display fans open and closes back exactly, shows up to ten card
   }
 });
 
-test("the Fan of Cards is the same pile: the same cards, the same open and close, a window that moves on", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("the Fan of Cards is the same pile: the same cards, the same open and close, a window that moves on", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -180,9 +176,7 @@ test("the Fan of Cards is the same pile: the same cards, the same open and close
   }
 });
 
-test("Animate on and off end in exactly the same place, nothing is left running, and a quick double press lands right", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("Animate on and off end in exactly the same place, nothing is left running, and a quick double press lands right", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -237,9 +231,7 @@ test("Animate on and off end in exactly the same place, nothing is left running,
   }
 });
 
-test("with Animate off, or with reduced motion, nothing animates at all; with it on, the moves are CSS transforms that end by themselves", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("with Animate off, or with reduced motion, nothing animates at all; with it on, the moves are CSS transforms that end by themselves", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -294,9 +286,7 @@ test("with Animate off, or with reduced motion, nothing animates at all; with it
   }
 });
 
-test("the Animate and Speed choices are buttons, kept in the address, and the address opens the same", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("the Animate and Speed choices are buttons, kept in the address, and the address opens the same", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -378,9 +368,7 @@ const cardState = (p, id = "c") =>
     };
   }, id);
 
-test("<fuda-card stack> fans open and closes back exactly, turns, and its fan is drawn with the card faces", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("<fuda-card stack> fans open and closes back exactly, turns, and its fan is drawn with the card faces", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -459,9 +447,7 @@ test("<fuda-card stack> fans open and closes back exactly, turns, and its fan is
   }
 });
 
-test("<fuda-card stack>: the top card comes off onto a pile at its side, still facing up or turned over, and goes back; also after a turn and a fan", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("<fuda-card stack>: the top card comes off onto a pile at its side, still facing up or turned over, and goes back; also after a turn and a fan", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -589,9 +575,7 @@ test("<fuda-card stack>: the top card comes off onto a pile at its side, still f
   }
 });
 
-test("a plain <fuda-card> draws only its own markup and never loads the pile code; a stack with no pile option does not either", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("a plain <fuda-card> draws only its own markup and never loads the pile code; a stack with no pile option does not either", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {

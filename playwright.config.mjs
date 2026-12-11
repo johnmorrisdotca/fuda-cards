@@ -5,6 +5,8 @@ import process from "node:process";
 import { defineConfig, devices } from "@playwright/test";
 
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
+const port = Number(process.env.FUDA_DEMO_PORT ?? 8051);
+const baseURL = `http://127.0.0.1:${port}`;
 export default defineConfig({
   testDir: "e2e",
   testMatch: ["*.demo.mjs"],
@@ -14,7 +16,8 @@ export default defineConfig({
   workers: process.env.CI ? undefined : 1,
   timeout: Number(process.env.FUDA_E2E_TIMEOUT_MS) || 60_000,
   reporter: "list",
-  use: { reducedMotion: "no-preference", locale: "en-US" },
+  webServer: { command: "node scripts/dev.mjs", env: { PORT: String(port) }, url: baseURL },
+  use: { baseURL, reducedMotion: "no-preference", locale: "en-US" },
   projects: [
     { name: "chromium-phone", use: { ...devices["Desktop Chrome"], ...phone } },
     { name: "chromium-desk", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } } },

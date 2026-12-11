@@ -36,6 +36,9 @@ jobs:
         run: pnpm test:package
   demo:
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.0-noble
+      options: --ipc=host
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -44,8 +47,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium webkit
-      - name: The pages and the docs site, played in Chromium and WebKit at a phone's width and a desk's
+      - name: The demo pages in Chromium and WebKit, with screenshot and accessibility checks
         run: pnpm test:demo
       - name: The elements in Chromium, drawing in software
         run: pnpm test:e2e

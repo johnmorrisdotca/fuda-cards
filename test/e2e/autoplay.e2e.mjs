@@ -1,10 +1,10 @@
 // Browser test: run with `pnpm test:e2e`. The quiet Animate button and autoplay="focus", at a desk and a phone size.
 
 import { strict as assert } from "node:assert";
-import { test } from "node:test";
-import { chromium, launch, portShift, serve, sizes } from "./support.mjs";
+import { test } from "@playwright/test";
+import { elementPort, launch, serve, sizes } from "./support.mjs";
 
-const PORT = 8060 + portShift;
+const PORT = elementPort;
 // A running pan is the card's art with the pan animation on it. The animation comes from the card's shadow styles (::slotted), and Chromium 147 hands it back as a plain Animation with no `animationName`; Chromium builds differ in whether the image's or only the shadow root's getAnimations lists it, so both are asked and the name is read from the computed style.
 const moving = (page) =>
   page.evaluate(() =>
@@ -40,9 +40,7 @@ const centre = (page, id) =>
     .boundingBox()
     .then((b) => ({ x: b.x + b.width / 2, y: b.y + b.height / 3 }));
 
-test("the Animate button is an icon with a name, 48 px square, and quiet until used", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("the Animate button is an icon with a name, 48 px square, and quiet until used", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -94,9 +92,7 @@ test("the Animate button is an icon with a name, 48 px square, and quiet until u
   }
 });
 
-test('autoplay="focus": only the card in focus animates (pointer, keyboard, tap)', {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test('autoplay="focus": only the card in focus animates (pointer, keyboard, tap)', async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -145,9 +141,7 @@ test('autoplay="focus": only the card in focus animates (pointer, keyboard, tap)
   }
 });
 
-test('autoplay="focus" on a touch screen: a tap focuses one card, a tap outside stops it', {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test('autoplay="focus" on a touch screen: a tap focuses one card, a tap outside stops it', async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -182,9 +176,7 @@ test('autoplay="focus" on a touch screen: a tap focuses one card, a tap outside 
   }
 });
 
-test('autoplay="focus" never starts with reduced motion', {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test('autoplay="focus" never starts with reduced motion', async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {

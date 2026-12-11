@@ -63,7 +63,7 @@
     "test": "pnpm build && vitest run",
     "test:coverage": "pnpm test --coverage",
     "check": "pnpm lint && pnpm typecheck && pnpm check:size && pnpm test:coverage && node scripts/check-package.mjs",
-    "test:e2e": "pnpm build && node scripts/e2e.mjs",
+    "test:e2e": "pnpm site && node scripts/e2e.mjs",
     "test:freeze": "pnpm site && node scripts/e2e.mjs live-3d",
     "dev": "pnpm site && node scripts/dev.mjs",
     "site": "pnpm build && node scripts/site.mjs && kazoku-family-css site && kazoku-parts site",

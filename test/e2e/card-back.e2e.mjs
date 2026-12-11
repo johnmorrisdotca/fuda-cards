@@ -2,10 +2,10 @@
 
 import { strict as assert } from "node:assert";
 import { resolve } from "node:path";
-import { test } from "node:test";
-import { chromium, launch, portShift, serve } from "./support.mjs";
+import { test } from "@playwright/test";
+import { elementPort, launch, serve } from "./support.mjs";
 
-const PORT = 8056 + portShift;
+const PORT = elementPort;
 const _root = resolve(import.meta.dirname, "../..");
 
 const sizes = [
@@ -13,9 +13,7 @@ const sizes = [
   ["mobile", { width: 390, height: 844 }],
 ];
 
-test("a turned card shows its back, not the mirrored front, and has a true-scale edge", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("a turned card shows its back, not the mirrored front, and has a true-scale edge", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {

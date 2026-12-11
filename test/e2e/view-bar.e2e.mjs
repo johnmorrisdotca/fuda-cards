@@ -2,11 +2,11 @@
 // The shared view controls of kazoku-ui 0.10: one true zoom number on the bar, always in sight, and no animation frame asked for while nothing can see the view.
 
 import { strict as assert } from "node:assert";
-import { test } from "node:test";
 import { COUNT_SCRIPT, readCounts } from "@johnmorrisdotca/kazoku-ui/testing";
-import { chromium, launch, offline, portShift, pressFit, serve, sizes } from "./support.mjs";
+import { test } from "@playwright/test";
+import { elementPort, launch, offline, pressFit, serve, sizes } from "./support.mjs";
 
-const PORT = 8060 + portShift;
+const PORT = elementPort;
 const origin = `http://127.0.0.1:${PORT}`;
 const SHOTS = process.env.FUDA_SHOTS;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -50,9 +50,7 @@ const pages = [
   ],
 ];
 
-test("the bar has one zoom number, in sight on a desk and a phone, and it is the true one", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("the bar has one zoom number, in sight on a desk and a phone, and it is the true one", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -103,9 +101,7 @@ test("the bar has one zoom number, in sight on a desk and a phone, and it is the
   }
 });
 
-test("the number is what is drawn: the card is that many times its size at Fit", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("the number is what is drawn: the card is that many times its size at Fit", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -161,9 +157,7 @@ const framesOver = async (p, ms) => {
 };
 
 for (const [name, path, ready] of pages.slice(0, 2)) {
-  test(`${name}: an automatic turn asks for no frame out of sight or in a hidden tab, and goes on when seen`, {
-    skip: !chromium && "Playwright not installed",
-  }, async () => {
+  test(`${name}: an automatic turn asks for no frame out of sight or in a hidden tab, and goes on when seen`, async () => {
     const browser = await launch();
     const server = serve(PORT);
     try {
@@ -211,9 +205,7 @@ for (const [name, path, ready] of pages.slice(0, 2)) {
   });
 }
 
-test("the speed is in sight while the view turns and the basic bar stays small", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("the speed is in sight while the view turns and the basic bar stays small", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {

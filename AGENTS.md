@@ -41,14 +41,16 @@ This repo is one of the family of John Morris's npm packages. The rules every pa
 | Repo | `johnmorrisdotca/fuda-cards` |
 | Board | `modules` (tickets are `fuda-cards: F<n> ...`; `docs/task-board.md` keeps only the Done rows) |
 | Title prefix and `--area` | `fuda-cards` |
-| Ports | 8050-8074 (John's port table): 8050 `pnpm dev`, 8051 reserved for tests, 8052 the picture script, 8053 the README examples check, the browser tests use 8054-8063 (`FUDA_E2E_PORT_SHIFT=10` moves a second session's to 8064-8073), worktrees and scratch servers 8074 and any free port of the block |
-| Checks before a push | `pnpm check` (typecheck, build, tests), `pnpm test:e2e` (Playwright; set `PLAYWRIGHT_FROM` to a package.json that can resolve `playwright`) |
+| Ports | 8050–8074 (John's port table). 8050 for `pnpm dev`, 8051 for `pnpm test:demo` (`FUDA_DEMO_PORT`), 8052 for pictures, 8053 for README examples, and 8054 for `pnpm test:e2e` or `pnpm test:freeze` (`FUDA_E2E_PORT`). Use a free port in this block for a worktree or a second run. |
+| Checks before a push | `pnpm check` (Biome, strict TypeScript, build, size, Vitest coverage and packed-package imports), `pnpm test:demo` (Playwright screenshots and axe), and `pnpm test:e2e` (Playwright element tests) |
 | Release | `release.yml` calls kazoku-ui `reusable-release.yml`; trusted publisher entry: `release.yml` |
 | Hand-off project | `fuda-cards` |
 
 ## This repo
 
-**Browsers in tests:** headless and in software, only through `launch()` in `test/e2e/support.mjs` (a test run on the Mac's own GPU panicked its driver on 2026-11-02). No WebKit off CI. `pnpm test:e2e` holds one file at a time to a time and a memory limit.
+**Tooling** uses pnpm 10.34.10 and the Biome config published by kazoku-ui. Run `pnpm lint` for Biome or `pnpm format` to apply safe fixes. `pnpm test` runs the Vitest suite and `pnpm test:coverage` enforces the V8 floor for `src/`. The coverage thresholds may only rise.
+
+**Browsers in tests** use headless Chromium in software through `launch()` in `test/e2e/support.mjs` (a test run on the Mac's own GPU panicked its driver on 2026-11-02). WebKit runs only on CI. `pnpm test:demo` includes screenshots and axe checks for the Studio, Builder and collection viewer. `pnpm test:e2e` runs one file at a time with time and memory limits.
 
 Reusable cards and collection displays for caller-provided content and several frameworks. Keep the separate Mac checkout and cloud environment in mind: a synced conversation does not imply a shared working tree.
 

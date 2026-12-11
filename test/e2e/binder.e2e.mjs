@@ -3,10 +3,10 @@
 // bends it, and shows the pockets on its back.
 
 import { strict as assert } from "node:assert";
-import { test } from "node:test";
-import { chromium, launch, offline, portShift, quiet, serve, sizes } from "./support.mjs";
+import { test } from "@playwright/test";
+import { elementPort, launch, offline, quiet, serve, sizes } from "./support.mjs";
 
-const PORT = 8054 + portShift;
+const PORT = elementPort;
 const origin = `http://127.0.0.1:${PORT}`;
 const shadow = (p, code, arg) =>
   p.evaluate(
@@ -42,9 +42,7 @@ const sides = (p) =>
   );
 const SPINE = `const sp = root.querySelector('.spine').getBoundingClientRect(); `;
 
-test("the binder is real sheets: nine clear pockets three by three, a hole strip against the spine, one card in each pocket, two facing pages in a ring binder", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("the binder is real sheets: nine clear pockets three by three, a hole strip against the spine, one card in each pocket, two facing pages in a ring binder", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -109,9 +107,7 @@ test("the binder is real sheets: nine clear pockets three by three, a hole strip
   }
 });
 
-test("binder options: ring or zip, cover colour, clear or black sheets, 4, 9 or 12 pockets, in the address; the older columns and page-size still work", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("binder options: ring or zip, cover colour, clear or black sheets, 4, 9 or 12 pockets, in the address; the older columns and page-size still work", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -189,9 +185,7 @@ test("binder options: ring or zip, cover colour, clear or black sheets, 4, 9 or 
   }
 });
 
-test("a page turn swings a leaf about the spine, bends it, shows its back pockets, forwards and backwards; Animate off ends in the same place; a quick double press lands right", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("a page turn swings a leaf about the spine, bends it, shows its back pockets, forwards and backwards; Animate off ends in the same place; a quick double press lands right", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {

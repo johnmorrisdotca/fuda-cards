@@ -1,33 +1,34 @@
 // The browser tests, one file at a time and one browser at a time, with a hard limit on each file's time and on the memory of everything it started.
 // Usage: node scripts/e2e.mjs [part of a file name ...]. A file that goes over a limit is stopped (only the one process this script started) and counts as failed.
 import { execFileSync, spawn } from "node:child_process";
-import { readdirSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { createRequire } from "node:module";
 import { resolve } from "node:path";
+import { elementPort } from "../test/e2e/support.mjs";
 
 const root = resolve(import.meta.dirname, "..");
 const FILE_MS = Number(process.env.FUDA_E2E_FILE_MS) || 20 * 60_000;
 const MEMORY_KB = (Number(process.env.FUDA_E2E_MEMORY_GB) || 3) * 1024 * 1024;
-const SHIFT = Number(process.env.FUDA_E2E_PORT_SHIFT) || 0;
-const PORTS = Array.from({ length: 10 }, (_, i) => 8054 + i + SHIFT);
+const cli = createRequire(import.meta.url).resolve("@playwright/test/cli");
 const wanted = process.argv.slice(2);
 const files = readdirSync(resolve(root, "test/e2e"))
   .filter((f) => f.endsWith(".e2e.mjs") && (!wanted.length || wanted.some((w) => f.includes(w))))
   .sort();
 
-for (const port of PORTS) {
-  let holder = "";
-  try {
-    holder = execFileSync("lsof", ["-nP", `-iTCP:${port}`, "-sTCP:LISTEN", "-t"], { encoding: "utf8" }).trim();
-  } catch {
-    // lsof exits with status 1 when there is no listener.
-  }
-  if (holder) {
-    console.error(
-      `Port ${port} is taken by process ${holder}: another session may be running these tests (FUDA_E2E_PORT_SHIFT=20 moves this run). Nothing started.`,
-    );
-    process.exit(2);
-  }
+let holder = "";
+try {
+  holder = execFileSync("lsof", ["-nP", `-iTCP:${elementPort}`, "-sTCP:LISTEN", "-t"], { encoding: "utf8" }).trim();
+} catch {
+  // lsof exits with status 1 when there is no listener. The server also checks the port when it binds.
 }
+if (holder) {
+  console.error(`Port ${elementPort} is in use by ${holder}. Set FUDA_E2E_PORT to a free port in the Fuda block.`);
+  process.exit(2);
+}
+
+mkdirSync(resolve(root, ".cache"), { recursive: true });
+const reportDir = mkdtempSync(resolve(root, ".cache/e2e-"));
+process.once("exit", () => rmSync(reportDir, { recursive: true, force: true }));
 
 /** The memory of every process under `pid`, in kB, from one reading of ps. Read only: nothing here chooses a process to stop. */
 function treeMemory(pid) {
@@ -50,19 +51,19 @@ function treeMemory(pid) {
 function runFile(file) {
   return new Promise((done) => {
     const started = Date.now();
+    const report = resolve(reportDir, `${file}.json`);
     const child = spawn(
       process.execPath,
-      ["--test", "--test-isolation=none", "--test-concurrency=1", resolve(root, "test/e2e", file)],
-      { cwd: root, stdio: ["ignore", "pipe", "inherit"] },
+      [cli, "test", "--config", "playwright.elements.config.mjs", "--workers=1", "--reporter=list,json", file],
+      {
+        cwd: root,
+        env: { ...process.env, PLAYWRIGHT_JSON_OUTPUT_FILE: report },
+        stdio: "inherit",
+      },
     );
-    let output = "";
     let peak = 0;
     let why = "";
-    child.stdout.on("data", (chunk) => {
-      process.stdout.write(chunk);
-      output += chunk;
-    });
-    // The one process this script started, by its own handle, and nothing else: it runs the tests in itself, so Playwright closes its browsers when it stops, and a browser whose pipe is gone ends by itself.
+    // Signal only the Playwright process this script started. Its workers close their browsers on shutdown.
     const watch = setInterval(() => {
       let kb;
       try {
@@ -82,17 +83,23 @@ function runFile(file) {
     }, 2000);
     child.on("close", (code) => {
       clearInterval(watch);
-      const count = (name) => Number(output.match(new RegExp(`^(?:# |ℹ )${name} (\\d+)`, "m"))?.[1] ?? 0);
+      let stats;
+      try {
+        ({ stats } = JSON.parse(readFileSync(report, "utf8")));
+      } catch {
+        // A runner that could not complete may have no report.
+      }
+      const { expected = 0, unexpected = 0, flaky = 0, skipped = 0 } = stats ?? {};
       done({
         file,
         code,
         why,
         seconds: Math.round((Date.now() - started) / 1000),
         peakGB: (peak / 1048576).toFixed(2),
-        tests: count("tests"),
-        pass: count("pass"),
-        fail: count("fail"),
-        skipped: count("skipped"),
+        tests: expected + unexpected + flaky + skipped,
+        pass: expected + flaky,
+        fail: unexpected,
+        skipped,
       });
     });
   });

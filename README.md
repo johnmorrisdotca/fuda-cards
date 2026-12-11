@@ -460,16 +460,23 @@ Every guide has a Japanese twin (日本語) in [docs/guides/ja](https://github.c
 
 ## Development
 
-Requires Node 22+ and pnpm. Run `pnpm install`, `pnpm check`, then `pnpm dev` and open http://localhost:8050. `pnpm build` emits JavaScript and TypeScript declarations to `dist/`.
+Use Node 24 and pnpm 10.34.10 for development. Run `pnpm install`, `pnpm check`, then `pnpm dev` and open http://localhost:8050. `pnpm build` emits JavaScript and TypeScript declarations to `dist/`.
 
 ```sh
-pnpm check            # typecheck, build, unit tests
-pnpm test:e2e         # the browser tests (headless Chromium, in software)
+pnpm lint             # Biome lint and format checks
+pnpm format           # apply Biome formatting and safe fixes
+pnpm test             # Vitest unit tests
+pnpm test:coverage    # Vitest with the V8 coverage floor for src/
+pnpm check            # lint, types, build, size, coverage and packed-package imports
+pnpm test:demo        # Playwright demos, screenshot baselines and axe checks
+pnpm test:e2e         # Playwright element tests in headless software Chromium
 pnpm test:readme      # every README and guide example, run (Node and a browser)
 pnpm docs:api         # rewrite docs/API.md from the built declarations
 pnpm docs:check       # the reference is current, the Japanese twins and links hold
 pnpm screenshots:readme  # retake docs/images, the thumbnail, dark thumbnail and icon too
 ```
+
+The demo tests use port 8051 and the element tests use 8054. Set `FUDA_DEMO_PORT` or `FUDA_E2E_PORT` to use another free port in 8050–8074. CI compares the Studio, Builder and collection screenshots in its pinned Linux x64 Playwright image. On that image, run `pnpm test:demo --project=chromium-desk --update-snapshots` to update the baselines.
 
 ## Contributing
 

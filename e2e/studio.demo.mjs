@@ -1,11 +1,6 @@
-// The Card Studio, the Builder and the embed pages in a real browser, at a phone's width and a desk's: `pnpm test:demo` builds the site and runs them. The site is served to
-// the page without a port, from site/.
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, extname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-
+import AxeBuilder from "@axe-core/playwright";
 import { test as base, expect } from "@playwright/test";
-import { launch, launchWebKit } from "../test/e2e/support.mjs";
+import { launch, launchWebKit, offline } from "../test/e2e/support.mjs";
 
 const test = base.extend({
   browser: [
@@ -21,32 +16,12 @@ const test = base.extend({
   ],
 });
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const site = join(root, "site");
-const origin = "http://fuda-cards.test";
-const TYPES = {
-  ".html": "text/html",
-  ".js": "text/javascript",
-  ".css": "text/css",
-  ".json": "application/json",
-  ".svg": "image/svg+xml",
-  ".jpg": "image/jpeg",
-  ".png": "image/png",
-};
-
-/** Serve site/ to the page, and collect what the page reports as an error. */
+/** Open the built page and collect the errors it reports. */
 async function open(page, path) {
-  if (!existsSync(join(site, "index.html"))) throw new Error("site/ is not built: `pnpm test:demo` builds it");
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
-  await page.route(`${origin}/**`, (route) => {
-    const { pathname } = new URL(route.request().url());
-    const file = join(site, decodeURIComponent(pathname.endsWith("/") ? `${pathname}index.html` : pathname));
-    if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
-    return route.fulfill({ body: readFileSync(file), contentType: TYPES[extname(file)] ?? "application/octet-stream" });
-  });
-  await page.goto(`${origin}${path}`);
+  expect((await page.goto(path))?.ok(), path).toBe(true);
   return errors;
 }
 
@@ -62,6 +37,61 @@ const drawn = (page) =>
 
 const fits = (page) =>
   page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+
+const mainDemos = [
+  {
+    name: "studio",
+    path: "/?theme=light",
+    ready: drawn,
+  },
+  {
+    name: "builder",
+    path: "/builder.html?theme=light",
+    ready: (page) => page.waitForFunction(() => document.documentElement.dataset.ready === "true"),
+  },
+  {
+    name: "collection",
+    path: "/demo/collections-component.html?view=binder&theme=light",
+    ready: (page) => expect(page.locator("fuda-collection .book")).toBeVisible(),
+  },
+];
+
+for (const { name, path, ready } of mainDemos) {
+  test(`${name} meets automated WCAG A and AA checks`, async ({ page }) => {
+    await offline(page);
+    const errors = await open(page, path);
+    await ready(page);
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    // KAZOKU-UI-180 tracks this exact shared light-theme palette pair.
+    const failures = violations.flatMap(({ id, nodes }) =>
+      nodes
+        .filter(
+          ({ any }) =>
+            id !== "color-contrast" ||
+            !any.some(({ data }) => data?.fgColor === "#6b6f68" && data.bgColor === "#f4efe4"),
+        )
+        .map(({ target, failureSummary }) => ({ id, target, failureSummary })),
+    );
+    expect(failures).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+
+  test(`${name} matches its screenshot`, async ({ page }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== "chromium-desk" || process.platform !== "linux" || process.arch !== "x64",
+      "The screenshot baseline uses the Linux x64 Playwright image on CI.",
+    );
+    await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+    await offline(page);
+    const errors = await open(page, path);
+    await ready(page);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page).toHaveScreenshot(`${name}.png`, { animations: "disabled" });
+    expect(errors).toEqual([]);
+  });
+}
 
 test.describe("the Card Studio", () => {
   test("opens on a card that fits its stage, in the page's width, with no error", async ({ page }) => {

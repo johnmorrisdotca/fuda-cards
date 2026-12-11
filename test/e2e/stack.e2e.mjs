@@ -1,10 +1,10 @@
 // Browser test: run with `pnpm test:e2e`. Materials and stacks: true height, cheap stills, and no frames at idle.
 
 import { strict as assert } from "node:assert";
-import { test } from "node:test";
-import { choose, chromium, launch, portShift, serve, sizes } from "./support.mjs";
+import { test } from "@playwright/test";
+import { choose, elementPort, launch, serve, sizes } from "./support.mjs";
 
-const PORT = 8061 + portShift;
+const PORT = elementPort;
 const WIDTH = 300;
 const url = `http://127.0.0.1:${PORT}/test/e2e/fixtures/stack.html`;
 const open = async (browser, size, init) => {
@@ -36,9 +36,7 @@ const measure = (page, id) =>
     };
   }, id);
 
-test("a stack is count times the material thickness high, drawn as one block plus a few stills", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("a stack is count times the material thickness high, drawn as one block plus a few stills", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -95,9 +93,7 @@ test("a stack is count times the material thickness high, drawn as one block plu
   }
 });
 
-test("turned side-on, a stack shows its true depth and a card shows almost none", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("turned side-on, a stack shows its true depth and a card shows almost none", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -117,7 +113,7 @@ test("turned side-on, a stack shows its true depth and a card shows almost none"
   }
 });
 
-test("a 52-card stack at rest requests no frames", { skip: !chromium && "Playwright not installed" }, async () => {
+test("a 52-card stack at rest requests no frames", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -176,9 +172,7 @@ test("a 52-card stack at rest requests no frames", { skip: !chromium && "Playwri
   }
 });
 
-test("the Studio offers every material and preset, sets the stack and tells its height", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("the Studio offers every material and preset, sets the stack and tells its height", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {

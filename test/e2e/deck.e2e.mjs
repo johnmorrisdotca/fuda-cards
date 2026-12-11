@@ -1,10 +1,10 @@
 // Browser test: run with `pnpm test:e2e`. The deck: it turns in 3D, a card flipped off it lands on the pile at its other side (face up, upside down or face down), and the fan opens and closes back to the deck.
 
 import { strict as assert } from "node:assert";
-import { test } from "node:test";
-import { chromium, launch, offline, portShift, serve, sizes } from "./support.mjs";
+import { test } from "@playwright/test";
+import { elementPort, launch, offline, serve, sizes } from "./support.mjs";
 
-const PORT = 8063 + portShift;
+const PORT = elementPort;
 const origin = `http://127.0.0.1:${PORT}`;
 const ready = (p) =>
   p.waitForFunction(() => {
@@ -43,9 +43,7 @@ const matrix = (p, selector) =>
     selector,
   );
 
-test("Next flips the top card off the deck onto a pile at its other side, and Previous brings it back", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("Next flips the top card off the deck onto a pile at its other side, and Previous brings it back", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -128,9 +126,7 @@ const faceTurn = (p, pile = ".discard-pile") =>
   return { face: hit.classList.contains('back') ? 'back' : 'front', angle: Math.round(Math.atan2(m.b, m.a) * 1800 / Math.PI) / 10, flipped: m.a * m.d - m.b * m.c < 0 };`,
   );
 
-test("a card lands still facing up or turned over sideways, as chosen, never on its head, and the choice is in the address", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("a card lands still facing up or turned over sideways, as chosen, never on its head, and the choice is in the address", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -220,9 +216,7 @@ test("a card lands still facing up or turned over sideways, as chosen, never on 
   }
 });
 
-test("with reduced motion the card moves without flying, and every landing still shows", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("with reduced motion the card moves without flying, and every landing still shows", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -242,9 +236,7 @@ test("with reduced motion the card moves without flying, and every landing still
   }
 });
 
-test("the deck turns in 3D with the angle and tilt, and the other displays stay flat", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("the deck turns in 3D with the angle and tilt, and the other displays stay flat", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -285,9 +277,7 @@ test("the deck turns in 3D with the angle and tilt, and the other displays stay 
   }
 });
 
-test("the fan opens to show most of each card and closes back to the deck it started as", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("the fan opens to show most of each card and closes back to the deck it started as", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -343,9 +333,7 @@ test("the fan opens to show most of each card and closes back to the deck it sta
   }
 });
 
-test("the displays are buttons, not a drop-down: all ten on screen, at least 48 px high, one chosen, kept in the address", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("the displays are buttons, not a drop-down: all ten on screen, at least 48 px high, one chosen, kept in the address", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -393,9 +381,7 @@ test("the displays are buttons, not a drop-down: all ten on screen, at least 48 
   }
 });
 
-test("no control in the demo pages is left in the browser style: every visible button, field and select is at least 44 px high with a rounded border", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("no control in the demo pages is left in the browser style: every visible button, field and select is at least 44 px high with a rounded border", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {

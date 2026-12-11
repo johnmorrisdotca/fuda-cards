@@ -3,10 +3,10 @@
 // turnable by the controls or by the address (`?yaw=-81`); a card is exactly as before; in a mixed collection each item acts as what it is.
 
 import { strict as assert } from "node:assert";
-import { test } from "node:test";
-import { choose, chromium, launch, offline, portShift, serve } from "./support.mjs";
+import { test } from "@playwright/test";
+import { choose, elementPort, launch, offline, serve } from "./support.mjs";
 
-const PORT = 8057 + portShift;
+const PORT = elementPort;
 const origin = `http://127.0.0.1:${PORT}`;
 const ready = (p) =>
   p.waitForFunction(() => {
@@ -58,9 +58,7 @@ const mixed = (kinds) =>
     image: `https://assets.tcgdex.net/en/base/base1/${i + 1}`,
   }));
 
-test("Riley's consoles cannot be turned: not by the address, not by the controls, no back, always landing facing up", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("Riley's consoles cannot be turned: not by the address, not by the controls, no back, always landing facing up", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -155,9 +153,7 @@ test("Riley's consoles cannot be turned: not by the address, not by the controls
   }
 });
 
-test("a card is as before: the same address turns it, and the controls are there", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("a card is as before: the same address turns it, and the controls are there", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -177,9 +173,7 @@ test("a card is as before: the same address turns it, and the controls are there
   }
 });
 
-test("a mixed collection: the cards turn, the objects stay square to the reader and land facing up", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("a mixed collection: the cards turn, the objects stay square to the reader and land facing up", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {

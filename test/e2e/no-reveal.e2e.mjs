@@ -4,10 +4,10 @@
 
 import { strict as assert } from "node:assert";
 import { writeFile } from "node:fs/promises";
-import { test } from "node:test";
-import { chromium, launch, launchWebKit, offline, portShift, serve, sizes, webkit } from "./support.mjs";
+import { test } from "@playwright/test";
+import { chromium, elementPort, launch, launchWebKit, offline, serve, sizes, webkit } from "./support.mjs";
 
-const port = 8059 + portShift;
+const port = elementPort;
 const origin = `http://127.0.0.1:${port}`;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const art =
@@ -120,16 +120,9 @@ for (const [label, available, launcher, why] of [
   ["Chromium", chromium, launch, "Playwright not installed"],
   ["WebKit", webkit, launchWebKit, "WebKit runs only on CI: it has no software drawing"],
 ]) {
-  test(`${label}: the art is never seen outside the card or before the card is ready`, {
-    skip: !available && why,
-  }, async (t) => {
-    let browser;
-    try {
-      browser = await launcher();
-    } catch (error) {
-      t.skip(`${label} did not start: ${error.message}`);
-      return;
-    }
+  test(`${label}: the art is never seen outside the card or before the card is ready`, async () => {
+    test.skip(!available, why);
+    const browser = await launcher();
     const server = serve(port);
     try {
       for (const [device, size] of sizes)
@@ -166,9 +159,7 @@ for (const [label, available, launcher, why] of [
   });
 }
 
-test("no demo page shifts while it loads, on a desk and a phone, with a slow script", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("no demo page shifts while it loads, on a desk and a phone, with a slow script", async () => {
   const browser = await launch();
   const server = serve(port);
   try {
@@ -338,9 +329,7 @@ async function filmPage(browser, path, size) {
 const everyView = ["deck", "rolodex", "binder", "case", "random", "story", "wall", "spotlight", "atlas", "fan"].map(
   (v) => `/demo/collections-component.html?view=${v}`,
 );
-test("on a slow network with the cache off, no page and no display shows a picture outside a card, on a desk or a phone", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("on a slow network with the cache off, no page and no display shows a picture outside a card, on a desk or a phone", async () => {
   const browser = await launch();
   const server = serve(port);
   try {

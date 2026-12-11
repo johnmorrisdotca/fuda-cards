@@ -5,11 +5,11 @@
 // turn), `<fuda-card stack>`, the single card's own flip and the binder's turning leaf are all covered.
 
 import { strict as assert } from "node:assert";
-import { test } from "node:test";
+import { test } from "@playwright/test";
 import { faults, freeze, pictures, seek } from "./seethrough.mjs";
-import { chromium, launch, offline, portShift, serve } from "./support.mjs";
+import { elementPort, launch, offline, serve } from "./support.mjs";
 
-const PORT = 8056 + portShift;
+const PORT = elementPort;
 const origin = `http://127.0.0.1:${PORT}`;
 const STEPS = 12;
 // Drawn in software, never on the graphics card, one browser at a time.
@@ -162,9 +162,7 @@ async function begin(page, s) {
 }
 
 for (const [name, s] of scenes) {
-  test(`${name}: no part of the card shows what is behind it`, {
-    skip: !chromium && "Playwright not installed",
-  }, async () => {
+  test(`${name}: no part of the card shows what is behind it`, async () => {
     const browser = await launch();
     const server = serve(PORT);
     try {

@@ -2,10 +2,10 @@
 // Every display view gets Zoom in and out, Fit, Ctrl+wheel, pinch and a drag to turn and the middle button to move, on a desk and on a phone.
 
 import { strict as assert } from "node:assert";
-import { test } from "node:test";
-import { choose, chromium, launch, offline, portShift, pressFit, serve, sizes } from "./support.mjs";
+import { test } from "@playwright/test";
+import { choose, elementPort, launch, offline, pressFit, serve, sizes } from "./support.mjs";
 
-const PORT = 8057 + portShift;
+const PORT = elementPort;
 const origin = `http://127.0.0.1:${PORT}`;
 const views = (process.env.FUDA_VIEWS ?? "deck,rolodex,binder,case,random,story,wall,spotlight,atlas,fan").split(",");
 
@@ -210,9 +210,7 @@ async function open(browser, size, path, extra = {}) {
   return { p, problems };
 }
 
-test("every collection view zooms, fits, moves and keeps its clicks", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("every collection view zooms, fits, moves and keeps its clicks", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -231,9 +229,7 @@ test("every collection view zooms, fits, moves and keeps its clicks", {
   }
 });
 
-test("the standalone rolodex and the Pokémon binder demo zoom and fit too", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("the standalone rolodex and the Pokémon binder demo zoom and fit too", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -272,9 +268,7 @@ test("the standalone rolodex and the Pokémon binder demo zoom and fit too", {
   }
 });
 
-test("with reduced motion the views do not animate their zoom", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("with reduced motion the views do not animate their zoom", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -301,9 +295,7 @@ test("with reduced motion the views do not animate their zoom", {
   }
 });
 
-test("the zoom is kept in the address, and a card opens from the keyboard", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("the zoom is kept in the address, and a card opens from the keyboard", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -331,9 +323,7 @@ test("the zoom is kept in the address, and a card opens from the keyboard", {
   }
 });
 
-test("the full collection demo keeps the view and its controls in the first screen", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("the full collection demo keeps the view and its controls in the first screen", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {

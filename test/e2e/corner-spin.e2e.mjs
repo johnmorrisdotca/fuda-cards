@@ -2,10 +2,10 @@
 
 import { strict as assert } from "node:assert";
 import { resolve } from "node:path";
-import { test } from "node:test";
-import { choose, chromium, launch, portShift, pressFit, serve } from "./support.mjs";
+import { test } from "@playwright/test";
+import { choose, elementPort, launch, pressFit, serve } from "./support.mjs";
 
-const PORT = 8055 + portShift;
+const PORT = elementPort;
 const _root = resolve(import.meta.dirname, "../..");
 
 const sizes = [
@@ -13,9 +13,7 @@ const sizes = [
   ["mobile", { width: 390, height: 844 }],
 ];
 
-test("corner spin keeps the corner at the stage centre, full size, with zoom", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("corner spin keeps the corner at the stage centre, full size, with zoom", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -157,9 +155,7 @@ test("corner spin keeps the corner at the stage centre, full size, with zoom", {
 });
 
 // The nearest thing to a phone here: Chromium's mobile mode with real touch events, at a phone's pixel ratio. Not a real phone.
-test("corner spin by touch, in mobile mode: a drag turns the card about the corner, the page stays, a pinch zooms", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("corner spin by touch, in mobile mode: a drag turns the card about the corner, the page stays, a pinch zooms", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {

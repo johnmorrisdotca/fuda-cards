@@ -2,10 +2,10 @@
 
 import { strict as assert } from "node:assert";
 import { readFile } from "node:fs/promises";
-import { test } from "node:test";
-import { chromium, launch, portShift, serve, sizes } from "./support.mjs";
+import { test } from "@playwright/test";
+import { elementPort, launch, serve, sizes } from "./support.mjs";
 
-const PORT = 8062 + portShift;
+const PORT = elementPort;
 const base = `http://127.0.0.1:${PORT}/test/e2e/fixtures`;
 /** The card's shadow markup without its stylesheet: what a perfect card is made of, whatever it looks like. */
 const shadow = (page, id) =>
@@ -19,9 +19,7 @@ const ready = (page) =>
 const worn = (page, id) =>
   page.waitForFunction((id) => document.getElementById(id).shadowRoot.querySelector(".wear"), id);
 
-test("a perfect card is drawn as a perfect card is (the markup in fixtures/perfect-card.html) and never loads the wear code", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("a perfect card is drawn as a perfect card is (the markup in fixtures/perfect-card.html) and never loads the wear code", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -54,9 +52,7 @@ test("a perfect card is drawn as a perfect card is (the markup in fixtures/perfe
   }
 });
 
-test("a worn card is drawn from its seed: the same every time, another seed another card, and taking wear away restores the card", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("a worn card is drawn from its seed: the same every time, another seed another card, and taking wear away restores the card", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -114,9 +110,7 @@ test("a worn card is drawn from its seed: the same every time, another seed anot
   }
 });
 
-test("wear shows on the back of a turned card too, and an override beats the preset", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("wear shows on the back of a turned card too, and an override beats the preset", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {

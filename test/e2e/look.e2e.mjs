@@ -2,10 +2,10 @@
 // a card of any width is the same drawing, and nothing draws a hairline across a pile of cards (MODULES-62, MODULES-142).
 
 import { strict as assert } from "node:assert";
-import { test } from "node:test";
-import { chromium, launch, portShift, serve } from "./support.mjs";
+import { test } from "@playwright/test";
+import { elementPort, launch, serve } from "./support.mjs";
 
-const PORT = 8059 + portShift;
+const PORT = elementPort;
 const origin = `http://127.0.0.1:${PORT}`;
 const PICTURE =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10' fill='%23335'/%3E%3C/svg%3E";
@@ -31,9 +31,7 @@ async function open(browser, attributes, { style, scale = 1, size = { width: 700
 
 const MATERIALS = { "aluminium-0.8": "rgb(201, 206, 212)", "steel-0.5": "rgb(170, 176, 182)" };
 
-test("every card of a stack has the top card's design: its variant, its frame, its panel, and an edge in the material's colour", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("every card of a stack has the top card's design: its variant, its frame, its panel, and an edge in the material's colour", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -108,9 +106,7 @@ const goldPixels = (page, png) =>
     return gold;
   }, png.toString("base64"));
 
-test("a silver or violet stack shows no gold: not on the top card, not on the cards under it, not on the edge", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("a silver or violet stack shows no gold: not on the top card, not on the cards under it, not on the edge", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -132,9 +128,7 @@ test("a silver or violet stack shows no gold: not on the top card, not on the ca
   }
 });
 
-test("a foil card's light moves with --fuda-sheen-x and --fuda-sheen-y, and a matte card has none", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("a foil card's light moves with --fuda-sheen-x and --fuda-sheen-y, and a matte card has none", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -178,9 +172,7 @@ test("a foil card's light moves with --fuda-sheen-x and --fuda-sheen-y, and a ma
   }
 });
 
-test("a card of any width is the same drawing: its texts, rules and frame scale with it, and its thickness is 0.325 mm at 63 mm", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("a card of any width is the same drawing: its texts, rules and frame scale with it, and its thickness is 0.325 mm at 63 mm", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
@@ -254,9 +246,7 @@ const changedPixels = (page, before, after, box, scale) =>
     { before: before.toString("base64"), after: after.toString("base64"), box, scale },
   );
 
-test("no hairline crosses a stack or the pile of cards taken off it, at any angle", {
-  skip: !chromium && "Playwright not installed",
-}, async () => {
+test("no hairline crosses a stack or the pile of cards taken off it, at any angle", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
