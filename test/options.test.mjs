@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import test from "node:test";
-import { cardAttributes, cardFinishes, cardVariants, VERSION } from "../dist/index.js";
+import { test } from "vitest";
+import { cardAttributes, cardFinishes, cardVariants, VERSION } from "../src/index.ts";
 
 const pkg = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
 
@@ -80,10 +80,10 @@ test("every attribute the element watches can be written from an option", async 
     customElements: globalThis.customElements,
   };
   try {
-    globalThis.document = { createElement: () => ({}), addEventListener() {} };
+    globalThis.document = { createElement: () => ({}), addEventListener: () => undefined };
     globalThis.HTMLElement = class {};
-    globalThis.customElements = { get: () => undefined, define() {} };
-    const { FudaCard } = await import("../dist/element.js");
+    globalThis.customElements = { get: () => undefined, define: () => undefined };
+    const { FudaCard } = await import("../src/element.ts");
     assert.deepEqual(written.sort(), [...FudaCard.observedAttributes].sort());
   } finally {
     Object.assign(globalThis, previous);

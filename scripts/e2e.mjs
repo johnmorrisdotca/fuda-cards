@@ -18,7 +18,9 @@ for (const port of PORTS) {
   let holder = "";
   try {
     holder = execFileSync("lsof", ["-nP", `-iTCP:${port}`, "-sTCP:LISTEN", "-t"], { encoding: "utf8" }).trim();
-  } catch {}
+  } catch {
+    // lsof exits with status 1 when there is no listener.
+  }
   if (holder) {
     console.error(
       `Port ${port} is taken by process ${holder}: another session may be running these tests (FUDA_E2E_PORT_SHIFT=20 moves this run). Nothing started.`,

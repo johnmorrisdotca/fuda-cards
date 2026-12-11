@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { readFile } from "node:fs/promises";
-import { test } from "node:test";
+import { test } from "vitest";
 
 test("package exposes separate browser element and data entry points", async () => {
   const pkg = JSON.parse(await readFile(new URL("../package.json", import.meta.url)));

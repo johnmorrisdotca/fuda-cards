@@ -19,6 +19,8 @@ export default defineConfig({
     { name: "chromium-phone", use: { ...devices["Desktop Chrome"], ...phone } },
     { name: "chromium-desk", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } } },
     // WebKit on a desktop viewport with touch: `isMobile` is Chromium's to honour. It has no software switch, so it runs on CI only, never on a Mac's graphics card.
-    ...(process.env.CI ? [{ name: "webkit-phone", use: { ...devices["Desktop Safari"], viewport: phone.viewport, hasTouch: true } }] : []),
+    ...(process.env.CI
+      ? [{ name: "webkit-phone", use: { ...devices["Desktop Safari"], viewport: phone.viewport, hasTouch: true } }]
+      : []),
   ],
 });

@@ -40,7 +40,10 @@ const studioReady = (page) =>
 const _setCard = (attributes) => (page) =>
   page.evaluate((attrs) => {
     const card = document.querySelector("#card");
-    for (const [k, v] of Object.entries(attrs)) v === null ? card.removeAttribute(k) : card.setAttribute(k, v);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === null) card.removeAttribute(k);
+      else card.setAttribute(k, v);
+    }
   }, attributes);
 // Stop the card turning by itself and set a fixed angle, so a picture is the same each time.
 const still =

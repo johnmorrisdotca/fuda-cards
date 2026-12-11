@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { test } from "vitest";
 import {
   collectionViewAliases,
   collectionViews,
   movePage,
   parseCollection,
   randomDrawIndex,
-} from "../dist/collection.js";
+} from "../src/collection.ts";
 
 test("each display has a distinct stable id, and the two dropped names still open a display", () => {
   assert.equal(collectionViews.length, 10);
@@ -59,7 +59,7 @@ test("page navigation wraps and handles partial and empty pages", () => {
   assert.equal(movePage(0, 2, 3, 1), 0);
 });
 
-import { deckLandings, fanLayout, normalizeLanding } from "../dist/collection.js";
+import { deckLandings, fanLayout, normalizeLanding } from "../src/collection.ts";
 
 test("the fan is one of the displays, two landings and a layout that closes to a deck and opens to a hand", () => {
   assert.ok(collectionViews.some((v) => v.id === "fan"));
@@ -95,7 +95,7 @@ test("the fan is one of the displays, two landings and a layout that closes to a
   assert.equal(fanLayout(1)[0].angle, 0);
 });
 
-import { collectionKinds, isCard } from "../dist/collection.js";
+import { collectionKinds, isCard } from "../src/collection.ts";
 
 test("an item says what it is: a card (the default) or an object, and an old collection that does not say stays cards", () => {
   assert.deepEqual(collectionKinds, ["card", "object"]);

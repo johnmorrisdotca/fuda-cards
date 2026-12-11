@@ -6,6 +6,10 @@ test-results/
 playwright-report/
 *.tgz
 .cache/
+.pnpm-store/
 .usage/
 .readme-examples/
 .docs-examples/
+coverage/
+.env*
+!.env.example

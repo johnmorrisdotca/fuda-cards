@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { test } from "node:test";
+import { test } from "vitest";
 import { baseballCards, baseballSource } from "../demo/vintage-baseball.js";
 import { hockeyCards, hockeySource } from "../demo/vintage-hockey.js";
-import { parseCollection } from "../dist/collection.js";
+import { parseCollection } from "../src/collection.ts";
 
 test("the vintage demo cards are valid collections with a public source and a credit on every card", () => {
   for (const [cards, source, host] of [

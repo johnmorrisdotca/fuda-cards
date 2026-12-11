@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { demoUsers } from "../demo/users.js";
-import { parseCollection } from "../dist/collection.js";
+import { parseCollection } from "../src/collection.ts";
 
 test("demo profiles have distinct, valid collections, and the Pokémon ones are big enough to fill a page and a pack", () => {
   assert.equal(demoUsers.length, 3);

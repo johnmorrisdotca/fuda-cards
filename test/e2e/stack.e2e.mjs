@@ -61,7 +61,10 @@ test("a stack is count times the material thickness high, drawn as one block plu
       const set = (attrs) =>
         page.evaluate((attrs) => {
           const c = document.getElementById("s");
-          for (const [k, v] of Object.entries(attrs)) v === null ? c.removeAttribute(k) : c.setAttribute(k, v);
+          for (const [k, v] of Object.entries(attrs)) {
+            if (v === null) c.removeAttribute(k);
+            else c.setAttribute(k, v);
+          }
         }, attrs);
       await set({ "stack-messiness": "0" });
       assert.equal((await measure(page, "s")).stills, 0, `${name}: a neat stack is one block`);
@@ -131,7 +134,7 @@ test("a 52-card stack at rest requests no frames", { skip: !chromium && "Playwri
       let frames = 0;
       cdp.on("Page.screencastFrame", (frame) => {
         frames++;
-        cdp.send("Page.screencastFrameAck", { sessionId: frame.sessionId }).catch(() => {});
+        cdp.send("Page.screencastFrameAck", { sessionId: frame.sessionId }).catch(() => undefined);
       });
       await cdp.send("Page.startScreencast", { format: "jpeg", quality: 30, everyNthFrame: 1 });
       // On a busy machine the first paints come late: rest means a whole second with no new frame.

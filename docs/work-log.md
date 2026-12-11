@@ -354,3 +354,9 @@
 - The swinging leaf now throws a soft shadow on the page under it: one shade per page, scaled by the leaf's reach across that page and faded by how far the leaf stands up, on the leaf's own timing. Removed with the leaf; none with Animate off or reduced motion.
 - Checks: `pnpm check` (74 tests, Biome clean); `test/e2e/binder.e2e.mjs` asserts two shades, one shading the page mid-turn, both gone after the turn and none under reduced motion; `flip.e2e.mjs` (the binder leaf still shows nothing behind it) passes. Looked at mid-turn pictures in Chromium in software: the shadow is subtle, strongest beside the spine.
 - Not done: the binder and piles in WebKit and Firefox (no WebKit off CI here), so the cross-browser half of the ticket stays open.
+
+## 2026-12-12 — Tooling standard (MODULES-2074)
+
+- MacBookPro16 claimed `cmxjawz5k002yjr08fvlm2mkt` on the modules board for `gpt/tooling-fuda-cards` at `ec6d177`, the GitHub main head. The tooling lane uses ports 8070–8071 and hands its commits to the lander.
+- Migrated the 74 existing unit tests to Vitest and measured the TypeScript package source with V8. Baseline coverage was 24.18% lines, 19.68% branches, 25.96% functions and 24.52% statements.
+- The gate now also packs the library and verifies its entry points in a consumer install. Biome extends the published family config. The pnpm workspace pins the release-age policy and allows only esbuild's build script.

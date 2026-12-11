@@ -1,5 +1,5 @@
 import { strict as assert } from "node:assert";
-import { test } from "node:test";
+import { test } from "vitest";
 
 test("frameworks can set the view attribute and assign unnormalised collection records", async () => {
   const previous = { HTMLElement: globalThis.HTMLElement, customElements: globalThis.customElements };
@@ -13,9 +13,9 @@ test("frameworks can set the view attribute and assign unnormalised collection r
       get() {
         return undefined;
       },
-      define() {},
+      define: () => undefined,
     };
-    const { FudaCollection } = await import("../dist/collection-element.js");
+    const { FudaCollection } = await import("../src/collection-element.ts");
     const element = new FudaCollection();
     assert.equal("view" in element, false, "frameworks must treat view as an attribute");
     element.cards = { cards: [{ name: "Card", image: "front.jpg" }] };

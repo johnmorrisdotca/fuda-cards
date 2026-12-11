@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import test from "node:test";
-import { wearLayout, wearLevels, wearOutline, wearOverlaySvg, wearPreset, wearPresets } from "../dist/index.js";
+import { test } from "vitest";
+import { wearLayout, wearLevels, wearOutline, wearOverlaySvg, wearPreset, wearPresets } from "../src/index.ts";
 
 const docs = await readFile(new URL("../docs/wear.md", import.meta.url), "utf8");
 

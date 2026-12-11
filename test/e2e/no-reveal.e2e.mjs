@@ -86,7 +86,7 @@ async function film(browser, name, size, [, ...timing], throttle) {
   const frames = [];
   const start = Date.now();
   let readyFor = 0;
-  page.goto(`${origin}/index.html`, { waitUntil: "commit" }).catch(() => {});
+  page.goto(`${origin}/index.html`, { waitUntil: "commit" }).catch(() => undefined);
   while (Date.now() - start < 9000 && readyFor < 3) {
     let png;
     let after;
@@ -290,7 +290,7 @@ async function filmPage(browser, path, size) {
   });
   const frames = [];
   const start = Date.now();
-  const going = page.goto(origin + path, { waitUntil: "commit" }).catch(() => {});
+  const going = page.goto(origin + path, { waitUntil: "commit" }).catch(() => undefined);
   let done = false;
   going
     .then(() => page.waitForLoadState("load"))

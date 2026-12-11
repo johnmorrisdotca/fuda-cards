@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { readFile } from "node:fs/promises";
-import { test } from "node:test";
+import { test } from "vitest";
 import { renderPage } from "../scripts/pages.mjs";
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
@@ -33,7 +33,7 @@ test("every demo page that uses a fuda element carries the line in its head befo
 });
 
 test("the element keeps the art invisible until the card is laid out and its images have loaded", async () => {
-  const { CARD_CSS } = await import("../dist/card-styles.js");
+  const { CARD_CSS } = await import("../src/card-styles.ts");
   const css = CARD_CSS.replace(/\s+/g, " ");
   assert.match(css, /\.art ::slotted\(\*\) \{[^}]*opacity: 0/);
   assert.match(css, /\.art\.ready ::slotted\(\*\) \{ opacity: 1; \}/);

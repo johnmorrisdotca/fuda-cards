@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { test } from "vitest";
 import {
   binderCovers,
   binderLayout,
@@ -9,7 +9,7 @@ import {
   spreadCount,
   spreadOf,
   spreadSides,
-} from "../dist/binder.js";
+} from "../src/binder.ts";
 
 test("the sheets are 4, 9 and 12 pockets and every cover has a colour", () => {
   assert.deepEqual(

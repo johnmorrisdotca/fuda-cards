@@ -1,10 +1,10 @@
 // Check the demo pages and README against the shared family parts.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
 import * as writer from "@johnmorrisdotca/kazoku-ui/family-readme";
 import * as template from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageProblems } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { test } from "vitest";
 import { PAGE_ADDRESSES, renderPage } from "../scripts/pages.mjs";
 
 const read = (path: string) => readFileSync(path, "utf8").replace(/\r\n/g, "\n");

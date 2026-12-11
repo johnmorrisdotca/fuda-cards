@@ -303,7 +303,7 @@ export function createLiveCards<T extends ThreeLike = ThreeLike>(options: LiveCa
       item,
       host,
       angle: 0,
-      off: () => {},
+      off: () => undefined,
       ...(addOptions.still
         ? { poster: addOptions.still, posterSrc: addOptions.still.getAttribute("src") ?? undefined }
         : {}),

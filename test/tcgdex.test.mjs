@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { fetchSet, normalizeSet } from "../demo/tcgdex-data.js";
 
 test("maps card records, preserving missing images and rejecting non-TCGdex image URLs", () => {

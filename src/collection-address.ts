@@ -17,7 +17,9 @@ export function readAddress(host: CollectionHost) {
       const attr = NAMES[key] ?? key;
       if (host.getAttribute(attr) !== value) host.setAttribute(attr, value);
     }
-  } catch {}
+  } catch {
+    // Reading the address is optional in restricted embeds.
+  }
 }
 
 export function writeAddress(host: CollectionHost) {
@@ -45,6 +47,8 @@ export function writeAddress(host: CollectionHost) {
         else url.searchParams.set(k, v);
       }
       history.replaceState(history.state, "", url);
-    } catch {}
+    } catch {
+      // A restricted embed can reject updates to its address.
+    }
   }, 250);
 }

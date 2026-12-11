@@ -109,7 +109,7 @@ export function mountControls({ into, maker, settings, lang, say, onChange }) {
       syncPresets();
     });
     box.append(field, range);
-    let syncPresets = () => {};
+    let syncPresets = () => undefined;
     if (option.presets) {
       const presets = segmented(
         { ...option, kind: "number" },

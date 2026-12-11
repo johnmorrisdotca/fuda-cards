@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { test } from "vitest";
 import {
   CARD_RATIO,
   deckLandings,
@@ -9,8 +9,8 @@ import {
   fanShift,
   normalizeLanding,
   SPEEDS,
-} from "../dist/pile.js";
-import { stackLayout, stillsHtml } from "../dist/stack.js";
+} from "../src/pile.ts";
+import { stackLayout, stillsHtml } from "../src/stack.ts";
 
 test("a card lands face up unless it is turned over; the old names for turned over still mean it", () => {
   assert.deepEqual(

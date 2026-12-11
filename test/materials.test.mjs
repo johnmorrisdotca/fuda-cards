@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import test from "node:test";
+import { test } from "vitest";
 import { OPTIONS } from "../demo/options.js";
-import { cardMaterial, cardMaterials, mmPerPoint, stackHeightMm, stackLayout, stackPresets } from "../dist/index.js";
+import { cardMaterial, cardMaterials, mmPerPoint, stackHeightMm, stackLayout, stackPresets } from "../src/index.ts";
 
 const docs = await readFile(new URL("../docs/materials.md", import.meta.url), "utf8");
 

@@ -1,15 +1,56 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": ["./scripts/biome-family.json"],
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
   "files": {
     "includes": [
+      "**",
+      "!**/*.md",
+      "!**/*.html",
+      "!**/*.yml",
+      "!**/*.yaml",
+      "!docs",
+      "!**/tsconfig*.json",
       "!rocket.svg",
       "!site",
       "!.readme-examples",
       "!demo/ui.css",
+      "!scripts/check-readme-examples.mjs",
       "!scripts/check-standard.mjs",
+      "!scripts/docs.mjs",
       "!examples/svelte",
       "!examples/vue"
     ]
-  }
+  },
+  "formatter": { "enabled": true, "lineWidth": 120 },
+  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "linter": {
+    "domains": { "react": "recommended" },
+    "rules": {
+      "a11y": { "preset": "recommended" },
+      "complexity": { "noImportantStyles": "off" },
+      "correctness": { "noUnusedImports": "error" },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "useExhaustiveSwitchCases": "error"
+      },
+      "style": {
+        "noDescendingSpecificity": "off",
+        "noNonNullAssertion": "off",
+        "noParameterAssign": "error",
+        "noUselessElse": "error",
+        "useExportType": "error",
+        "useImportType": "error",
+        "useNodejsImportProtocol": "error",
+        "useSingleVarDeclarator": "error",
+        "useTemplate": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["test/e2e/live-3d.e2e.mjs"],
+      "javascript": { "globals": ["fudaLive", "fudaRocket"] }
+    }
+  ]
 }

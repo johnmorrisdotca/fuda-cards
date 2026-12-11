@@ -396,7 +396,10 @@ test("<fuda-card stack> fans open and closes back exactly, turns, and its fan is
       const set = (attrs) =>
         p.evaluate((attrs) => {
           const c = document.getElementById("c");
-          for (const [k, v] of Object.entries(attrs)) v === null ? c.removeAttribute(k) : c.setAttribute(k, v);
+          for (const [k, v] of Object.entries(attrs)) {
+            if (v === null) c.removeAttribute(k);
+            else c.setAttribute(k, v);
+          }
         }, attrs);
       await set({ animate: "off", fan: "open" });
       await p.waitForTimeout(200);

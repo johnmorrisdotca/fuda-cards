@@ -19,7 +19,9 @@ export let chromium, webkit;
 try {
   const require = createRequire(process.env.PLAYWRIGHT_FROM ?? import.meta.url);
   ({ chromium, webkit } = require("playwright"));
-} catch {}
+} catch {
+  // Callers can inspect availability, including when PLAYWRIGHT_FROM is set.
+}
 
 // A test run on a Mac's own GPU once panicked its graphics driver (2026-11-02). Every browser of these tests is headless and draws in software, and a test
 // starts one only through launch() below. test/e2e-safety.test.mjs fails when a file does otherwise. WebKit has no software switch, so it runs only on CI.
@@ -37,7 +39,7 @@ delete process.env.PWDEBUG; // It would open a window.
 const hardStop = (browser, label) => {
   const stop = setTimeout(() => {
     console.error(`${label}: stopped after ${BROWSER_LIFE_MS} ms`);
-    browser.close().catch(() => {});
+    browser.close().catch(() => undefined);
   }, BROWSER_LIFE_MS);
   stop.unref();
   browser.on("disconnected", () => clearTimeout(stop));
@@ -170,7 +172,7 @@ export async function quiet(page, ms = 0) {
       null,
       { timeout: Number(process.env.FUDA_E2E_TIMEOUT_MS) || 15000 },
     )
-    .catch(() => {});
+    .catch(() => undefined);
 }
 
 /** Answer every outside request from the page with local stand-ins, so the tests need no network. */

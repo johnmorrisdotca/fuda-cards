@@ -58,7 +58,8 @@ async function open(
 const CARDS = `const cards = [...document.querySelectorAll('#framed fuda-card'), ...document.querySelector('#binder').shadowRoot.querySelectorAll('.card[data-i]')];`;
 const inPage = (page, body, arg) =>
   page.evaluate(
-    ({ CARDS, body, arg }) => new (Object.getPrototypeOf(async () => {}).constructor)("arg", `${CARDS} ${body}`)(arg),
+    ({ CARDS, body, arg }) =>
+      new (Object.getPrototypeOf(async () => undefined).constructor)("arg", `${CARDS} ${body}`)(arg),
     { CARDS, body, arg },
   );
 const focusCard = (page, i) =>
