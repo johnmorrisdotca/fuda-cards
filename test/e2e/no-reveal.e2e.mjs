@@ -7,7 +7,7 @@ import { writeFile } from "node:fs/promises";
 import { test } from "node:test";
 import { chromium, launch, launchWebKit, offline, portShift, serve, sizes, webkit } from "./support.mjs";
 
-const port = 8115 + portShift;
+const port = 8059 + portShift;
 const origin = `http://127.0.0.1:${port}`;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const art =

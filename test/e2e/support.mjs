@@ -106,7 +106,7 @@ export async function launchWebKit() {
   return browser;
 }
 
-// The tests' ports are 8110-8119 of the repo's block; a second session running them moves its own set with this (20 gives 8130-8139).
+// The tests' ports are 8054-8063 of the repo's block; a second session running them moves its own set with this (10 gives 8064-8073).
 export const portShift = Number(process.env.FUDA_E2E_PORT_SHIFT) || 0;
 
 export const sizes = [

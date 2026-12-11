@@ -4,7 +4,7 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { choose, chromium, launch, portShift, serve, sizes } from "./support.mjs";
 
-const PORT = 8117 + portShift;
+const PORT = 8061 + portShift;
 const WIDTH = 300;
 const url = `http://127.0.0.1:${PORT}/test/e2e/fixtures/stack.html`;
 const open = async (browser, size, init) => {

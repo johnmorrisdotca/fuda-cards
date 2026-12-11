@@ -6,7 +6,7 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { chromium, launch, offline, portShift, quiet, serve, sizes } from "./support.mjs";
 
-const PORT = 8110 + portShift;
+const PORT = 8054 + portShift;
 const origin = `http://127.0.0.1:${PORT}`;
 const shadow = (p, code, arg) =>
   p.evaluate(

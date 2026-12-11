@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { chromium, launch, portShift, serve, sizes } from "./support.mjs";
 
-const PORT = 8118 + portShift;
+const PORT = 8062 + portShift;
 const base = `http://127.0.0.1:${PORT}/test/e2e/fixtures`;
 /** The card's shadow markup without its stylesheet: what a perfect card is made of, whatever it looks like. */
 const shadow = (page, id) =>

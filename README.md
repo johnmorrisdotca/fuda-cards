@@ -460,7 +460,7 @@ Every guide has a Japanese twin (日本語) in [docs/guides/ja](https://github.c
 
 ## Development
 
-Requires Node 22+ and pnpm. Run `pnpm install`, `pnpm check`, then `pnpm dev` and open http://localhost:8100. `pnpm build` emits JavaScript and TypeScript declarations to `dist/`.
+Requires Node 22+ and pnpm. Run `pnpm install`, `pnpm check`, then `pnpm dev` and open http://localhost:8050. `pnpm build` emits JavaScript and TypeScript declarations to `dist/`.
 
 ```sh
 pnpm check            # typecheck, build, unit tests

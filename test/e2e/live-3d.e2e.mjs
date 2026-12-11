@@ -16,7 +16,7 @@ import {
 } from "@johnmorrisdotca/kazoku-ui/testing";
 import { chromium, launch, portShift, root, serve } from "./support.mjs";
 
-const PORT = 8111 + portShift;
+const PORT = 8055 + portShift;
 const origin = `http://127.0.0.1:${PORT}`;
 const SHOTS = process.env.FUDA_SHOTS;
 const SWITCHES = Number(process.env.FUDA_LIVE_SWITCHES) || 30;

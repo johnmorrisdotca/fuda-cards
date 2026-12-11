@@ -6,7 +6,7 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { choose, chromium, launch, offline, portShift, serve } from "./support.mjs";
 
-const PORT = 8113 + portShift;
+const PORT = 8057 + portShift;
 const origin = `http://127.0.0.1:${PORT}`;
 const ready = (p) =>
   p.waitForFunction(() => {

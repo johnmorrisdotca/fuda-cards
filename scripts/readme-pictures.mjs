@@ -1,6 +1,6 @@
 // Takes the pictures the README and the guides show: `pnpm screenshots:readme` (builds the demo site first, then runs this).
 // Output: docs/images/<subject>-<desk|phone>-<light|dark>.webp. Nothing is fetched from the network: the card pictures the demos ask
-// other sites for are answered with local stand-ins, and the page is served from site/ on this checkout's own port (8102 of the
+// other sites for are answered with local stand-ins, and the page is served from site/ on this checkout's own port (8052 of the
 // repo's block). The browser is the tests' own `launch()`: headless and drawing in software, never on the machine's GPU.
 // A shot waits on what the page draws (a selector or a function), never on a clock, and motion is reduced so each picture is the same every run.
 // It also makes the family's thumbnail, dark thumbnail and icon (scripts/family-thumbnail.mjs): docs/images/thumbnail.png and
@@ -13,7 +13,7 @@ import { join } from "node:path";
 import { launch, offline, quiet, root, serve } from "../test/e2e/support.mjs";
 import { captureDrawing, composeThumbnails, THUMBNAIL_FILES } from "./family-thumbnail.mjs";
 
-const PORT = Number(process.env.FUDA_PICTURE_PORT) || 8102;
+const PORT = Number(process.env.FUDA_PICTURE_PORT) || 8052;
 const out = join(root, "docs", "images");
 const VIEWS = {
   desk: { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1, hasTouch: false, isMobile: false },

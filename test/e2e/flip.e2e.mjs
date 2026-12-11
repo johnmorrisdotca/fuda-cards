@@ -9,7 +9,7 @@ import { test } from "node:test";
 import { faults, freeze, pictures, seek } from "./seethrough.mjs";
 import { chromium, launch, offline, portShift, serve } from "./support.mjs";
 
-const PORT = 8112 + portShift;
+const PORT = 8056 + portShift;
 const origin = `http://127.0.0.1:${PORT}`;
 const STEPS = 12;
 // Drawn in software, never on the graphics card, one browser at a time.
