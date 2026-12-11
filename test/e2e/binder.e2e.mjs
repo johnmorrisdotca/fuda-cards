@@ -217,15 +217,24 @@ test("a page turn swings a leaf about the spine, bends it, shows its back pocket
         mid.back >= 9 && mid.front >= 9,
         `${name}: it carries pockets on both sides (${mid.front} front, ${mid.back} back)`,
       );
+      const cast = await shadow(
+        p,
+        `return [...root.querySelectorAll('.shade')].map((s) => [Number(getComputedStyle(s).opacity), s.getBoundingClientRect().width])`,
+      );
+      assert.equal(cast.length, 2, `${name}: the leaf has a shadow on each page`);
+      assert.ok(
+        cast.some(([opacity, width]) => opacity > 0.3 && width > 10),
+        `${name}: mid-turn the leaf shades the page under it (${JSON.stringify(cast)})`,
+      );
       await shadow(p, `for (const a of root.querySelector('.v').getAnimations({ subtree: true })) a.play()`);
       await quiet(p, 1800); // a fixed wait ended mid-turn at machine load 25
       assert.equal(
         await shadow(
           p,
-          `return [root.querySelector('.leaf') === null, root.querySelector('.v').getAnimations({ subtree: true }).length]`,
+          `return [root.querySelector('.leaf') === null, root.querySelector('.shade') === null, root.querySelector('.v').getAnimations({ subtree: true }).length]`,
         ).then((x) => x.join()),
-        "true,0",
-        `${name}: the leaf is gone and nothing runs when the turn ends`,
+        "true,true,0",
+        `${name}: the leaf and its shadow are gone and nothing runs when the turn ends`,
       );
       assert.deepEqual(
         (await sides(p)).map((s) => s.side),
@@ -284,9 +293,9 @@ test("a page turn swings a leaf about the spine, bends it, shows its back pocket
     const reduced = await open(browser, sizes[0][1], "&animate=on", { reducedMotion: "reduce" });
     await next(reduced.p);
     assert.equal(
-      await shadow(reduced.p, `return root.querySelector('.leaf')`),
+      await shadow(reduced.p, `return root.querySelector('.leaf') ?? root.querySelector('.shade')`),
       null,
-      "reduced motion: the page changes at once",
+      "reduced motion: the page changes at once, with no leaf and no shadow",
     );
     await reduced.context.close();
   } finally {

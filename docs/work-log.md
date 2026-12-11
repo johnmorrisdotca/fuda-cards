@@ -348,3 +348,9 @@
 - Migrated the demo and docs build to kazoku-ui 1.3.0. Each of the ten demo pages has generated metadata and credits, and the full pages have a Home link. Both iframe addresses still work.
 - The Builder uses the shared embed panel with the existing card and collection previews, choices, eight code formats and saved format in the URL. The Custom element tab uses the CDN’s bundled ESM entry.
 - The shared standard, all 74 package tests, the site and docs builds, the docs and generated README checks, bundle measurement, the packed-package check and four usage checks passed. All ten demo URLs answered on port 8102. Browser checks remain for the lander.
+
+## 2026-12-12 - Leaf shadow in the binder page turn
+
+- The swinging leaf now throws a soft shadow on the page under it: one shade per page, scaled by the leaf's reach across that page and faded by how far the leaf stands up, on the leaf's own timing. Removed with the leaf; none with Animate off or reduced motion.
+- Checks: `pnpm check` (74 tests, Biome clean); `test/e2e/binder.e2e.mjs` asserts two shades, one shading the page mid-turn, both gone after the turn and none under reduced motion; `flip.e2e.mjs` (the binder leaf still shows nothing behind it) passes. Looked at mid-turn pictures in Chromium in software: the shadow is subtle, strongest beside the spine.
+- Not done: the binder and piles in WebKit and Firefox (no WebKit off CI here), so the cross-browser half of the ticket stays open.

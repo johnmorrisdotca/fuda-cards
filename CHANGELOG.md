@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The Binder Pages turn casts a soft shadow from the swinging leaf onto the page under it: wide and dark while the leaf stands up, none when it lies flat, and none with Animate off or reduced motion.
 - デモの見出しと出典をそろえ、ビルダーに共通の埋め込みパネルを追加。 / Added shared demo headers and credits and moved the Builder’s eight code formats into the shared embed panel.
 
 ## 0.12.0 - 2026-12-06

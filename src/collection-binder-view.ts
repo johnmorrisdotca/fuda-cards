@@ -107,10 +107,26 @@ export function renderBinder(host: CollectionHost, v: HTMLElement, t: { on: bool
       w,
       strip,
     );
-    inside.append(leaf);
+    const shades = (["r", "l"] as const).map((where) => {
+      const shade = document.createElement("div");
+      shade.className = `shade ${where}`;
+      return shade;
+    });
+    inside.append(...shades, leaf);
     const ms = Math.round(t.ms * 1.4);
     const ease = "cubic-bezier(.45,.05,.3,1)";
     const a = forward ? [0, -180] : [-180, 0];
+    // The leaf throws a soft shadow on the page under it: as wide as the leaf's reach across that page, darkest when the leaf stands up, none when it lies flat.
+    const first = forward ? 0 : 1;
+    const frames = (where: "r" | "l") =>
+      Array.from({ length: 11 }, (_, i) => {
+        const p = first + (forward ? i : -i) / 10;
+        const reach = Math.max(0, where === "r" ? Math.cos(Math.PI * p) : -Math.cos(Math.PI * p));
+        return { transform: `translateZ(1px) scaleX(${reach.toFixed(3)})`, opacity: Math.sin(Math.PI * p) ** 0.7 };
+      });
+    for (const [k, shade] of shades.entries()) {
+      shade.animate(frames(k ? "l" : "r"), { duration: ms, easing: ease, fill: "forwards" });
+    }
     leaf.style.transform = `rotateY(${a[1]}deg)`;
     const swing = leaf.animate([{ transform: `rotateY(${a[0]}deg)` }, { transform: `rotateY(${a[1]}deg)` }], {
       duration: ms,
@@ -135,6 +151,7 @@ export function renderBinder(host: CollectionHost, v: HTMLElement, t: { on: bool
       put(left, newL, "l");
       put(right, newR, "r");
       leaf.remove();
+      for (const shade of shades) shade.remove();
     };
     swing.finished.then(finish, finish);
   }

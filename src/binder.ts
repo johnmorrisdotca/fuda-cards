@@ -68,6 +68,9 @@ export const BINDER_CSS = `
 .pocket .card{position:relative;z-index:0;width:86%;height:92%;padding:0;border:0;background:transparent;line-height:0;display:grid;place-items:center}.pocket .card img{width:100%;height:100%;object-fit:contain;border-radius:3%;box-shadow:0 2px 5px #0007}
 .pocket.empty{opacity:.55}
 .leaf{position:absolute;left:50%;top:0;width:var(--sw);height:var(--sh);transform-origin:0 50%;transform-style:preserve-3d;pointer-events:none;z-index:2}
+.shade{position:absolute;top:0;bottom:0;width:var(--sw);pointer-events:none;opacity:0}
+.shade.r{left:50%;transform-origin:0 50%;background:linear-gradient(90deg,#0000008c,#0000002e 45%,#0000)}
+.shade.l{right:50%;transform-origin:100% 50%;background:linear-gradient(270deg,#0000008c,#0000002e 45%,#0000)}
 .slice{position:absolute;top:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d}
 .slice>.f,.slice>.b{position:absolute;inset:0 -1.5px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}.slice>.b{transform:rotateY(180deg)}
 .slice .sf{position:absolute;top:0;height:100%}
