@@ -39,6 +39,7 @@
         "noNonNullAssertion": "off",
         "noParameterAssign": "error",
         "noUselessElse": "error",
+        "useConst": "error",
         "useExportType": "error",
         "useImportType": "error",
         "useNodejsImportProtocol": "error",
@@ -48,6 +49,10 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["examples/react/fuda-card.d.ts"],
+      "linter": { "rules": { "style": { "noNamespace": "off" } } }
+    },
     {
       "includes": ["test/e2e/live-3d.e2e.mjs"],
       "javascript": { "globals": ["fudaLive", "fudaRocket"] }
