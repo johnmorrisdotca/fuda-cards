@@ -49,6 +49,18 @@ test("invalid data and storage failures do not silently replace saved data", () 
   assert.throws(() => saveCollection(store, "alex", "", cards), /name/);
 });
 
+test("an import with a malformed collection leaves both the original and destination intact", () => {
+  const store = storage();
+  const legacy = JSON.stringify({ Valid: cards, Broken: [{ name: "Missing picture" }] });
+  store.setItem(legacyKey, legacy);
+  saveCollection(store, "alex", "Keep", cards);
+  assert.throws(() => importLegacy(store, "alex"), /image URL/);
+  assert.equal(store.getItem(legacyKey), legacy);
+  assert.deepEqual(listCollections(store, "alex"), { Keep: cards });
+  assert.throws(() => deleteCollection(store, "alex", "Missing"), /not found/);
+  assert.deepEqual(listCollections(store, "alex"), { Keep: cards });
+});
+
 import { readFile as readCss } from "node:fs/promises";
 import { PAGE_CSS } from "../demo/ui.js";
 

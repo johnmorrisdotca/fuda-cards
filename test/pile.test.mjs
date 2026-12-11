@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "vitest";
+import { test, vi } from "vitest";
 import {
   CARD_RATIO,
   deckLandings,
@@ -7,8 +7,10 @@ import {
   fanLayout,
   fanRelative,
   fanShift,
+  flight,
   normalizeLanding,
   SPEEDS,
+  timing,
 } from "../src/pile.ts";
 import { stackLayout, stillsHtml } from "../src/stack.ts";
 
@@ -76,6 +78,39 @@ test("the card is 2.5 by 3.5 and the three speeds are slower, normal and quicker
   assert.equal(CARD_RATIO, 1.4);
   assert.ok(SPEEDS.slow > SPEEDS.normal && SPEEDS.normal > SPEEDS.quick);
   assert.equal(SPEEDS.normal, 1);
+});
+
+test("the animation choice and speed apply together, with reduced motion taking priority", () => {
+  const host = (attributes) => ({ getAttribute: (name) => attributes[name] ?? null });
+  vi.stubGlobal("matchMedia", () => ({ matches: false }));
+  try {
+    assert.deepEqual(timing(host({ animate: "off", speed: "quick" }), true), { on: false, ms: 360 });
+    assert.deepEqual(timing(host({ animate: "on", speed: "slow" }), false), { on: true, ms: 960 });
+    assert.deepEqual(timing(host({ speed: "unknown" }), true), { on: true, ms: 600 });
+    vi.stubGlobal("matchMedia", () => ({ matches: true }));
+    assert.equal(timing(host({ animate: "on" }), true).on, false);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+test("a face-down flight lifts its turning edge clear of the pile and reverses its turn on return", () => {
+  const animate = (frames) => frames;
+  const fly = { offsetWidth: 200, animate };
+  const turn = { animate };
+  const start = { x: -60, y: 10, z: 20 };
+  const [travel, flip] = flight(fly, turn, start, "face-down", "off", 600);
+  const [, reverse] = flight(fly, turn, start, "face-down", "back", 600);
+  assert.match(travel[0].transform, /^translate3d\(-60px,10px,20px\)/);
+  assert.match(travel.at(-1).transform, /^translate3d\(0px,0px,0px\)/);
+  const middle = travel.find(({ offset }) => offset === 0.5);
+  const lift = Number(/,([\d.]+)px\)/.exec(middle.transform)[1]);
+  assert.ok(lift >= start.z + fly.offsetWidth / 2, "half the card's width clears the pile at ninety degrees");
+  assert.deepEqual(
+    [flip[0].transform, flip.at(-1).transform, reverse[0].transform, reverse.at(-1).transform],
+    ["rotateY(0deg)", "rotateY(180deg)", "rotateY(180deg)", "rotateY(0deg)"],
+  );
+  assert.equal(flight(fly, turn, { x: -60, y: 10 }, "face-up", "off", 600).length, 1);
 });
 
 test("the cards under the top one are written as frames with nothing on them, each a card lower than the next", () => {
