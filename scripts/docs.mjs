@@ -68,7 +68,7 @@ export function apiText() {
   return `${out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`;
 }
 
-const slug = (text) => text.toLowerCase().trim().replace(/<[^>]*>/g, '').replace(/[`*_]/g, '').replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s+/g, '-');
+const slug = (text) => text.toLowerCase().trim().replace(/<[^>]*>/g, '').replace(/[`*_]/g, '').replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
 const fences = (text) => [...text.matchAll(/^```(\S*)[^\n]*\n[\s\S]*?\n```$/gm)].map((match) => match[1]);
 const headings = (text) => new Set([...text.replace(/^```[\s\S]*?^```/gm, '').matchAll(/^#{1,6} (.+)$/gm)].map((match) => slug(match[1])));
 const frontMatter = (text) => {

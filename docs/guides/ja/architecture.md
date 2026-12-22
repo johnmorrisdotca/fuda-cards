@@ -50,4 +50,4 @@ console.log(cardMaterials.length, stackLayout(11).length, Boolean(levels && wear
 
 ## テスト
 
-`pnpm test`は、表と規則の単体テストを実行します。`pnpm test:e2e`は、ソフトウェア描画のヘッドレスChromiumを、デスクトップとスマートフォンの大きさで、1ファイルずつ動かします。`pnpm check`には単体テストが含まれます。ブラウザーのテストは別に実行し、CIでも確認します。[開発](../../../README.md#development)を参照してください。
+`pnpm test`は、表と規則の単体テストを実行します。`pnpm test:e2e`は、ソフトウェア描画のヘッドレスChromiumを、デスクトップとスマートフォンの大きさで、1ファイルずつ動かします。`pnpm check`には単体テストが含まれます。ブラウザーのテストは別に実行し、CIでも確認します。[開発](../../../README.md#development--開発)を参照してください。

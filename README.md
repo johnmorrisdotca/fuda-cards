@@ -478,23 +478,36 @@ The framework guide covers Vue's `:cards.prop`, Svelte and Angular's `CUSTOM_ELE
 
 [Open the Fuda Cards demos](https://johnmorrisdotca.github.io/fuda-cards/). The Card Studio, the collection views, the Pokémon binder, the vintage cards and the live 3D page are built together for GitHub Pages. Run `pnpm site` to build the static site in `site/`; serve that directory to review it. The Pages workflow runs the checks and deploys the site on pushes to `main`.
 
+[Fuda Cardsのデモを開く](https://johnmorrisdotca.github.io/fuda-cards/)。カードスタジオ、コレクションの表示、ポケモンのバインダー、ヴィンテージカード、ライブ3Dのページは、GitHub Pages向けにまとめてビルドします。`pnpm site`を実行すると静的サイトが`site/`にできます。そのフォルダーを配信すると確認できます。`main`にプッシュすると、Pagesのワークフローがチェックを実行してサイトを公開します。
+
 **Builder.** Choose a card or collection, preview it and copy HTML, iframe, ES module, React, Vue, Angular or Svelte code. The link preserves the settings. [Open the Builder](https://johnmorrisdotca.github.io/fuda-cards/builder.html)
+
+**ビルダー。** カードかコレクションを選んでプレビューし、HTML、iframe、ESモジュール、React、Vue、Angular、Svelteのコードをコピーできます。リンクには設定が残ります。[ビルダーを開く](https://johnmorrisdotca.github.io/fuda-cards/builder.html)
 
 **Pokémon binder.** `demo/tcgdex.html` browses the Pokémon Base Set as full-card images supplied by [TCGdex](https://tcgdex.dev/). Search by name or number, change pages and select a card to enlarge it. This standalone demo fetches public set data and remote images in the browser, so it needs an internet connection. No API key, personal collection storage, or image hosting by Fuda is involved. Card images and metadata are provided by TCGdex; consult provider terms before deploying a public demo.
 
+**ポケモンのバインダー。** `demo/tcgdex.html`では、[TCGdex](https://tcgdex.dev/)が提供するカード全体の画像で、ポケモンのBase Setを見られます。名前や番号で探したり、ページをめくったり、カードを選んで拡大したりできます。このデモは単独で動き、ブラウザーで公開セットデータと外部の画像を取得するため、インターネット接続が必要です。APIキーは不要で、Fudaは個人のコレクションを保存せず、画像も配信しません。カードの画像とメタデータはTCGdexが提供しています。公開デモを配信する前に、提供元の利用条件を確認してください。
+
 **Vintage cards.** `demo/vintage.html` shows real 1909 to 1911 hockey and baseball cards whose pictures are in the public domain (Wikimedia Commons and The Met's Open Access, each card's rights checked one by one), loaded from their sources and never shipped; [docs/card-images.md](docs/card-images.md) says what card-picture sources exist, their terms and what was not used.
 
+**ヴィンテージカード。** `demo/vintage.html`では、1909〜1911年の実物のホッケーと野球のカードを見られます。画像はパブリックドメイン（Wikimedia CommonsとThe MetのOpen Accessで、各カードの権利を個別に確認済み）で、提供元から読み込みます。パッケージには同梱しません。[docs/card-images.md](docs/card-images.md)には、カード画像の入手先と利用条件、使わなかったものをまとめています。
+
 **Demo collectors.** Alex has 25 Base Set cards, Sam has 10 and Riley has 5 consoles. The demo can import and export JSON and save or load named collections in the current browser's localStorage for each fictional profile. [Open the collection demo](https://johnmorrisdotca.github.io/fuda-cards/demo/collections-component.html)
+
+**デモのコレクター。** 架空のコレクター3人のうち、最初の人はBase Setのカードを25枚、2人目は10枚、3人目はゲーム機を5台持っています。デモはJSONを読み込んだり書き出したりできます。架空のプロフィールごとに、名前を付けたコレクションを現在のブラウザーのlocalStorageに保存し、読み込むこともできます。[コレクションのデモを開く](https://johnmorrisdotca.github.io/fuda-cards/demo/collections-component.html)
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/fuda-cards/main/docs/images/vintage-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/fuda-cards/main/docs/images/vintage-desk-light.webp" alt="The vintage cards demo showing real 1910 hockey cards in the display case.">
 </picture>
 <br><em>The vintage cards demo.</em>
+<br><em>ヴィンテージカードのデモです。</em>
 
 ## Theming / テーマ
 
 A collection follows the reader's light or dark setting; `theme="light"` or `theme="dark"` chooses for them. The card is sized by its width and styled through custom properties (`--fuda-edge`, `--fuda-perspective`, `--fuda-pan-duration`, `--fuda-card-spin-duration`, `--fuda-yaw`, `--fuda-tilt`, `--fuda-focus-x`, `--fuda-focus-y`) and a collection's view height by `--fuda-stage-height`. The frame's look is `variant` and `finish`.
+
+コレクションは見る人のライトまたはダークの設定に従います。配色を指定するには`theme="light"`か`theme="dark"`を使います。カードの大きさは幅で、見た目はカスタムプロパティ（`--fuda-edge`、`--fuda-perspective`、`--fuda-pan-duration`、`--fuda-card-spin-duration`、`--fuda-yaw`、`--fuda-tilt`、`--fuda-focus-x`、`--fuda-focus-y`）で設定します。コレクションの表示の高さは`--fuda-stage-height`で設定します。枠の見た目は`variant`と`finish`で決まります。
 
 ```html
 <script type="module">import '@johnmorrisdotca/fuda-cards/element';</script>
@@ -504,21 +517,32 @@ A collection follows the reader's light or dark setting; `theme="light"` or `the
 
 The list, with the default of each, is in [Accessibility and theming](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/accessibility-and-theming.md).
 
+一覧と各設定の初期値は[アクセシビリティとテーマ](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/accessibility-and-theming.md)にあります。
+
 ## Accessibility / アクセシビリティ
 
 The display choices are a radio group with arrow keys; a card in a display is a button named "Inspect" and its name, opened with Enter or Space; every control is at least 48 px; the zoom keys are `+`, `-` and `0`; and with reduced motion the rotation, flip transition, pan, autoplay and live 3D are off while every move still ends in the same place. You supply the `alt` of your pictures. Tested in headless Chromium at a desk and a phone size; see the limits below.
 
+表示の選択はラジオグループになっており、矢印キーで切り替えられます。表示の中のカードは、「Inspect」とカード名を組み合わせた名前のボタンで、EnterかSpaceで開きます。各操作ボタンは48 px以上で、ズームのキーは`+`、`-`、`0`です。動きの軽減が有効なときは、回転、裏返すときのアニメーション、パン、自動再生、ライブ3Dがオフになりますが、どの操作も同じ位置で終わります。画像の`alt`は利用する側で用意してください。デスクトップとスマートフォンの大きさで、ヘッドレスChromiumで確認しました。下の制限も参照してください。
+
 ## Limits / 制限
 
 - **Early prototype.** Classic, sport and cosmic are exploratory CSS designs, not historically researched recreations or photorealistic materials. The case and rotating displays use CSS perspective rather than fully modelled 3D devices; the atlas is a zoomable, movable plane rather than an unbounded or virtualised canvas.
+  **開発初期の試作品。** Classic、sport、cosmicはCSSで試作したデザインで、史料に基づく再現や、写真のようにリアルな素材の表現には至っていません。ケースと回転する表示では、機器全体を3Dでモデリングする代わりにCSSで遠近感を出しています。アトラスは拡大や移動ができる平面で、範囲が無限に広がったり、表示を仮想化したりするキャンバスではありません。
 - **Tested in headless Chromium only,** drawing in software, at a desk and a phone size. A real phone, Safari and Firefox are not tested, and nothing measures a real GPU.
+  **テストはヘッドレスChromiumのみです。** デスクトップとスマートフォンの画面サイズで、ソフトウェア描画を使って確認しています。実機のスマートフォン、Safari、Firefoxではテストしておらず、実際のGPUでの計測も行っていません。
 - **Wear** is not drawn on the images of a collection or on the cards under a stack's top card.
+  **傷み**は、コレクション内の画像や、山の一番上より下にあるカードには描きません。
 - **Images are yours.** Fuda hosts none; a missing image or failed request is reported in the demo's page.
+  **画像は利用者のものです。** Fudaは画像を配信しません。画像が見つからない場合や取得に失敗した場合は、デモのページに表示します。
 - Scanned-card import, collection-wide filters, editing, large-collection virtualisation and assistive-technology testing are on the roadmap. [Feature roadmap](docs/feature-roadmap.md)
+  スキャンしたカードの取り込み、コレクション全体の絞り込み、編集、大きなコレクションの仮想化、支援技術でのテストを予定しています。[機能ロードマップ](docs/feature-roadmap.md)
 
 ## Browser and runtime support / 対応ブラウザーと実行環境
 
 Current Chromium-based browsers are what is tested. The elements use custom elements, shadow DOM, CSS 3D transforms, container queries (`cqw`) and `:where`, which every current browser supports; Firefox and Safari are expected to work and are not tested. Node 22 or later is needed only to build and test, never to use the package. WebGL is needed only for live 3D, and the cards stay pictures without it. To load the elements only where custom elements exist:
+
+現在のChromium系ブラウザーで確認しています。要素は、カスタム要素、シャドウDOM、CSSの3D変形、コンテナークエリー（`cqw`）、`:where`を使います。これらは現在のどのブラウザーもサポートしています。FirefoxとSafariでも動く見込みですが、まだ試していません。Node 22以降が必要なのはビルドとテストのときだけで、パッケージの利用時には不要です。WebGLはライブ3Dにだけ必要で、使えなければカードは静止画のままです。カスタム要素が使える環境でだけ要素を読み込むには、次のようにします。
 
 ```ts no-run
 if ('customElements' in window) {
@@ -530,6 +554,8 @@ if ('customElements' in window) {
 
 The elements' own words (button names, labels) are English today. The documentation is in English and Japanese: every guide in [docs/guides](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides) has a Japanese twin in [docs/guides/ja](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/ja). Text on a card (title, subtitle, description) is whatever you give it in any language, and the page's language does not change it.
 
+要素が表示するボタン名やラベルは、現在は英語です。ドキュメントは英語と日本語に対応しており、[docs/guides](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides)にある各ガイドの日本語版が[docs/guides/ja](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/ja)にあります。カードに載せるタイトル、副題、説明は、どの言語で渡してもそのまま表示され、ページの言語では変わりません。
+
 ```html
 <script type="module">import '@johnmorrisdotca/fuda-cards/element';</script>
 <fuda-card title="エクスプローラー・ワン" category="ロケット" subtitle="新しい探査機" description="高さ124.4 m、直径9 m。"></fuda-card>
@@ -539,37 +565,45 @@ The elements' own words (button names, labels) are English today. The documentat
 
 Open work includes API and scanned-card importers, collection filters, live Hako devices, researched period designs, configurable case geometry, large-collection virtualisation and testing in more browsers and on real phones. The live 3D demo already shows Uchusen Rockets in framed cards and in a binder. [Feature roadmap](docs/feature-roadmap.md)
 
+APIやスキャンしたカードの取り込み、コレクションの絞り込み、Hako Devicesのライブ表示、資料を調べて当時のデザインを再現すること、展示ケースの形を設定できるようにすること、大きなコレクションの仮想化、より多くのブラウザーや実機のスマートフォンでのテストなどが残っています。ライブ3Dのデモでは、すでにUchusen Rocketsをカード枠に収めて表示し、バインダーにも並べています。[機能ロードマップ](docs/feature-roadmap.md)
+
 ## Architecture / アーキテクチャ
 
 `element.js` is the card and loads the wear and pile code when a card asks for them; `collection-element.js` draws the ten displays; `live-3d.js` is the focus policy for one WebGL context. A page pays only for what it uses. The files and their sizes are in the [architecture guide](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/architecture.md).
 
+`element.js`はカードを描き、カードが必要とする場合に傷みや山のコードを読み込みます。`collection-element.js`は10種類の表示を描きます。`live-3d.js`は、1つのWebGLコンテキストをどのカードが使うか、フォーカスに応じて決めます。ページにかかる負荷は、使う機能の分だけです。ファイルとサイズは[アーキテクチャのガイド](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/architecture.md)にあります。
+
 ## Documentation / ドキュメント
 
-| Guide | What it covers |
+| Guide / ガイド | What it covers / 内容 |
 |---|---|
-| [Getting started](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/getting-started.md) | A first card, a stack, a worn card and a collection |
-| [The card element](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/card-element.md) | Attributes, properties, CSS variables and narrow vintage formats |
-| [Materials and stacks](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/materials-and-stacks.md) | Thickness, seventeen sourced materials, stacks |
-| [Wear](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/wear.md) | Presets, the seed, wear as data |
-| [Motion and rotation](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/motion-and-spin.md) | Pan, autoplay, spin, driving the turn |
-| [Collections](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/collections.md) | The element, the input, kinds, ten displays |
-| [Binders and piles](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/binder-and-piles.md) | Binder pages, fan, take a card off, animate |
-| [Live 3D in a card](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/live-3d.md) | One card live on one context |
-| [HTML and CDN](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/html-and-cdn.md) | A script tag from jsDelivr or unpkg, an import map |
+| [Getting started](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/getting-started.md) | A first card, a stack, a worn card and a collection<br>最初のカード、カードの山、使い込んだカード、コレクション |
+| [The card element](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/card-element.md) | Attributes, properties, CSS variables and narrow vintage formats<br>属性、プロパティ、CSS変数、昔の細長いカード |
+| [Materials and stacks](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/materials-and-stacks.md) | Thickness, seventeen sourced materials, stacks<br>厚み、出典のある17種類の素材、山 |
+| [Wear](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/wear.md) | Presets, the seed, wear as data<br>プリセット、シード、傷みのデータ |
+| [Motion and rotation](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/motion-and-spin.md) | Pan, autoplay, spin, driving the turn<br>パン、自動再生、回転、自分で回転を操作する方法 |
+| [Collections](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/collections.md) | The element, the input, kinds, ten displays<br>要素、渡すデータ、種類、10種類の表示 |
+| [Binders and piles](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/binder-and-piles.md) | Binder pages, fan, take a card off, animate<br>バインダーのページ、扇状に開く操作、カードの取り出し、アニメーション |
+| [Live 3D in a card](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/live-3d.md) | One card live on one context<br>1つのコンテキストでカード1枚をライブ表示 |
+| [HTML and CDN](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/html-and-cdn.md) | A script tag from jsDelivr or unpkg, an import map<br>jsDelivrまたはunpkgから読み込むscriptタグ、インポートマップ |
 | [Bundlers](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/bundlers.md) | Vite and webpack |
 | [Frameworks](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/frameworks.md) | React, Vue, Svelte, Angular |
-| [Embed in an iframe](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/embed-in-an-iframe.md) | The embed page and its address |
-| [TypeScript and Node](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/typescript-and-node.md) | The types, and the tables on a server |
-| [Accessibility and theming](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/accessibility-and-theming.md) | What is built in, every custom property |
-| [Architecture](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/architecture.md) | The modules and why |
-| [Troubleshooting and FAQ](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/troubleshooting.md) | A blank card, a flash, a missing bar |
-| [Upgrading](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/upgrading.md) | What each version asks of you |
+| [Embed in an iframe](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/embed-in-an-iframe.md) | The embed page and its address<br>埋め込みページとそのアドレス |
+| [TypeScript and Node](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/typescript-and-node.md) | The types, and the tables on a server<br>型と、サーバーで使うデータ表 |
+| [Accessibility and theming](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/accessibility-and-theming.md) | What is built in, every custom property<br>組み込まれている機能、すべてのカスタムプロパティ |
+| [Architecture](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/architecture.md) | The modules and why<br>モジュールの構成とその理由 |
+| [Troubleshooting and FAQ](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/troubleshooting.md) | A blank card, a flash, a missing bar<br>空白のカード、画像のちらつき、表示されないズームバー |
+| [Upgrading](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/upgrading.md) | What each version asks of you<br>各バージョンへの更新に必要な作業 |
 
 Every guide has a Japanese twin (日本語) in [docs/guides/ja](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/ja). The reference for every export is [docs/API.md](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/API.md), written from the built declarations. Design notes: [feature roadmap](docs/feature-roadmap.md) · [work log](docs/work-log.md).
+
+すべてのガイドの日本語版は[docs/guides/ja](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/ja)にあります。公開されている項目はすべて[docs/API.md](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/API.md)に載っており、ビルド済みの型宣言から作られています。設計の記録は[機能ロードマップ](docs/feature-roadmap.md)と[作業ログ](docs/work-log.md)を参照してください。
 
 ## Development / 開発
 
 Use Node 24 and pnpm 10.34.10 for development. Run `pnpm install`, `pnpm check`, then `pnpm dev` and open http://localhost:8050. `pnpm build` emits JavaScript and TypeScript declarations to `dist/`.
+
+開発にはNode 24とpnpm 10.34.10を使います。`pnpm install`、`pnpm check`、`pnpm dev`の順に実行し、http://localhost:8050 を開きます。`pnpm build`は`dist/`にJavaScriptとTypeScriptの型宣言を出力します。
 
 ```sh
 pnpm lint             # Biome lint and format checks
@@ -587,13 +621,19 @@ pnpm screenshots:readme  # retake docs/images, the thumbnail, dark thumbnail and
 
 The demo tests use port 8051 and the element tests use 8054. Set `FUDA_DEMO_PORT` or `FUDA_E2E_PORT` to use another free port in 8050–8074. CI compares the Studio, Builder and collection screenshots in its pinned Linux x64 Playwright image. On that image, run `pnpm test:demo --project=chromium-desk --update-snapshots` to update the baselines.
 
+デモのテストはポート8051、要素のテストは8054を使います。8050〜8074の別の空きポートを使うには`FUDA_DEMO_PORT`か`FUDA_E2E_PORT`を設定してください。CIは、バージョンを固定したLinux x64用のPlaywrightイメージで、スタジオ、ビルダー、コレクションのスクリーンショットを比較します。比較用の画像を更新するには、そのイメージで`pnpm test:demo --project=chromium-desk --update-snapshots`を実行します。
+
 ## Contributing / 開発への参加
 
 Read [AGENTS.md](AGENTS.md) for how work is done here: a board ticket for each change, a worktree, Conventional Commits, and the checks above before every push. Browsers in the tests are started only through `launch()` in `test/e2e/support.mjs`, headless and in software. Documentation changes go with the code that makes them true: a changed attribute changes its guide, its Japanese twin and the changelog in the same change.
 
+ここでの作業の進め方は[AGENTS.md](AGENTS.md)を参照してください。変更ごとのボードチケット、作業ツリー、Conventional Commits、プッシュのたびに上記のチェックが必要です。テストでは`test/e2e/support.mjs`の`launch()`からだけブラウザーを起動し、ヘッドレスモードとソフトウェア描画で動かします。ドキュメントは、それに対応するコードと一緒に変更します。属性を変えたら、そのガイド、日本語版、変更履歴も同じ変更に含めます。
+
 ## Changes / 変更履歴
 
 Every release, dated, is in [CHANGELOG.md](CHANGELOG.md).
+
+すべてのリリースは、日付とともに[CHANGELOG.md](CHANGELOG.md)に記載しています。
 
 ## The family / パッケージファミリー
 
@@ -681,3 +721,5 @@ Fuda Cards is one of forty-three packages, each made for the same site, each at
 ## Licence / ライセンス
 
 MIT, Copyright (c) 2026 John Morris: see [LICENSE](LICENSE). The pictures the demos show belong to their owners and are credited in [NOTICE.md](NOTICE.md): the Starship still is CC BY 4.0 (Clarence365's model, see [assets/README.md](assets/README.md)), the hockey and baseball pictures are public domain from Wikimedia Commons and The Met, and the Pokémon card images come from TCGdex when the demo opens and are not licensed by this project.
+
+ライセンスはMITです。著作権者と著作権表示（2026年）は[LICENSE](LICENSE)を参照してください。デモの画像はそれぞれの権利者に帰属し、クレジットは[NOTICE.md](NOTICE.md)にあります。Starshipの静止画はCC BY 4.0です（画像に使ったモデルのクレジットは[assets/README.md](assets/README.md)を参照してください）。ホッケーと野球の画像はWikimedia CommonsとThe Metから取得したパブリックドメインの画像です。ポケモンのカード画像はデモを開くとTCGdexから取得し、このプロジェクトのライセンスの対象外です。
