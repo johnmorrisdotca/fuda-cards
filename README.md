@@ -42,7 +42,7 @@
 
 Fuda Cards is for a page that wants to show things people collect: trading cards, vintage cards, consoles, rockets. A card is a frame around a picture you supply, or around a live 3D viewer, drawn with a thickness to scale, an edge, a back, and wear if you want it. A collection is a shelf of them in a binder, a fan, a deck, a wall. The picture is always yours: Fuda stores nothing, hosts nothing and asks for no account.
 
-Fuda Cardsは、トレーディングカード、ヴィンテージカード、ゲーム機、ロケットなど、集めたものを見せるページに使えます。カードは、用意した画像やライブ3Dビューアーを囲む枠です。実寸の比率に合わせた厚み、縁、裏面があり、必要なら傷みも描けます。コレクションは、カードをバインダーに収めたり、扇状に広げたり、デッキや壁に並べたりして見せる棚です。画像は常に利用者のものです。Fudaは何も保存も配信もせず、アカウントも求めません。
+Fuda Cardsは、トレーディングカード、ヴィンテージカード、ゲーム機、ロケットなど、集めたものを見せるページに使えます。カードは、用意した画像やライブ3Dビューアーを囲む枠です。実寸の比率に合わせた厚み、縁、裏面があり、必要なら傷みも描けます。コレクションはそのカードを並べる棚で、バインダー、扇、デッキ、壁の形で見せられます。画像は常に利用者のものです。Fudaは何も保存も配信もせず、アカウントも求めません。
 
 This is an early package: classic, sport and cosmic are exploratory CSS designs, not yet historically researched recreations or photorealistic materials. The demos use a still from Uchusen Rockets; [assets/README.md](assets/README.md) has its model credit.
 
@@ -97,13 +97,13 @@ console.log(wearPresets.map((preset) => preset.id).join(' '));
 - **Sourced materials.** Seventeen materials with cited thicknesses, including paper stocks, plastics and metals.
   <br>**出典のある素材。** カード用紙、プラスチック、金属など、厚みの出典を示した17種類の素材があります。
 - **Stacks.** One card to a thousand, as high as the count times the thickness, a seeded messiness.
-  <br>**山。** 1〜1000枚を、枚数に1枚の厚みをかけた高さで重ねられます。乱れ方はシードで決まります。
+  <br>**カードの山。** 1〜1000枚を、枚数に1枚の厚みをかけた高さで重ねられます。乱れ方はシードで決まります。
 - **Wear.** Six grading presets, a seed, and one dial for corners, edges, surface and creases.
   <br>**傷み。** 状態に応じた6つのプリセットとシードがあり、角、縁、表面、折れ筋を1つのつまみで調整できます。
 - **Motion.** A pan over a tall picture, autoplay on the card in focus, a spin about the centre or a corner.
   <br>**動き。** 縦長の画像をパンしたり、フォーカスしたカードを自動再生したり、カードの中央や角を軸に回したりできます。
 - **Piles.** Fan open, take a card off, land it face up or turned over.
-  <br>**山の操作。** 扇状に開き、カードを取り出して、表向きか裏向きに置けます。
+  <br>**カードの山の操作。** 扇状に開き、カードを取り出して、表向きか裏向きに置けます。
 - **Ten displays** for a collection, a ring or zip binder that turns real pages among them.
   <br>コレクションには**10種類の表示**があり、実物のようにページをめくれるリング式やファスナー付きのバインダーもあります。
 - **Live 3D on one WebGL context.** One card at a time turns; the rest are pictures.
@@ -335,7 +335,7 @@ APIやスキャンしたカードの取り込み、コレクションの絞り�
 
 `element.js` is the card and loads the wear and pile code when a card asks for them; `collection-element.js` draws the ten displays; `live-3d.js` is the focus policy for one WebGL context. A page pays only for what it uses. The files and their sizes are in the [architecture guide](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/architecture.md).
 
-`element.js`はカードを描き、カードが必要とする場合に傷みや山のコードを読み込みます。`collection-element.js`は10種類の表示を描きます。`live-3d.js`は、1つのWebGLコンテキストをどのカードが使うか、フォーカスに応じて決めます。ページにかかる負荷は、使う機能の分だけです。ファイルとサイズは[アーキテクチャのガイド](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/architecture.md)にあります。
+`element.js`はカードを描き、カードが必要とする場合に傷みや山のコードを読み込みます。`collection-element.js`は10種類の表示を描きます。`live-3d.js`は、1つのWebGLコンテキストをどのカードが使うか、フォーカスに応じて決めます。ページが読み込むのは、使う機能の分だけです。ファイルとサイズは[アーキテクチャのガイド](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/architecture.md)にあります。
 
 ## Documentation / ドキュメント
 
@@ -393,7 +393,7 @@ The demo tests use port 8051 and the element tests use 8054. Set `FUDA_DEMO_PORT
 
 Read [AGENTS.md](AGENTS.md) for how work is done here: a board ticket for each change, a worktree, Conventional Commits, and the checks above before every push. Browsers in the tests are started only through `launch()` in `test/e2e/support.mjs`, headless and in software. Documentation changes go with the code that makes them true: a changed attribute changes its guide, its Japanese twin and the changelog in the same change.
 
-ここでの作業の進め方は[AGENTS.md](AGENTS.md)を参照してください。変更ごとのボードのチケット、Git worktree、Conventional Commits、プッシュのたびに上記のチェックが必要です。テストでは`test/e2e/support.mjs`の`launch()`からだけブラウザーを起動し、ヘッドレスモードとソフトウェア描画で動かします。ドキュメントは、それに対応するコードと一緒に変更します。属性を変えたら、そのガイド、日本語版、変更履歴も同じ変更に含めます。
+ここでの作業の進め方は[AGENTS.md](AGENTS.md)を参照してください。変更ごとにボードのチケットを用意し、Git worktreeで作業して、Conventional Commitsの形式でコミットします。プッシュの前には毎回、上記のチェックを実行します。テストでは`test/e2e/support.mjs`の`launch()`からだけブラウザーを起動し、ヘッドレスモードとソフトウェア描画で動かします。ドキュメントは、それに対応するコードと一緒に変更します。属性を変えたら、そのガイド、日本語版、変更履歴も同じ変更に含めます。
 
 ## Changes / 変更履歴
 
