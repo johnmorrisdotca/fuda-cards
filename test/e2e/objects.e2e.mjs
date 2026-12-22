@@ -62,7 +62,7 @@ test("Riley's consoles cannot be turned: not by the address, not by the controls
   const browser = await launch();
   const server = serve(PORT);
   try {
-    // The owner's address: the fan, open, turned to -81 degrees.
+    // The URL selects the open fan and includes a yaw of -81 degrees.
     const {
       context,
       page: p,
