@@ -160,7 +160,9 @@ await step("readme", () => {
   const folder = join(usage, "readme");
   mkdirSync(folder, { recursive: true });
   const pages = ["README.md", "docs/guides/card-surfaces-and-motion.md", "docs/guides/artwork-and-displays.md"];
-  const blocks = pages.flatMap((page) => [...readFileSync(at(page), "utf8").matchAll(/^```(ts|js|mjs)( [^\n]*)?\n([\s\S]*?)^```$/gm)]);
+  const blocks = pages.flatMap((page) => [
+    ...readFileSync(at(page), "utf8").matchAll(/^```(ts|js|mjs)( [^\n]*)?\n([\s\S]*?)^```$/gm),
+  ]);
   if (blocks.length < 3) throw new Error("the README has no code blocks to check");
   const names = blocks.flatMap((block, index) => {
     const info = block[2] ?? "";
