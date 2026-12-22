@@ -160,7 +160,7 @@ test.describe("the Card Studio", () => {
     await open(page, "/");
     await drawn(page);
     const before = await page.locator("#card").boundingBox();
-    await page.locator("kazoku-menu.fam-menu button.opener").click();
+    await page.locator("kazoku-language-picker .opener").click();
     await page.locator('kazoku-language-picker button[data-v="ja"]').click();
     await page.keyboard.press("Escape");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
