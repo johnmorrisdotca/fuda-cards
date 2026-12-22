@@ -50,4 +50,4 @@ The art is kept hidden until the card has a size on screen and every slotted ima
 
 ## Tests
 
-`pnpm test` runs unit tests on the tables and the rules. `pnpm test:e2e` drives headless Chromium, in software, at a desk and a phone size, one file at a time. `pnpm check` includes the unit tests. CI runs the browser suite separately. See [Development](../../README.md#development).
+`pnpm test` runs unit tests on the tables and the rules. `pnpm test:e2e` drives headless Chromium, in software, at a desk and a phone size, one file at a time. `pnpm check` includes the unit tests. CI runs the browser suite separately. See [Development](../../README.md#development--開発).

@@ -15,7 +15,7 @@ description: What a Fuda card and collection do for keyboards, touch, screen rea
 
 ## What is left to you
 
-Contrast of the art you supply, descriptions for your images, and the page around the element. Browser, assistive technology and device coverage is limited (see the [limits](../../README.md#limits)): everything here has been tested in headless Chromium at a desk and a phone size, and not on a real phone, in Safari or in Firefox.
+Contrast of the art you supply, descriptions for your images, and the page around the element. Browser, assistive technology and device coverage is limited (see the [limits](../../README.md#limits--制限)): everything here has been tested in headless Chromium at a desk and a phone size, and not on a real phone, in Safari or in Firefox.
 
 ## Light and dark
 

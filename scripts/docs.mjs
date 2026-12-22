@@ -68,7 +68,7 @@ export function apiText() {
   return `${out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd()}\n`;
 }
 
-const slug = (text) => text.toLowerCase().trim().replace(/<[^>]*>/g, '').replace(/[`*_]/g, '').replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s+/g, '-');
+const slug = (text) => text.toLowerCase().trim().replace(/<[^>]*>/g, '').replace(/[`*_]/g, '').replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
 const fences = (text) => [...text.matchAll(/^```(\S*)[^\n]*\n[\s\S]*?\n```$/gm)].map((match) => match[1]);
 const headings = (text) => new Set([...text.replace(/^```[\s\S]*?^```/gm, '').matchAll(/^#{1,6} (.+)$/gm)].map((match) => slug(match[1])));
 const frontMatter = (text) => {
@@ -96,7 +96,7 @@ function check() {
     const twin = read(`docs/guides/ja/${file}`);
     if (fences(text).join() !== fences(twin).join()) bad(`docs/guides/ja/${file}: its code blocks are not the same, in number and language, as the English page's`);
     if (!/[぀-ヿ一-鿿]/.test(twin.replace(/^```[\s\S]*?^```/gm, ''))) bad(`docs/guides/ja/${file} has no Japanese text`);
-    if (/[a-z]{4,} [a-z]{4,} [a-z]{4,} [a-z]{4,}/.test(twin.replace(/^```[\s\S]*?^```/gm, '').replace(/`[^`]*`/g, '').replace(/\[[^\]]*\]\([^)]*\)/g, ''))) bad(`docs/guides/ja/${file} has a run of English words; the page is one language`);
+    if (/[a-z]{4,} [a-z]{4,} [a-z]{4,} [a-z]{4,}/.test(twin.replace(/^```[\s\S]*?^```/gm, '').replace(/`[^`]*`/g, '').replace(/\[[^\]]*\]\([^)]*\)/g, '').replace(/ alt="[^"]*"/g, ''))) bad(`docs/guides/ja/${file} has a run of English words; the page is one language`);
     pages.push({ path: `docs/guides/ja/${file}`, text: twin });
   }
   for (const file of japanese) if (!english.includes(file)) bad(`docs/guides/ja/${file} has no English page`);
