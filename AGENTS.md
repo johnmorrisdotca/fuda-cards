@@ -46,7 +46,7 @@ Template: kazoku-ui templates/AGENTS.md. When adopting it, copy it to the repo r
 | Repo | `johnmorrisdotca/fuda-cards` |
 | Board | `modules` (tickets are `fuda-cards: F<n> ...`; `docs/task-board.md` keeps only the Done rows) |
 | Title prefix and `--area` | `fuda-cards` |
-| Ports | 8050–8074 (John's port table). 8050 for `pnpm dev`, 8051 for `pnpm test:demo` (`FUDA_DEMO_PORT`), 8052 for pictures, 8053 for README examples, and 8054 for `pnpm test:e2e` or `pnpm test:freeze` (`FUDA_E2E_PORT`). Use a free port in this block for a worktree or a second run. |
+| Ports | 8050–8074 (the owner's port table). 8050 for `pnpm dev`, 8051 for `pnpm test:demo` (`FUDA_DEMO_PORT`), 8052 for pictures, 8053 for README examples, and 8054 for `pnpm test:e2e` or `pnpm test:freeze` (`FUDA_E2E_PORT`). Use a free port in this block for a worktree or a second run. |
 | Checks before a push | `pnpm check` (Biome, strict TypeScript, build, size, Vitest coverage and packed-package imports), `pnpm test:demo` (Playwright screenshots and axe), and `pnpm test:e2e` (Playwright element tests) |
 | Release | `release.yml` calls kazoku-ui `reusable-release.yml`; trusted publisher entry: `release.yml` |
 | Hand-off project | `fuda-cards` |
