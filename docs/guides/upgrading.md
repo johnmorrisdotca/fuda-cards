@@ -2,10 +2,14 @@
 title: Upgrading
 section: upgrading
 order: 13
-description: What changed from 0.1 to 0.11 and how to keep settings from earlier versions.
+description: What changed from 0.1 to 0.13 and how to keep settings from earlier versions.
 ---
 
 The package is in early development (0.x), and each minor release can add to the interface. This page lists only what asks something of you. The complete record, dated, is in the [changelog](../../CHANGELOG.md).
+
+## To 0.13
+
+- `@johnmorrisdotca/kazoku-ui` is now `^1.9.0`. Update the kazoku-ui URL if your import map pins an earlier version. See [HTML and CDN](html-and-cdn.md).
 
 ## To 0.11
 

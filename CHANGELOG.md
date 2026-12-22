@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.13.0 - 2026-12-22
+
+- `@johnmorrisdotca/kazoku-ui`を`^1.9.0`に更新（以前は`^0.12.0`）。ほかの家族パッケージと同じものが1つだけ入ります。 / `@johnmorrisdotca/kazoku-ui` is now `^1.9.0`, previously `^0.12.0`, so a page that also uses other packages of the family installs it once.
 - 開発ツールを統一し、テストのカバレッジ下限、画面比較、アクセシビリティ検査を追加。 / Standardized Biome and pnpm settings and added Vitest coverage floors, Playwright screenshot checks and axe scans.
 - The Binder Pages turn casts a soft shadow from the swinging leaf onto the page under it: wide and dark while the leaf stands up, none when it lies flat, and none with Animate off or reduced motion.
 - デモの見出しと出典をそろえ、ビルダーに共通の埋め込みパネルを追加。 / Added shared demo headers and credits and moved the Builder’s eight code formats into the shared embed panel.

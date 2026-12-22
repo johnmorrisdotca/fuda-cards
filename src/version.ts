@@ -8,4 +8,4 @@
  * console.log(/^\d+\.\d+\.\d+$/.test(VERSION)); // true
  * ```
  */
-export const VERSION = "0.12.0";
+export const VERSION = "0.13.0";
