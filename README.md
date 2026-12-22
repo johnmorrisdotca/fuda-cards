@@ -82,36 +82,36 @@ console.log(wearPresets.map((preset) => preset.id).join(' '));
 ## Who it is for / こんな方に
 
 - A site that sells, catalogues or shows off cards, and wants a card that looks like one: thickness, edge, back, wear.
-  カードを販売したり、一覧にまとめたり、展示したりするサイトで、厚み、縁、裏面、傷みのある、実物らしいカードを見せたい方に向いています。
+  <br>カードを販売したり、一覧にまとめたり、展示したりするサイトで、厚み、縁、裏面、傷みのある、実物らしいカードを見せたい方に向いています。
 - A project with a 3D viewer (a rocket, a device) that wants it to sit in a card, turning only when the card is in focus.
-  ロケットや機器の3Dビューアーをカードに収め、フォーカスされたカードだけを回したいプロジェクトで使えます。
+  <br>ロケットや機器の3Dビューアーをカードに収め、フォーカスされたカードだけを回したいプロジェクトで使えます。
 - A collector who wants a binder, a deck on a table or a fan of cards for their own pictures.
-  自分の画像をバインダーに並べたり、テーブルにデッキとして置いたり、カードを扇状に広げたりしたいコレクターに向いています。
+  <br>自分の画像をバインダーに並べたり、テーブルにデッキとして置いたり、カードを扇状に広げたりしたいコレクターに向いています。
 - Anyone who needs it in a framework: it is a standard custom element, so React, Vue, Svelte, Angular and plain HTML all work.
-  フレームワークで使いたい方にも向いています。標準のカスタム要素なので、React、Vue、Svelte、Angularでも、ふつうのHTMLでも動きます。
+  <br>フレームワークで使いたい方にも向いています。標準のカスタム要素なので、React、Vue、Svelte、Angularでも、ふつうのHTMLでも動きます。
 
 ## Features / 主な機能
 
 - **A true-scale card.** Thickness in millimetres at the 63 mm card size, a drawn edge, a back, a foil or matte finish, three frame variants.
-  **実寸の比率で描くカード。** 幅63 mmのカードを基準に厚みをミリメートルで指定できます。縁と裏面があり、箔かマットの仕上げと、3種類の枠から選べます。
+  <br>**実寸の比率で描くカード。** 幅63 mmのカードを基準に厚みをミリメートルで指定できます。縁と裏面があり、箔かマットの仕上げと、3種類の枠から選べます。
 - **Sourced materials.** Seventeen materials with cited thicknesses, including paper stocks, plastics and metals.
-  **出典のある素材。** カード用紙、プラスチック、金属など、厚みの出典を示した17種類の素材があります。
+  <br>**出典のある素材。** カード用紙、プラスチック、金属など、厚みの出典を示した17種類の素材があります。
 - **Stacks.** One card to a thousand, as high as the count times the thickness, a seeded messiness.
-  **山。** 1〜1000枚を、枚数に1枚の厚みをかけた高さで重ねられます。乱れ方はシードで決まります。
+  <br>**山。** 1〜1000枚を、枚数に1枚の厚みをかけた高さで重ねられます。乱れ方はシードで決まります。
 - **Wear.** Six grading presets, a seed, and one dial for corners, edges, surface and creases.
-  **傷み。** 状態に応じた6つのプリセットとシードがあり、角、縁、表面、折れ筋を1つのつまみで調整できます。
+  <br>**傷み。** 状態に応じた6つのプリセットとシードがあり、角、縁、表面、折れ筋を1つのつまみで調整できます。
 - **Motion.** A pan over a tall picture, autoplay on the card in focus, a spin about the centre or a corner.
-  **動き。** 縦長の画像をパンしたり、フォーカスしたカードを自動再生したり、カードの中央や角を軸に回したりできます。
+  <br>**動き。** 縦長の画像をパンしたり、フォーカスしたカードを自動再生したり、カードの中央や角を軸に回したりできます。
 - **Piles.** Fan open, take a card off, land it face up or turned over.
-  **山の操作。** 扇状に開き、カードを取り出して、表向きか裏向きに置けます。
+  <br>**山の操作。** 扇状に開き、カードを取り出して、表向きか裏向きに置けます。
 - **Ten displays** for a collection, a ring or zip binder that turns real pages among them.
-  コレクションには**10種類の表示**があり、実物のようにページをめくれるリング式やファスナー付きのバインダーもあります。
+  <br>コレクションには**10種類の表示**があり、実物のようにページをめくれるリング式やファスナー付きのバインダーもあります。
 - **Live 3D on one WebGL context.** One card at a time turns; the rest are pictures.
-  **1つのWebGLコンテキストでライブ3D。** 一度に1枚だけが回り、ほかのカードは静止画になります。
+  <br>**1つのWebGLコンテキストでライブ3D。** 一度に1枚だけが回り、ほかのカードは静止画になります。
 - **Zoom, Fit and move** in every display, with the address kept in the link.
-  どの表示でも**ズーム、全体表示、移動**が使え、表示の状態はリンクのアドレスに残ります。
+  <br>どの表示でも**ズーム、全体表示、移動**が使え、表示の状態はリンクのアドレスに残ります。
 - **Light and dark,** keyboard, touch and reduced motion built in.
-  **ライトとダーク**、キーボード、タッチ、動きの軽減に対応しています。
+  <br>**ライトとダーク**、キーボード、タッチ、動きの軽減に対応しています。
 
 ## Install / インストール
 
@@ -215,13 +215,13 @@ A card never shows the art it is about to frame. Until the script has defined `<
 
 It keeps `<fuda-card>` (300 px wide, 2.5:3.5, or whatever width your own rule gives it) and `<fuda-collection>` (the height of its view, `--fuda-stage-height`) in place. Once defined, the card also keeps the art invisible until the card has a size on screen and every slotted image has loaded, then fades it in (no fade with `prefers-reduced-motion`). Without the line the card still reveals the art only inside its frame after it is defined, but the browser may show the raw picture until your script runs. If scripts never run, the card stays blank; add `<noscript><style>fuda-card:not(:defined){visibility:visible}</style></noscript>` if you want the plain picture then.
 
-`<fuda-card>`（幅300 pxで比率は2.5対3.5、または自分のスタイルで指定した幅）と`<fuda-collection>`（表示の高さ`--fuda-stage-height`）の場所を確保します。定義された後も、カードが画面上で大きさを持ち、スロット内の画像がすべて読み込まれるまで画像を隠してから、徐々に表示します（`prefers-reduced-motion`ではすぐに表示します）。この1行がなくても、定義された後は画像が枠の中だけに現れます。ただし、スクリプトが動くまではブラウザーが元の画像を表示することがあります。スクリプトが動かなければカードは空白のままです。その場合も画像だけを表示したいときは、`<noscript><style>fuda-card:not(:defined){visibility:visible}</style></noscript>`を追加してください。
+この1行は、`<fuda-card>`（幅300 pxで比率は2.5対3.5、または自分のスタイルで指定した幅）と`<fuda-collection>`（表示の高さ`--fuda-stage-height`）の場所を確保します。定義された後も、カードが画面上で大きさを持ち、スロット内の画像がすべて読み込まれるまで画像を隠してから、徐々に表示します（`prefers-reduced-motion`ではすぐに表示します）。この1行がなくても、定義された後は画像が枠の中だけに現れます。ただし、スクリプトが動くまではブラウザーが元の画像を表示することがあります。スクリプトが動かなければカードは空白のままです。その場合も画像だけを表示したいときは、`<noscript><style>fuda-card:not(:defined){visibility:visible}</style></noscript>`を追加してください。
 
 ## Back face and thickness / 裏面と厚み
 
 A card turned past 90° shows its back (the navy FUDA face), never the mirrored front, and the front's Animate button cannot be seen or clicked from behind. The back is the card's own face and is shown for `flipped` too.
 
-カードを90°より先まで回すと、表面の鏡像ではなく、紺色のFUDAの裏面が見えます。裏からは表面のAnimateボタンが見えず、クリックもできません。裏面はカード自体のもので、`flipped`でも表示されます。
+カードを90°より先まで回すと、表面の鏡像ではなく、紺色のFUDAの裏面が見えます。裏からは表面のAnimateボタンが見えず、クリックもできません。裏面はカードそのものの面で、`flipped`を指定した場合も表示されます。
 
 Set `thickness` in millimetres or pick a `material`. The default, `DEFAULT_CARD_THICKNESS_MM`, is 0.325 mm, based on 13 pt black-core playing-card stock. Use `thickness="0"` for a flat card. Thin planes between the two faces form the edge, which scales with the element’s width. At the default thickness, the edge of a 300 px card is about 1.5 px thick. Override the edge with the `--fuda-edge` CSS custom property, which accepts any CSS background. Apply any `filter` outside the card’s 3D scene to preserve the two faces.
 
@@ -238,7 +238,7 @@ Set `thickness` in millimetres or pick a `material`. The default, `DEFAULT_CARD_
 
 `material="<id>"` gives a card the thickness and edge colour of a material, each thickness read from a maker or a standard and cited: card stock at 11, 13 and 16 pt, plastic bank-size and PVC playing cards, thick trading cards from 35 to 180 pt, a 175 pt booklet card, and aluminium, stainless steel, brass, copper and titanium. `thickness` still overrides it. [docs/materials.md](docs/materials.md) lists every material, its thickness, its source and what the source says, and what was left out because it could not be sourced (a patch or relic card, for one).
 
-`material="<id>"`を指定すると、素材に合わせた厚みと縁の色になります。厚みはメーカーや規格の資料をもとにしており、それぞれ出典があります。11、13、16 ptのカード用紙、銀行カードサイズのプラスチックとPVC製トランプ、35〜180 ptの厚手のトレーディングカード、175 ptの冊子型カード、アルミニウム、ステンレス鋼、真ちゅう、銅、チタンを選べます。`thickness`を併せて指定すると、そちらが優先されます。[docs/materials.md](docs/materials.md)には、各素材の厚みと、その出典に書かれていることをまとめています。パッチや記念品の一部を封入したカードなど、出典が確認できず見送った素材も載せています。
+`material="<id>"`を指定すると、素材に合わせた厚みと縁の色になります。厚みはメーカーや規格の資料をもとにしており、それぞれ出典があります。11、13、16 ptのカード用紙、銀行カードサイズのプラスチックとPVC製トランプ、35〜180 ptの厚手のトレーディングカード、175 ptの冊子型カード、アルミニウム、ステンレス鋼、真ちゅう、銅、チタンを選べます。`thickness`を併せて指定すると、そちらが優先されます。[docs/materials.md](docs/materials.md)には、各素材の厚みと、その出典に書かれていることをまとめています。パッチカードやレリックカードなど、出典が確認できず見送った素材も載せています。
 
 `stack="52"` draws that many cards as a stack whose height is the count times a card's thickness (52 cards of the black-core playing-card stock are 16.9 mm). The count is free, 1 to 1000; the Card Studio has presets with a source (52 playing cards, 52 and two jokers, a 60-card Pokémon deck, a booster pack of 10). Turn the card to see the stack's edge, with a line for each card in the material's colour.
 
@@ -251,7 +251,7 @@ Set `thickness` in millimetres or pick a `material`. The default, `DEFAULT_CARD_
 
 The top card is the live card. The block under it is one piece, and with `stack-messiness` above 0 (0 neat to 1 very messy, default 0.3) the `stack-depth` cards under the top one (default 10, at most 52) are drawn as flat stills, nudged and turned from `stack-seed`: the same seed gives the same stack, and a card put on top moves none of those under it. A stack is one 3D scene whatever its count, and it draws nothing while it is at rest: a test checks that a 52-card stack requests no frames at rest. The idea of a pile from neat to messy and its parameters come from [toranpu](https://github.com/johnmorrisdotca/toranpu)'s `<toranpu-pile>`. In script, `card.stackCount` and `card.stackHeight` (mm) are read-only, and the package exports `cardMaterials`, `stackPresets`, `stackHeightMm` and `stackLayout`.
 
-一番上は実際に動くカードです。その下のかたまりは1つのブロックです。`stack-messiness`が0より大きい場合（0で整った状態、1で大きく乱れた状態、初期値は0.3）、一番上の下にある`stack-depth`枚（初期値は10、最大52）を平らな静止画として描き、`stack-seed`をもとに少しずつずらしたり回したりします。同じシードなら同じ山になり、上にカードを重ねても下のカードは動きません。枚数にかかわらず、山は1つの3Dシーンです。静止中は何も描かず、52枚の山が静止中にフレームを要求しないことをテストで確かめています。整った山から乱れた山までを表す考え方とその設定は、[toranpu](https://github.com/johnmorrisdotca/toranpu)の`<toranpu-pile>`に由来します。スクリプトでは、`card.stackCount`と`card.stackHeight`（mm）は読み取り専用です。パッケージは`cardMaterials`、`stackPresets`、`stackHeightMm`、`stackLayout`を公開しています。
+一番上は実際に動くカードです。その下のかたまりは1つのブロックです。`stack-messiness`が0より大きい場合（0で整った状態、1で大きく乱れた状態、初期値は0.3）、一番上のカードの下にある`stack-depth`枚（初期値は10、最大52）を平らな静止画として描き、`stack-seed`をもとに少しずつずらしたり回したりします。同じシードなら同じ山になり、上にカードを重ねても下のカードは動きません。枚数にかかわらず、山は1つの3Dシーンです。静止中は何も描かず、52枚の山が静止中にフレームを要求しないことをテストで確かめています。整った山から乱れた山までを表す考え方とその設定は、[toranpu](https://github.com/johnmorrisdotca/toranpu)の`<toranpu-pile>`に由来します。スクリプトでは、`card.stackCount`と`card.stackHeight`（mm）は読み取り専用です。パッケージは`cardMaterials`、`stackPresets`、`stackHeightMm`、`stackLayout`を公開しています。
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/fuda-cards/main/docs/images/stack-desk-dark.webp">
@@ -268,7 +268,7 @@ More in [Materials and stacks](https://github.com/johnmorrisdotca/fuda-cards/blo
 
 A stack of more than one card is a pile like the collection's deck, with the same fan and the same landing. `fan="open"` spreads up to ten cards in an arc (every card drawn with its face and the picture) and closes back exactly where they began. `taken-off="3"` puts the top three cards on a pile at the stack's side, as thick as the cards in it: `card.takeOff()` flies the top card across and `card.putBack()` brings it back, and `deck-land="face-up"` (the default) or `"face-down"` (turned over sideways, showing the back) says how it lands. `pile-controls` draws three buttons (Fan, Take a card off, Put it back; each at least 48 px) under the card; leave about 70 px of room below it. `animate="off"` and `speed="slow|quick"` are the same as in the collection. The card turns with the pile (the angle, tilt and Auto-turn work as before) and an open fan or a pile at the side is part of what turns: `card.pileBounds` says how far they reach beyond the card, in card widths, and `fuda-pile` is sent when it changes, so a page can fit its view.
 
-2枚以上のカードの山は、コレクションのデッキと同じように扇状に開き、取り出したカードも同じように着地します。`fan="open"`は最大10枚を弧状に広げ（どのカードも表面と画像を描きます）、閉じると元の位置にぴったり戻ります。`taken-off="3"`は上の3枚を脇の山に置き、その枚数分の厚みで描きます。`card.takeOff()`で一番上のカードを飛ばし、`card.putBack()`で戻します。着地は`deck-land="face-up"`（初期値）で表向き、`"face-down"`で横に裏返って裏面が見える向きになります。`pile-controls`はカードの下に3つのボタン（扇、カードを取る、元に戻す。各48 px以上）を描きます。下に約70 pxの余白を空けてください。`animate="off"`と`speed="slow|quick"`はコレクションと同じです。カードは山と一緒に回り（角度、傾き、自動回転はこれまでどおりです）、開いた扇や脇の山も一緒に回ります。`card.pileBounds`はそれらがカードの外へ広がる距離をカード幅で示します。距離が変わると`fuda-pile`が送られるので、ページ側で表示範囲を合わせられます。
+2枚以上のカードの山は、コレクションのデッキと同じように扇状に開き、取り出したカードも同じように着地します。`fan="open"`は最大10枚を弧状に広げ（どのカードも表面と画像を描きます）、閉じると元の位置にぴったり戻ります。`taken-off="3"`は上の3枚を脇の山に置き、その枚数分の厚みで描きます。`card.takeOff()`で一番上のカードを飛ばし、`card.putBack()`で戻します。着地は`deck-land="face-up"`（初期値）で表向き、`"face-down"`で横に裏返って裏面が見える向きになります。`pile-controls`はカードの下に3つのボタン（Fan、Take a card off、Put it back。各48 px以上）を描きます。下に約70 pxの余白を空けてください。`animate="off"`と`speed="slow|quick"`はコレクションと同じです。カードは山と一緒に回り（角度、傾き、自動回転はこれまでどおりです）、開いた扇や脇の山も一緒に回ります。`card.pileBounds`はそれらがカードの外へ広がる距離をカード幅で示します。距離が変わると`fuda-pile`が送られるので、ページ側で表示範囲を合わせられます。
 
 ```html
 <script type="module">import '@johnmorrisdotca/fuda-cards/element';</script>
@@ -299,7 +299,7 @@ The pile code is a separate module (`dist/pile-card.js`) that `<fuda-card>` load
 
 A perfect card is byte for byte what it was: the wear code is a separate module that `<fuda-card>` loads only when a card asks for wear. [docs/wear.md](docs/wear.md) has the sources for the grading words, the presets with their levels, how each mark is drawn and what is not drawn. The package exports `wearPresets`, `wearPreset`, `wearLayout`, `wearLevels`, `wearOutline` and `wearOverlaySvg` as plain data. See [Wear](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/wear.md).
 
-傷みのないカードは1バイトも変わりません。傷みのコードは別モジュールで、傷みを指定したときだけ`<fuda-card>`が読み込みます。[docs/wear.md](docs/wear.md)には、状態を表す用語の出典、プリセットとその強さ、各部の傷みの描き方と描かれないものをまとめています。パッケージは`wearPresets`、`wearPreset`、`wearLayout`、`wearLevels`、`wearOutline`、`wearOverlaySvg`をデータとして公開しています。[傷み](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/wear.md)も参照してください。
+傷みのないカードの出力は、傷みの機能がないときと1バイトも変わりません。傷みのコードは別モジュールで、傷みを指定したときだけ`<fuda-card>`が読み込みます。[docs/wear.md](docs/wear.md)には、状態を表す用語の出典、プリセットとその強さ、各部の傷みの描き方と描かれないものをまとめています。パッケージは`wearPresets`、`wearPreset`、`wearLayout`、`wearLevels`、`wearOutline`、`wearOverlaySvg`をデータとして公開しています。[傷み](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/wear.md)も参照してください。
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/fuda-cards/main/docs/images/wear-desk-dark.webp">
@@ -316,7 +316,7 @@ Set `card-spin="center"` for a slow 3D turn around the card's vertical center, o
 
 To drive the turn from your own controls instead of the built-in animation, add the boolean `card-view` attribute and set the CSS custom properties `--fuda-yaw` and `--fuda-tilt` (angles, for example `40deg`); the pivot is the one chosen by `card-spin`. The Card Studio does this with [`@johnmorrisdotca/kazoku-ui`](https://www.npmjs.com/package/@johnmorrisdotca/kazoku-ui) view controls (angle, tilt, Auto-turn, Front, zoom out, 2x, zoom in, Fit, pan, drag and pinch, kept in the address). `--fuda-perspective` (default `1000px`) sets the card's perspective.
 
-組み込みのアニメーションに代わって自分で回転を操作するには、真偽値の`card-view`属性を付け、CSSカスタムプロパティ`--fuda-yaw`と`--fuda-tilt`に角度（たとえば`40deg`）を指定します。回転軸は`card-spin`で選んだ位置です。カードスタジオでは[`@johnmorrisdotca/kazoku-ui`](https://www.npmjs.com/package/@johnmorrisdotca/kazoku-ui)の表示操作（角度、傾き、自動回転、正面、縮小、2倍、拡大、Fitでの全体表示、パン、ドラッグ、ピンチ。表示の状態はアドレスに保持）を使っています。`--fuda-perspective`（初期値は`1000px`）はカードの遠近感を設定します。
+組み込みのアニメーションの代わりに自分で回転を操作するには、真偽値の`card-view`属性を付け、CSSカスタムプロパティ`--fuda-yaw`と`--fuda-tilt`に角度（たとえば`40deg`）を指定します。回転軸は`card-spin`で選んだ位置です。カードスタジオでは[`@johnmorrisdotca/kazoku-ui`](https://www.npmjs.com/package/@johnmorrisdotca/kazoku-ui)の表示操作（角度、傾き、自動回転、正面、縮小、2倍、拡大、Fitでの全体表示、パン、ドラッグ、ピンチ。表示の状態はアドレスに保持）を使っています。`--fuda-perspective`（初期値は`1000px`）はカードの遠近感を設定します。
 
 ```html
 <script type="module">import '@johnmorrisdotca/fuda-cards/element';</script>
@@ -357,7 +357,7 @@ All of it is in [Motion and rotation](https://github.com/johnmorrisdotca/fuda-ca
 
 A card can hold a live 3D item that turns while it has focus. One `createLiveCards({ load: () => import('three') })` instance gives the page a shared WebGL context. With a still image supplied for each card, the 3D code waits for the first focus. Use `live.add(card, item, { still })` for a single card or assign `collection.live` for a collection. The guide has a complete scene and both integrations. [Live 3D guide](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/live-3d.md) · [Rocket demo](https://johnmorrisdotca.github.io/fuda-cards/demo/live-3d.html)
 
-カードには、フォーカスがある間だけ回るライブ3Dの対象を入れられます。`createLiveCards({ load: () => import('three') })`のインスタンスを1つ作ると、ページで1つのWebGLコンテキストを共有できます。各カードに静止画を用意すると、3Dコードは最初にフォーカスされるまで待ちます。カード1枚には`live.add(card, item, { still })`を使い、コレクションでは`collection.live`に代入します。ガイドには、シーン全体と両方の組み込み方が載っています。[ライブ3Dのガイド](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/live-3d.md) · [ロケットのデモ](https://johnmorrisdotca.github.io/fuda-cards/demo/live-3d.html)
+カードには、フォーカスがある間だけ回るライブ3Dのモデルを入れられます。`createLiveCards({ load: () => import('three') })`のインスタンスを1つ作ると、ページで1つのWebGLコンテキストを共有できます。各カードに静止画を用意すると、3Dコードは最初にフォーカスされるまで待ちます。カード1枚には`live.add(card, item, { still })`を使い、コレクションでは`collection.live`に代入します。ガイドには、シーン全体と両方の組み込み方が載っています。[ライブ3Dのガイド](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/live-3d.md) · [ロケットのデモ](https://johnmorrisdotca.github.io/fuda-cards/demo/live-3d.html)
 
 ## The collection viewer / コレクションビューアー
 
@@ -402,7 +402,7 @@ Set `view` to `deck`, `rolodex`, `binder`, `case`, `random`, `story`, `wall`, `s
 
 **The deck, and the other piles.** Two displays draw a pile of cards, and each does everything a pile does: it turns in 3D, it fans open and closed, and a card comes off it onto a pile at its side. They are the Overlapping Deck (`view="deck"`) and Random Draw; the Fan of Cards is the same pile with only its fan. Rolodex and Spotlight Carousel spread their cards out instead of piling them, so they are carousels. `view="deck"` draws a deck of up to ten cards (with a seeded, slightly messy lie: `deck-messiness` 0 to 1, default 0.3, and `deck-seed`) and, beside it, a pile. **Next** flips the top card off the deck: it lifts, flies across and lands on the pile at the deck's other side; **Previous** brings it back. Where it lands is a choice: `deck-land="face-up"` (the default) or `face-down` ("Turned over": it turns over sideways about its vertical axis, like turning a page, so the pile shows the card's `backImage`, or the package's own navy back when it has none). A card never lands with its picture on its head. The 0.6.0 value `upside-down` is still accepted and means `face-down`. With reduced motion a card moves without flying.
 
-**デッキとほかの山。** 2種類の表示ではカードの山を描き、3Dで回したり、扇状に開いて閉じたり、取り出したカードを脇の山に置いたりできます。重ねたデッキ（`view="deck"`）と「ランダムに引く」です。「カードの扇」は同じ山の扇だけを見せます。ロロデックスとスポットライト・カルーセルは、カードを積み重ねずに広げて並べるカルーセルです。`view="deck"`では最大10枚のデッキを、シードで決まる少し乱れた並び（`deck-messiness`は0〜1、初期値は0.3、シードは`deck-seed`）で描き、その脇に山を置きます。**次へ**を押すと、デッキの一番上のカードが持ち上がって飛び、反対側の山に着地します。**前へ**で戻ります。着地は`deck-land="face-up"`（初期値）か、`face-down`（裏返し）を選べます。裏返しでは、ページをめくるように縦軸を中心に横向きに裏返り、脇の山にカードの`backImage`が見えます。画像がなければ、パッケージ自前の紺色の裏面が見えます。絵が上下逆になって着地することはありません。0.6.0の値`upside-down`も引き続き使え、`face-down`と同じ意味です。動きの軽減が有効なら、カードは飛ばずに移動します。
+**デッキとほかの山。** 2種類の表示ではカードの山を描き、3Dで回したり、扇状に開いて閉じたり、取り出したカードを脇の山に置いたりできます。重ねたデッキ（`view="deck"`）と「ランダムに引く」です。「カードの扇」は同じ山の扇だけを見せます。ロロデックスとスポットライト・カルーセルは、カードを積み重ねずに広げて並べるカルーセルです。`view="deck"`では最大10枚のデッキを、シードで決まる少し乱れた並び（`deck-messiness`は0〜1、初期値は0.3、シードは`deck-seed`）で描き、その脇に山を置きます。**Next**（次へ）を押すと、デッキの一番上のカードが持ち上がって飛び、反対側の山に着地します。**Previous**（前へ）で戻ります。着地は`deck-land="face-up"`（初期値）か、`face-down`（裏返し）を選べます。裏返しでは、ページをめくるように縦軸を中心に横向きに裏返り、脇の山にカードの`backImage`が見えます。画像がなければ、パッケージ自前の紺色の裏面が見えます。絵が上下逆になって着地することはありません。0.6.0の値`upside-down`も引き続き使え、`face-down`と同じ意味です。動きの軽減が有効なら、カードは飛ばずに移動します。
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/fuda-cards/main/docs/images/deck-desk-dark.webp">
@@ -413,7 +413,7 @@ Set `view` to `deck`, `rolodex`, `binder`, `case`, `random`, `story`, `wall`, `s
 
 **The fan.** Every pile fans open and closes with the **Fan** buttons right under the view (or `fan="open"`): up to ten cards spread in an arc like a hand of playing cards so that most of each card shows, and closing puts each card back exactly where it started. The pile beside the deck moves out of the way and the view fits the open fan (a phone included). `view="fan"` is the same pile with only its fan: `fan-size` (2 to 10) cards from the current one, Next moves the window on. The fan is in the address (`?fan=open`).
 
-**扇。** どの山も、表示のすぐ下にある**扇**のボタン（または`fan="open"`）で扇状に開いたり閉じたりできます。最大10枚がトランプの手札のように弧状に広がり、各カードの大部分が見えます。閉じると各カードが元の位置にぴったり戻ります。デッキの脇の山は場所を空けるように移動し、スマートフォンでも開いた扇全体が表示に収まります。`view="fan"`は同じ山の扇だけを見せます。現在のカードから`fan-size`枚（2〜10枚）を広げ、次へで広げる範囲を先に送ります。扇の状態はアドレスに入ります（`?fan=open`）。
+**扇。** どの山も、表示のすぐ下にある**Fan**ボタン（または`fan="open"`）で扇状に開いたり閉じたりできます。最大10枚がトランプの手札のように弧状に広がり、各カードの大部分が見えます。閉じると各カードが元の位置にぴったり戻ります。デッキの脇の山は場所を空けるように移動し、スマートフォンでも開いた扇全体が表示に収まります。`view="fan"`は同じ山の扇だけを見せます。現在のカードから`fan-size`枚（2〜10枚）を広げ、Nextを押すと、広げる範囲が先に進みます。扇の状態はアドレスに入ります（`?fan=open`）。
 
 **Animate.** Opening and closing the fan, taking a card off, moving to the next card (Rolodex, Spotlight, the fan), changing a binder page and switching display all move; the wall, story and atlas pan to the card you move to. `animate="off"` turns all of it off (every move then ends at once, in exactly the same place), and `speed="slow"` or `"quick"` makes every move longer or shorter. `animate` is **on** when the attribute is missing; set `animate="off"` for the jump you had in 0.6.0. The reader's reduced-motion setting always wins.
 
@@ -430,7 +430,7 @@ Set `view` to `deck`, `rolodex`, `binder`, `case`, `random`, `story`, `wall`, `s
 
 `view="binder"` is a binder open on two facing sheets, as one is kept: each sheet is a page of clear plastic pockets (nine, three by three) with a slight sheen, one card sitting inside each pocket, on a clear or a black sheet, with a strip of punched holes down the edge that lies against the rings. Next and Previous turn the page: a leaf swings about the spine, bends as it goes and shows the pockets on its back, forwards and backwards. Options, each a row of buttons under the view and in the address: `binder="ring|zip"` (a ring binder, or a zip binder with its zipper and pull), `cover="green|black|teal|navy|red"` (a plain cover), `sheet="clear|black"` and `pockets="4|9|12"` (two by two, three by three, four across by three down). The older `page-size` and `columns` still work and set the pockets of a sheet. Clicking a card opens it.
 
-`view="binder"`では、実物のように2枚のシートが向かい合って開いたバインダーを表示します。シートは透明か黒で、1枚に少し光沢のある透明プラスチックのポケットが9つ（3×3）あり、それぞれにカードが1枚入ります。リング側の縁には穴が一列に開いています。次へ・前へでページがめくれます。シートが綴じ目を軸に曲がりながら動き、行きも戻りも裏側のポケットが見えます。各設定は表示の下にボタンの列として並び、アドレスにも入ります。`binder="ring|zip"`はリング式かファスナーとつまみ付き、`cover="green|black|teal|navy|red"`は無地の表紙、`sheet="clear|black"`はシート、`pockets="4|9|12"`はポケットの数（2×2、3×3、横4×縦3）です。以前からの`page-size`と`columns`も使え、シート1枚のポケットを設定できます。カードをクリックすると開きます。
+`view="binder"`では、実物のように2枚のシートが向かい合って開いたバインダーを表示します。シートは透明か黒で、1枚に少し光沢のある透明プラスチックのポケットが9つ（3×3）あり、それぞれにカードが1枚入ります。リング側の縁には穴が一列に開いています。Next（次へ）とPrevious（前へ）でページがめくれます。シートが綴じ目を軸に曲がりながら動き、行きも戻りも裏側のポケットが見えます。各設定は表示の下にボタンの列として並び、アドレスにも入ります。`binder="ring|zip"`はリング式かファスナーとつまみ付き、`cover="green|black|teal|navy|red"`は無地の表紙、`sheet="clear|black"`はシート、`pockets="4|9|12"`はポケットの数（2×2、3×3、横4×縦3）です。以前からの`page-size`と`columns`も使え、シート1枚のポケットを設定できます。カードをクリックすると開きます。
 
 ```html
 <fuda-collection view="binder" binder="zip" cover="navy" sheet="black" pockets="12"></fuda-collection>
@@ -494,7 +494,7 @@ The framework guide covers Vue's `:cards.prop`, Svelte and Angular's `CUSTOM_ELE
 
 **Demo collectors.** Alex has 25 Base Set cards, Sam has 10 and Riley has 5 consoles. The demo can import and export JSON and save or load named collections in the current browser's localStorage for each fictional profile. [Open the collection demo](https://johnmorrisdotca.github.io/fuda-cards/demo/collections-component.html)
 
-**デモのコレクター。** 架空のコレクター3人のうち、最初の人はBase Setのカードを25枚、2人目は10枚、3人目はゲーム機を5台持っています。デモはJSONを読み込んだり書き出したりできます。架空のプロフィールごとに、名前を付けたコレクションを現在のブラウザーのlocalStorageに保存し、読み込むこともできます。[コレクションのデモを開く](https://johnmorrisdotca.github.io/fuda-cards/demo/collections-component.html)
+**デモのコレクター。** 架空のコレクターとして、Base Setのカードを25枚持つAlex、10枚持つSam、ゲーム機を5台持つRileyがいます。デモはJSONを読み込んだり書き出したりできます。架空のプロフィールごとに、名前を付けたコレクションを現在のブラウザーのlocalStorageに保存し、読み込むこともできます。[コレクションのデモを開く](https://johnmorrisdotca.github.io/fuda-cards/demo/collections-component.html)
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/fuda-cards/main/docs/images/vintage-desk-dark.webp">
@@ -528,15 +528,15 @@ The display choices are a radio group with arrow keys; a card in a display is a 
 ## Limits / 制限
 
 - **Early prototype.** Classic, sport and cosmic are exploratory CSS designs, not historically researched recreations or photorealistic materials. The case and rotating displays use CSS perspective rather than fully modelled 3D devices; the atlas is a zoomable, movable plane rather than an unbounded or virtualised canvas.
-  **開発初期の試作品。** Classic、sport、cosmicはCSSで試作したデザインで、史料に基づく再現や、写真のようにリアルな素材の表現には至っていません。ケースと回転する表示では、機器全体を3Dでモデリングする代わりにCSSで遠近感を出しています。アトラスは拡大や移動ができる平面で、範囲が無限に広がったり、表示を仮想化したりするキャンバスではありません。
+  <br>**開発初期の試作品。** Classic、sport、cosmicはCSSで試作したデザインで、史料に基づく再現や、写真のようにリアルな素材の表現には至っていません。ケースと回転する表示では、機器全体を3Dでモデリングする代わりにCSSで遠近感を出しています。アトラスは拡大や移動ができる平面で、範囲が無限に広がったり、表示を仮想化したりするキャンバスではありません。
 - **Tested in headless Chromium only,** drawing in software, at a desk and a phone size. A real phone, Safari and Firefox are not tested, and nothing measures a real GPU.
-  **テストはヘッドレスChromiumのみです。** デスクトップとスマートフォンの画面サイズで、ソフトウェア描画を使って確認しています。実機のスマートフォン、Safari、Firefoxではテストしておらず、実際のGPUでの計測も行っていません。
+  <br>**テストはヘッドレスChromiumのみです。** デスクトップとスマートフォンの画面サイズで、ソフトウェア描画を使って確認しています。実機のスマートフォン、Safari、Firefoxではテストしておらず、実際のGPUでの計測も行っていません。
 - **Wear** is not drawn on the images of a collection or on the cards under a stack's top card.
-  **傷み**は、コレクション内の画像や、山の一番上より下にあるカードには描きません。
+  <br>**傷み**は、コレクション内の画像や、山の一番上より下にあるカードには描きません。
 - **Images are yours.** Fuda hosts none; a missing image or failed request is reported in the demo's page.
-  **画像は利用者のものです。** Fudaは画像を配信しません。画像が見つからない場合や取得に失敗した場合は、デモのページに表示します。
+  <br>**画像は利用者のものです。** Fudaは画像を配信しません。画像が見つからない場合や取得に失敗した場合は、デモのページに表示します。
 - Scanned-card import, collection-wide filters, editing, large-collection virtualisation and assistive-technology testing are on the roadmap. [Feature roadmap](docs/feature-roadmap.md)
-  スキャンしたカードの取り込み、コレクション全体の絞り込み、編集、大きなコレクションの仮想化、支援技術でのテストを予定しています。[機能ロードマップ](docs/feature-roadmap.md)
+  <br>スキャンしたカードの取り込み、コレクション全体の絞り込み、編集、大きなコレクションの仮想化、支援技術でのテストを予定しています。[機能ロードマップ](docs/feature-roadmap.md)
 
 ## Browser and runtime support / 対応ブラウザーと実行環境
 
@@ -597,7 +597,7 @@ APIやスキャンしたカードの取り込み、コレクションの絞り�
 
 Every guide has a Japanese twin (日本語) in [docs/guides/ja](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/ja). The reference for every export is [docs/API.md](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/API.md), written from the built declarations. Design notes: [feature roadmap](docs/feature-roadmap.md) · [work log](docs/work-log.md).
 
-すべてのガイドの日本語版は[docs/guides/ja](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/ja)にあります。公開されている項目はすべて[docs/API.md](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/API.md)に載っており、ビルド済みの型宣言から作られています。設計の記録は[機能ロードマップ](docs/feature-roadmap.md)と[作業ログ](docs/work-log.md)を参照してください。
+すべてのガイドの日本語版は[docs/guides/ja](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/ja)にあります。すべてのエクスポートのリファレンスは[docs/API.md](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/API.md)で、ビルド済みの型宣言から作られています。設計の記録は[機能ロードマップ](docs/feature-roadmap.md)と[作業ログ](docs/work-log.md)を参照してください。
 
 ## Development / 開発
 
@@ -627,7 +627,7 @@ The demo tests use port 8051 and the element tests use 8054. Set `FUDA_DEMO_PORT
 
 Read [AGENTS.md](AGENTS.md) for how work is done here: a board ticket for each change, a worktree, Conventional Commits, and the checks above before every push. Browsers in the tests are started only through `launch()` in `test/e2e/support.mjs`, headless and in software. Documentation changes go with the code that makes them true: a changed attribute changes its guide, its Japanese twin and the changelog in the same change.
 
-ここでの作業の進め方は[AGENTS.md](AGENTS.md)を参照してください。変更ごとのボードチケット、作業ツリー、Conventional Commits、プッシュのたびに上記のチェックが必要です。テストでは`test/e2e/support.mjs`の`launch()`からだけブラウザーを起動し、ヘッドレスモードとソフトウェア描画で動かします。ドキュメントは、それに対応するコードと一緒に変更します。属性を変えたら、そのガイド、日本語版、変更履歴も同じ変更に含めます。
+ここでの作業の進め方は[AGENTS.md](AGENTS.md)を参照してください。変更ごとのボードのチケット、Git worktree、Conventional Commits、プッシュのたびに上記のチェックが必要です。テストでは`test/e2e/support.mjs`の`launch()`からだけブラウザーを起動し、ヘッドレスモードとソフトウェア描画で動かします。ドキュメントは、それに対応するコードと一緒に変更します。属性を変えたら、そのガイド、日本語版、変更履歴も同じ変更に含めます。
 
 ## Changes / 変更履歴
 
@@ -722,4 +722,4 @@ Fuda Cards is one of forty-three packages, each made for the same site, each at
 
 MIT, Copyright (c) 2026 John Morris: see [LICENSE](LICENSE). The pictures the demos show belong to their owners and are credited in [NOTICE.md](NOTICE.md): the Starship still is CC BY 4.0 (Clarence365's model, see [assets/README.md](assets/README.md)), the hockey and baseball pictures are public domain from Wikimedia Commons and The Met, and the Pokémon card images come from TCGdex when the demo opens and are not licensed by this project.
 
-ライセンスはMITです。著作権者と著作権表示（2026年）は[LICENSE](LICENSE)を参照してください。デモの画像はそれぞれの権利者に帰属し、クレジットは[NOTICE.md](NOTICE.md)にあります。Starshipの静止画はCC BY 4.0です（画像に使ったモデルのクレジットは[assets/README.md](assets/README.md)を参照してください）。ホッケーと野球の画像はWikimedia CommonsとThe Metから取得したパブリックドメインの画像です。ポケモンのカード画像はデモを開くとTCGdexから取得し、このプロジェクトのライセンスの対象外です。
+MITライセンスです（Copyright (c) 2026 John Morris）。[LICENSE](LICENSE)を参照してください。デモの画像はそれぞれの権利者に帰属し、クレジットは[NOTICE.md](NOTICE.md)にあります。Starshipの静止画はCC BY 4.0です（モデルはClarence365氏の作品です。[assets/README.md](assets/README.md)を参照してください）。ホッケーと野球の画像はWikimedia CommonsとThe Metから取得したパブリックドメインの画像です。ポケモンのカード画像はデモを開くとTCGdexから取得し、このプロジェクトのライセンスの対象外です。
