@@ -86,7 +86,7 @@ console.log(wearPresets.map((preset) => preset.id).join(' '));
 - A project with a 3D viewer (a rocket, a device) that wants it to sit in a card, turning only when the card is in focus.
   ロケットや機器の3Dビューアーをカードに収め、フォーカスされたカードだけを回したいプロジェクトで使えます。
 - A collector who wants a binder, a deck on a table or a fan of cards for their own pictures.
-  自分の画像をバインダーに並べたり、テーブルにデッキとして置いたり、扇状に広げたりしたいコレクターに向いています。
+  自分の画像をバインダーに並べたり、テーブルにデッキとして置いたり、カードを扇状に広げたりしたいコレクターに向いています。
 - Anyone who needs it in a framework: it is a standard custom element, so React, Vue, Svelte, Angular and plain HTML all work.
   フレームワークで使いたい方にも向いています。標準のカスタム要素なので、React、Vue、Svelte、Angularでも、ふつうのHTMLでも動きます。
 
@@ -251,7 +251,7 @@ Set `thickness` in millimetres or pick a `material`. The default, `DEFAULT_CARD_
 
 The top card is the live card. The block under it is one piece, and with `stack-messiness` above 0 (0 neat to 1 very messy, default 0.3) the `stack-depth` cards under the top one (default 10, at most 52) are drawn as flat stills, nudged and turned from `stack-seed`: the same seed gives the same stack, and a card put on top moves none of those under it. A stack is one 3D scene whatever its count, and it draws nothing while it is at rest: a test checks that a 52-card stack requests no frames at rest. The idea of a pile from neat to messy and its parameters come from [toranpu](https://github.com/johnmorrisdotca/toranpu)'s `<toranpu-pile>`. In script, `card.stackCount` and `card.stackHeight` (mm) are read-only, and the package exports `cardMaterials`, `stackPresets`, `stackHeightMm` and `stackLayout`.
 
-一番上は実際に動くカードです。その下のかたまりは1つのブロックです。`stack-messiness`が0より大きい場合（0で整った状態、1で大きく乱れた状態、初期値は0.3）、上から`stack-depth`枚（初期値は10、最大52）を平らな静止画として描き、`stack-seed`をもとに少しずつずらしたり回したりします。同じシードなら同じ山になり、上にカードを重ねても下のカードは動きません。枚数にかかわらず、山は1つの3Dシーンです。静止中は何も描かず、52枚の山が静止中にフレームを要求しないことをテストで確かめています。整った山から乱れた山までを表す考え方とその設定は、[toranpu](https://github.com/johnmorrisdotca/toranpu)の`<toranpu-pile>`に由来します。スクリプトでは、`card.stackCount`と`card.stackHeight`（mm）は読み取り専用です。パッケージは`cardMaterials`、`stackPresets`、`stackHeightMm`、`stackLayout`を公開しています。
+一番上は実際に動くカードです。その下のかたまりは1つのブロックです。`stack-messiness`が0より大きい場合（0で整った状態、1で大きく乱れた状態、初期値は0.3）、一番上の下にある`stack-depth`枚（初期値は10、最大52）を平らな静止画として描き、`stack-seed`をもとに少しずつずらしたり回したりします。同じシードなら同じ山になり、上にカードを重ねても下のカードは動きません。枚数にかかわらず、山は1つの3Dシーンです。静止中は何も描かず、52枚の山が静止中にフレームを要求しないことをテストで確かめています。整った山から乱れた山までを表す考え方とその設定は、[toranpu](https://github.com/johnmorrisdotca/toranpu)の`<toranpu-pile>`に由来します。スクリプトでは、`card.stackCount`と`card.stackHeight`（mm）は読み取り専用です。パッケージは`cardMaterials`、`stackPresets`、`stackHeightMm`、`stackLayout`を公開しています。
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/fuda-cards/main/docs/images/stack-desk-dark.webp">
@@ -430,7 +430,7 @@ Set `view` to `deck`, `rolodex`, `binder`, `case`, `random`, `story`, `wall`, `s
 
 `view="binder"` is a binder open on two facing sheets, as one is kept: each sheet is a page of clear plastic pockets (nine, three by three) with a slight sheen, one card sitting inside each pocket, on a clear or a black sheet, with a strip of punched holes down the edge that lies against the rings. Next and Previous turn the page: a leaf swings about the spine, bends as it goes and shows the pockets on its back, forwards and backwards. Options, each a row of buttons under the view and in the address: `binder="ring|zip"` (a ring binder, or a zip binder with its zipper and pull), `cover="green|black|teal|navy|red"` (a plain cover), `sheet="clear|black"` and `pockets="4|9|12"` (two by two, three by three, four across by three down). The older `page-size` and `columns` still work and set the pockets of a sheet. Clicking a card opens it.
 
-`view="binder"`では、実物のように2枚のシートが向かい合って開いたバインダーを表示します。シートは透明か黒で、1枚に少し光沢のある透明プラスチックのポケットが9つ（3×3）あり、それぞれにカードが1枚入ります。リング側の縁には穴が一列に開いています。次へ・前へでページがめくれます。シートが綴じ目を軸に曲がりながら動き、行きも戻りも裏側のポケットが見えます。各設定は表示の下にボタンの列として並び、アドレスにも入ります。`binder="ring|zip"`はリング式かファスナーとつまみ付き、`cover="green|black|teal|navy|red"`は無地の表紙、`sheet="clear|black"`はシート、`pockets="4|9|12"`はポケットの数（2×2、3×3、横4×縦3）です。以前からの`page-size`と`columns`も使え、シート1枚のポケットの並びを設定できます。カードをクリックすると開きます。
+`view="binder"`では、実物のように2枚のシートが向かい合って開いたバインダーを表示します。シートは透明か黒で、1枚に少し光沢のある透明プラスチックのポケットが9つ（3×3）あり、それぞれにカードが1枚入ります。リング側の縁には穴が一列に開いています。次へ・前へでページがめくれます。シートが綴じ目を軸に曲がりながら動き、行きも戻りも裏側のポケットが見えます。各設定は表示の下にボタンの列として並び、アドレスにも入ります。`binder="ring|zip"`はリング式かファスナーとつまみ付き、`cover="green|black|teal|navy|red"`は無地の表紙、`sheet="clear|black"`はシート、`pockets="4|9|12"`はポケットの数（2×2、3×3、横4×縦3）です。以前からの`page-size`と`columns`も使え、シート1枚のポケットを設定できます。カードをクリックすると開きます。
 
 ```html
 <fuda-collection view="binder" binder="zip" cover="navy" sheet="black" pockets="12"></fuda-collection>
