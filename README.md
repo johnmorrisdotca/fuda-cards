@@ -5,6 +5,9 @@
 <p align="center"><strong>Cards with a true thickness, a stack, a worn corner and a binder to put them in, as two web components.</strong><br>
 `&lt;fuda-card&gt;` frames a picture or a live 3D viewer; `&lt;fuda-collection&gt;` shows a whole collection in ten displays. Plain HTML, React, Vue, Svelte and Angular. No framework and no 3D engine required.</p>
 
+<p align="center"><strong>実物と同じ比率の厚み、カードの山、使い込んだ角、カードをしまうバインダーを、2つのWebコンポーネントで再現します。</strong><br>
+<code>&lt;fuda-card&gt;</code>は画像やライブ3Dビューアーを枠に収め、<code>&lt;fuda-collection&gt;</code>はコレクション全体を10種類の表示で見せます。ふつうのHTML、React、Vue、Svelte、Angularで使えます。フレームワークも3Dエンジンも要りません。</p>
+
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/fuda-cards/actions/workflows/pages.yml"><img alt="Pages" src="https://github.com/johnmorrisdotca/fuda-cards/actions/workflows/pages.yml/badge.svg"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/fuda-cards"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/fuda-cards?color=8a5a14"></a>
@@ -14,6 +17,8 @@
 
 <p align="center"><a href="https://johnmorrisdotca.github.io/fuda-cards/"><strong>Open the Card Studio →</strong></a> · <a href="https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/getting-started.md">Getting started</a> · <a href="https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/API.md">API reference</a> · <a href="https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides">All guides</a></p>
 
+<p align="center"><a href="https://johnmorrisdotca.github.io/fuda-cards/"><strong>カードスタジオを開く →</strong></a> · <a href="https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/getting-started.md">はじめに</a> · <a href="https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/API.md">APIリファレンス</a> · <a href="https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides">すべてのガイド</a></p>
+
 <table align="center">
 <tr>
 <td align="center" valign="top">
@@ -22,6 +27,7 @@
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/fuda-cards/main/docs/images/studio-desk-light.webp" alt="The Card Studio on a desk: a gold Starship Block 3 card in a stage with the view controls under it and the card options on the right.">
 </picture>
 <br><em>The Card Studio on a desk.</em>
+<br><em>デスクトップのカードスタジオです。</em>
 </td>
 <td align="center" valign="top">
 <picture>
@@ -29,15 +35,20 @@
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/fuda-cards/main/docs/images/studio-phone-light.webp" alt="The Card Studio on a phone: the card above its view controls.">
 </picture>
 <br><em>The same on a phone, in the device's light or dark.</em>
+<br><em>スマートフォンでも同じ画面を使え、端末のライトまたはダークの設定に従います。</em>
 </td>
 </tr>
 </table>
 
 Fuda Cards is for a page that wants to show things people collect: trading cards, vintage cards, consoles, rockets. A card is a frame around a picture you supply, or around a live 3D viewer, drawn with a thickness to scale, an edge, a back, and wear if you want it. A collection is a shelf of them in a binder, a fan, a deck, a wall. The picture is always yours: Fuda stores nothing, hosts nothing and asks for no account.
 
+Fuda Cardsは、トレーディングカード、ヴィンテージカード、ゲーム機、ロケットなど、集めたものを見せるページに使えます。カードは、用意した画像やライブ3Dビューアーを囲む枠です。実寸の比率に合わせた厚み、縁、裏面があり、必要なら傷みも描けます。コレクションは、カードをバインダーに収めたり、扇状に広げたり、デッキや壁に並べたりして見せる棚です。画像は常に利用者のものです。Fudaは何も保存も配信もせず、アカウントも求めません。
+
 This is an early package: classic, sport and cosmic are exploratory CSS designs, not yet historically researched recreations or photorealistic materials. The demos use a still from Uchusen Rockets; [assets/README.md](assets/README.md) has its model credit.
 
-## In 30 seconds
+開発初期のパッケージです。classic、sport、cosmicはCSSで試作したデザインで、史料に基づく再現や、写真のようにリアルな素材の表現にはまだ至っていません。デモにはUchusen Rocketsの静止画を使っています。モデルのクレジットは[assets/README.md](assets/README.md)にあります。
+
+## In 30 seconds / 30秒で試す
 
 ```sh
 npm install @johnmorrisdotca/fuda-cards
@@ -54,6 +65,8 @@ npm install @johnmorrisdotca/fuda-cards
 
 And the tables behind it, in script, with no page at all:
 
+元になるデータ表は、ページを用意せずにスクリプトから使えます。
+
 ```ts
 import { cardMaterial, DEFAULT_CARD_THICKNESS_MM, stackHeightMm, wearPresets } from '@johnmorrisdotca/fuda-cards';
 
@@ -66,27 +79,41 @@ console.log(wearPresets.map((preset) => preset.id).join(' '));
 // perfect mint near-mint lightly-played moderately-played heavily-played damaged
 ```
 
-## Who it is for
+## Who it is for / こんな方に
 
 - A site that sells, catalogues or shows off cards, and wants a card that looks like one: thickness, edge, back, wear.
+  カードを販売したり、一覧にまとめたり、展示したりするサイトで、厚み、縁、裏面、傷みのある、実物らしいカードを見せたい方に向いています。
 - A project with a 3D viewer (a rocket, a device) that wants it to sit in a card, turning only when the card is in focus.
+  ロケットや機器の3Dビューアーをカードに収め、フォーカスされたカードだけを回したいプロジェクトで使えます。
 - A collector who wants a binder, a deck on a table or a fan of cards for their own pictures.
+  自分の画像をバインダーに並べたり、テーブルにデッキとして置いたり、扇状に広げたりしたいコレクターに向いています。
 - Anyone who needs it in a framework: it is a standard custom element, so React, Vue, Svelte, Angular and plain HTML all work.
+  フレームワークで使いたい方にも向いています。標準のカスタム要素なので、React、Vue、Svelte、Angularでも、ふつうのHTMLでも動きます。
 
-## Features
+## Features / 主な機能
 
 - **A true-scale card.** Thickness in millimetres at the 63 mm card size, a drawn edge, a back, a foil or matte finish, three frame variants.
+  **実寸の比率で描くカード。** 幅63 mmのカードを基準に厚みをミリメートルで指定できます。縁と裏面があり、箔かマットの仕上げと、3種類の枠から選べます。
 - **Sourced materials.** Seventeen materials with cited thicknesses, including paper stocks, plastics and metals.
+  **出典のある素材。** カード用紙、プラスチック、金属など、厚みの出典を示した17種類の素材があります。
 - **Stacks.** One card to a thousand, as high as the count times the thickness, a seeded messiness.
+  **山。** 1〜1000枚を、枚数に1枚の厚みをかけた高さで重ねられます。乱れ方はシードで決まります。
 - **Wear.** Six grading presets, a seed, and one dial for corners, edges, surface and creases.
+  **傷み。** 状態に応じた6つのプリセットとシードがあり、角、縁、表面、折れ筋を1つのつまみで調整できます。
 - **Motion.** A pan over a tall picture, autoplay on the card in focus, a spin about the centre or a corner.
+  **動き。** 縦長の画像をパンしたり、フォーカスしたカードを自動再生したり、カードの中央や角を軸に回したりできます。
 - **Piles.** Fan open, take a card off, land it face up or turned over.
+  **山の操作。** 扇状に開き、カードを取り出して、表向きか裏向きに置けます。
 - **Ten displays** for a collection, a ring or zip binder that turns real pages among them.
+  コレクションには**10種類の表示**があり、実物のようにページをめくれるリング式やファスナー付きのバインダーもあります。
 - **Live 3D on one WebGL context.** One card at a time turns; the rest are pictures.
+  **1つのWebGLコンテキストでライブ3D。** 一度に1枚だけが回り、ほかのカードは静止画になります。
 - **Zoom, Fit and move** in every display, with the address kept in the link.
+  どの表示でも**ズーム、全体表示、移動**が使え、表示の状態はリンクのアドレスに残ります。
 - **Light and dark,** keyboard, touch and reduced motion built in.
+  **ライトとダーク**、キーボード、タッチ、動きの軽減に対応しています。
 
-## Install
+## Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/fuda-cards
@@ -94,9 +121,13 @@ npm install @johnmorrisdotca/fuda-cards
 
 Requires Node 22 or later for the tooling; the elements run in any current browser. `@johnmorrisdotca/kazoku-ui` comes with it (it draws the zoom bar). `three` is an optional peer dependency, needed only for live 3D. The package is ES modules with TypeScript declarations in `dist/`.
 
-## Use it in your project
+開発用のコマンドにはNode 22以降が必要です。要素は現在のどのブラウザーでも動きます。ズームバーを描く`@johnmorrisdotca/kazoku-ui`も一緒に入ります。`three`は任意のピア依存で、ライブ3Dにだけ必要です。パッケージはESモジュールで、`dist/`にTypeScriptの型宣言が入っています。
+
+## Use it in your project / プロジェクトで使う
 
 In a bundler, import the element once before rendering it. Anywhere that runs in the browser will do.
+
+バンドラーを使うときは、要素を表示する前に一度インポートします。ブラウザーで実行される場所ならどこでも構いません。
 
 ```ts no-run
 import '@johnmorrisdotca/fuda-cards/element';
@@ -112,9 +143,13 @@ document.body.append(card);
 
 The main entry, `@johnmorrisdotca/fuda-cards`, exports only the options types and the tables (variants, finishes, materials, stack presets, wear presets and their maths) and registers nothing, so it is safe on a server. Frameworks may need a custom-element setting (Angular's `CUSTOM_ELEMENTS_SCHEMA`, Vue's `isCustomElement`): see [Frameworks](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/frameworks.md).
 
-## Use it anywhere
+`@johnmorrisdotca/fuda-cards`のメインエントリーは、設定の型と、枠の種類、仕上げ、素材、山と傷みのプリセットの表や計算処理だけを公開します。要素を登録しないので、サーバーでも使えます。フレームワークによっては、Angularの`CUSTOM_ELEMENTS_SCHEMA`やVueの`isCustomElement`など、カスタム要素の設定が必要です。[フレームワーク](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/frameworks.md)を参照してください。
+
+## Use it anywhere / バンドラーなしで使う
 
 With no bundler, serve the package's `dist` folder and point a module script at it:
+
+バンドラーがなければ、パッケージの`dist`フォルダーを配信し、モジュールスクリプトから読み込みます。
 
 ```html
 <script type="importmap">
@@ -126,9 +161,13 @@ With no bundler, serve the package's `dist` folder and point a module script at 
 
 `<fuda-collection>` imports kazoku-ui's zoom bar, so it also needs `@johnmorrisdotca/kazoku-ui/view-controls/define` in the import map; the [HTML and CDN guide](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/html-and-cdn.md) has the whole map.
 
-## Examples
+`<fuda-collection>`はkazoku-uiのズームバーをインポートするので、インポートマップに`@johnmorrisdotca/kazoku-ui/view-controls/define`も必要です。マップの全体は[HTMLとCDNのガイド](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/html-and-cdn.md)にあります。
+
+## Examples / 使用例
 
 A card with a back and a thick edge, a deck, a worn card, a collection. Each of these is run in a browser by `pnpm test:readme`.
+
+裏面と厚い縁のあるカード、デッキ、使い込んだカード、コレクションの例です。`pnpm test:readme`で、これらをそれぞれブラウザーで実行します。
 
 ```html
 <script type="module">import '@johnmorrisdotca/fuda-cards/element';</script>
@@ -147,7 +186,7 @@ A card with a back and a thick edge, a deck, a worn card, a collection. Each of 
 </script>
 ```
 
-## The card
+## The card / カード
 
 `<fuda-card>` has the attributes `title`, `category`, `subtitle`, `description`, `number`, `rarity`, `variant` (`classic`, `sport`, `cosmic`), `finish` (`foil`, `matte`), `thickness` (millimetres, default `0.325`), `material`, `stack`, `wear` and `flipped` (boolean). Set the element's width to scale it; it keeps the 2.5 by 3.5 proportion of a real card. The default slot accepts HTML, including an existing interactive 3D viewer: its owner handles rotation, zoom and model loading, and the card has no drag-to-flip handler. Control the reverse by adding or removing `flipped`.
 
@@ -160,7 +199,7 @@ console.log(cardVariants.join(' '), cardFinishes.join(' '));
 
 Every attribute, property and CSS variable is in [The card element](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/card-element.md).
 
-## No flash before the card is ready
+## No flash before the card is ready / カードが現れる前のちらつきを防ぐ
 
 A card never shows the art it is about to frame. Until the script has defined `<fuda-card>`, a browser draws your `<img>` at its natural size, so the whole picture flashes before it moves into the frame. Put this one line in the `<head>`, before the script and your own styles, and the card stays invisible while its box is already reserved at the card's size (nothing moves when it appears):
 
@@ -170,7 +209,7 @@ A card never shows the art it is about to frame. Until the script has defined `<
 
 It keeps `<fuda-card>` (300 px wide, 2.5:3.5, or whatever width your own rule gives it) and `<fuda-collection>` (the height of its view, `--fuda-stage-height`) in place. Once defined, the card also keeps the art invisible until the card has a size on screen and every slotted image has loaded, then fades it in (no fade with `prefers-reduced-motion`). Without the line the card still reveals the art only inside its frame after it is defined, but the browser may show the raw picture until your script runs. If scripts never run, the card stays blank; add `<noscript><style>fuda-card:not(:defined){visibility:visible}</style></noscript>` if you want the plain picture then.
 
-## Back face and thickness
+## Back face and thickness / 裏面と厚み
 
 A card turned past 90° shows its back (the navy FUDA face), never the mirrored front, and the front's Animate button cannot be seen or clicked from behind. The back is the card's own face and is shown for `flipped` too.
 
@@ -183,7 +222,7 @@ Set `thickness` in millimetres or pick a `material`. The default, `DEFAULT_CARD_
 
 ![A card 4.5 mm thick turned to show its edge, on a phone](https://raw.githubusercontent.com/johnmorrisdotca/fuda-cards/main/docs/images/thick-phone-light.webp)
 
-## Materials and stacks
+## Materials and stacks / 素材と山
 
 `material="<id>"` gives a card the thickness and edge colour of a material, each thickness read from a maker or a standard and cited: card stock at 11, 13 and 16 pt, plastic bank-size and PVC playing cards, thick trading cards from 35 to 180 pt, a 175 pt booklet card, and aluminium, stainless steel, brass, copper and titanium. `thickness` still overrides it. [docs/materials.md](docs/materials.md) lists every material, its thickness, its source and what the source says, and what was left out because it could not be sourced (a patch or relic card, for one).
 
@@ -204,7 +243,7 @@ The top card is the live card. The block under it is one piece, and with `stack-
 
 More in [Materials and stacks](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/materials-and-stacks.md).
 
-## Fan a stack, take a card off it
+## Fan a stack, take a card off it / 山を扇状に開く、1枚取り出す
 
 A stack of more than one card is a pile like the collection's deck, with the same fan and the same landing. `fan="open"` spreads up to ten cards in an arc (every card drawn with its face and the picture) and closes back exactly where they began. `taken-off="3"` puts the top three cards on a pile at the stack's side, as thick as the cards in it: `card.takeOff()` flies the top card across and `card.putBack()` brings it back, and `deck-land="face-up"` (the default) or `"face-down"` (turned over sideways, showing the back) says how it lands. `pile-controls` draws three buttons (Fan, Take a card off, Put it back; each at least 48 px) under the card; leave about 70 px of room below it. `animate="off"` and `speed="slow|quick"` are the same as in the collection. The card turns with the pile (the angle, tilt and Auto-turn work as before) and an open fan or a pile at the side is part of what turns: `card.pileBounds` says how far they reach beyond the card, in card widths, and `fuda-pile` is sent when it changes, so a page can fit its view.
 
@@ -221,7 +260,7 @@ The pile code is a separate module (`dist/pile-card.js`) that `<fuda-card>` load
 </picture>
 <br><em>A stack fanned open.</em>
 
-## Wear: cards that are not perfect
+## Wear: cards that are not perfect / 傷みのあるカード
 
 `wear="lightly-played"` draws the card after use: corners that are soft, rounded, chipped or folded (a dog-ear), whitening on the edges, creases, scratches, specks, staining, yellowing and a print that sits off centre. The presets are the plain grading terms: `mint`, `near-mint`, `lightly-played`, `moderately-played`, `heavily-played` and `damaged`; `perfect`, no attribute at all, or an unknown name draws nothing. `wear-seed` fixes where the marks lie, so a card looks the same every time it is drawn. `wear-corners`, `wear-edges`, `wear-surface` and `wear-creases` (0 to 1) change one kind on its own, and `wear="0.5"` sets them all at once.
 
@@ -238,7 +277,7 @@ A perfect card is byte for byte what it was: the wear code is a separate module 
 </picture>
 <br><em>A heavily played card.</em>
 
-## Whole-card rotation
+## Whole-card rotation / カード全体の回転
 
 Set `card-spin="center"` for a slow 3D turn around the card's vertical center, or `card-spin="corner"` for a 3D spin like an ice skater: the card keeps its full size and turns a full 360° around the vertical axis through its bottom-left corner, which stays still at the middle of the element, and shows its back half way round. The card sweeps out to both sides of that point, so give it room (a stage about three times its width and twice its height). The default is one turn every 180 seconds; set `--fuda-card-spin-duration` to a positive CSS duration such as `30s`. `card-spin-direction="reverse"` reverses the rotation, `card-spin-paused` pauses at the current angle, and removing `card-spin` stops and resets it. These attributes are independent of the artwork `motion` and `playing` attributes and the card's `flipped` state. Reduced-motion preferences disable the rotation and the flip transition.
 
@@ -251,7 +290,7 @@ To drive the turn from your own controls instead of the built-in animation, add 
 </fuda-card>
 ```
 
-## Moving artwork
+## Moving artwork / 画像を動かす
 
 Set `motion="pan"` on a card containing a slotted `<img>` to enable the Animate button on a tall image. The button is a small play or pause mark in the corner of the art; its hit target is 48 px square, its accessible name is "Animate the picture" and `aria-pressed` says whether the art is moving. By default the card starts on a still, cropped view; add the boolean `playing` attribute to start with motion. A host can add or remove `playing` to control the state. Set `--fuda-focus-x` and `--fuda-focus-y` (for example `50%` and `20%`) to choose the focal point. `pan-direction="up"` starts at the bottom; the default is down. The image travels back and forth by default; set `pan-loop="restart"` to repeat in one direction. `--fuda-pan-duration` (for example, `16s`) sets each pass. If the image is not taller than the window after filling its width, there may be no vertical distance to pan.
 
@@ -273,11 +312,11 @@ Set `motion="pan"` on a card containing a slotted `<img>` to enable the Animate 
 
 All of it is in [Motion and rotation](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/motion-and-spin.md).
 
-## Live 3D in a card
+## Live 3D in a card / カード内のライブ3D
 
 A card can hold a live 3D item that turns while it has focus. One `createLiveCards({ load: () => import('three') })` instance gives the page a shared WebGL context. With a still image supplied for each card, the 3D code waits for the first focus. Use `live.add(card, item, { still })` for a single card or assign `collection.live` for a collection. The guide has a complete scene and both integrations. [Live 3D guide](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/live-3d.md) · [Rocket demo](https://johnmorrisdotca.github.io/fuda-cards/demo/live-3d.html)
 
-## The collection viewer
+## The collection viewer / コレクションビューアー
 
 Import `@johnmorrisdotca/fuda-cards/collection-element` to register the element. Set its `cards` property to an array or an object with a `cards` array. Each record needs a `name` and `image`. Optional fields include `backImage`, `metadata` and `kind`. Use `kind: 'object'` for a picture of a console or trophy that should stay face up. Ids must be unique, and the element uses the zero-based position when an id is omitted.
 
@@ -302,7 +341,7 @@ console.log(parseCollection([{ name: 'Alpha', image: '/a.jpg' }]).map((card) => 
 
 Collections, kinds and metadata are in [Collections](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/collections.md); the planned input features are in [docs/collection-input.md](docs/collection-input.md).
 
-## Displays
+## Displays / 表示の種類
 
 Set `view` to `deck`, `rolodex`, `binder`, `case`, `random`, `story`, `wall`, `spotlight`, `atlas` or `fan` (`jukebox` and `tower`, dropped in 0.8.0, still open the deck). Set `page-size` for the binder and case (1–100 cards) and `columns` (1–10) for their grid; small screens use at most two columns. In random view, filter card names to limit the draw; the draw button is disabled when no cards match.
 
@@ -326,7 +365,7 @@ Set `view` to `deck`, `rolodex`, `binder`, `case`, `random`, `story`, `wall`, `s
 </picture>
 <br><em>The Sliding Gallery Wall.</em>
 
-## Binder pages
+## Binder pages / バインダーのページ
 
 `view="binder"` is a binder open on two facing sheets, as one is kept: each sheet is a page of clear plastic pockets (nine, three by three) with a slight sheen, one card sitting inside each pocket, on a clear or a black sheet, with a strip of punched holes down the edge that lies against the rings. Next and Previous turn the page: a leaf swings about the spine, bends as it goes and shows the pockets on its back, forwards and backwards. Options, each a row of buttons under the view and in the address: `binder="ring|zip"` (a ring binder, or a zip binder with its zipper and pull), `cover="green|black|teal|navy|red"` (a plain cover), `sheet="clear|black"` and `pockets="4|9|12"` (two by two, three by three, four across by three down). The older `page-size` and `columns` still work and set the pockets of a sheet. Clicking a card opens it.
 
@@ -344,11 +383,11 @@ Set `view` to `deck`, `rolodex`, `binder`, `case`, `random`, `story`, `wall`, `s
 </picture>
 <br><em>The binder, with the choices under it.</em>
 
-## Zoom, Fit and move
+## Zoom, Fit and move / ズーム、全体表示、移動
 
 Under each view sit the `@johnmorrisdotca/kazoku-ui` view controls: **−**, the zoom as a number (the one number on the bar, always the true one; a press goes back to Fit), **+** and **Fit**; **More** adds four arrows to move the view. Ctrl or Command with the wheel (or a trackpad pinch) and a two-finger pinch zoom about the pointer; zoomed in, a drag or the wheel moves the view, even when the drag starts on a card; the keys `+`, `−` and `0` work with the view focused. **Fit** shows every card the view draws. The wall, story and atlas open at half size or larger so a card can be read, and the others open at Fit. A tap or click on a card still opens it, and zooming, moving or paging never resets the other. Add the boolean `address` attribute to keep the zoom, the display, the fan, the landing, Animate and Speed in the page address (`?view=fan&fan=open&land=face-down&zoom=2`); a link to it opens the same view. Set `--fuda-stage-height` on the element to change the height of the view (default: the window height less 440 px, between 300 and 620 px) so the controls stay on screen.
 
-## Frameworks
+## Frameworks / フレームワーク
 
 Set `cards` as a property in every framework, import the registration module only in the browser, and give your compiler the tag. React:
 
@@ -365,7 +404,7 @@ export function Cards({ cards }) {
 
 The framework guide covers Vue's `:cards.prop`, Svelte and Angular's `CUSTOM_ELEMENTS_SCHEMA`. The TypeScript guide covers server rendering. [Frameworks](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/frameworks.md) · [TypeScript and Node](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/typescript-and-node.md)
 
-## Demos
+## Demos / デモ
 
 [Open the Fuda Cards demos](https://johnmorrisdotca.github.io/fuda-cards/). The Card Studio, the collection views, the Pokémon binder, the vintage cards and the live 3D page are built together for GitHub Pages. Run `pnpm site` to build the static site in `site/`; serve that directory to review it. The Pages workflow runs the checks and deploys the site on pushes to `main`.
 
@@ -383,7 +422,7 @@ The framework guide covers Vue's `:cards.prop`, Svelte and Angular's `CUSTOM_ELE
 </picture>
 <br><em>The vintage cards demo.</em>
 
-## Theming
+## Theming / テーマ
 
 A collection follows the reader's light or dark setting; `theme="light"` or `theme="dark"` chooses for them. The card is sized by its width and styled through custom properties (`--fuda-edge`, `--fuda-perspective`, `--fuda-pan-duration`, `--fuda-card-spin-duration`, `--fuda-yaw`, `--fuda-tilt`, `--fuda-focus-x`, `--fuda-focus-y`) and a collection's view height by `--fuda-stage-height`. The frame's look is `variant` and `finish`.
 
@@ -395,11 +434,11 @@ A collection follows the reader's light or dark setting; `theme="light"` or `the
 
 The list, with the default of each, is in [Accessibility and theming](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/accessibility-and-theming.md).
 
-## Accessibility
+## Accessibility / アクセシビリティ
 
 The display choices are a radio group with arrow keys; a card in a display is a button named "Inspect" and its name, opened with Enter or Space; every control is at least 48 px; the zoom keys are `+`, `-` and `0`; and with reduced motion the rotation, flip transition, pan, autoplay and live 3D are off while every move still ends in the same place. You supply the `alt` of your pictures. Tested in headless Chromium at a desk and a phone size; see the limits below.
 
-## Limits
+## Limits / 制限
 
 - **Early prototype.** Classic, sport and cosmic are exploratory CSS designs, not historically researched recreations or photorealistic materials. The case and rotating displays use CSS perspective rather than fully modelled 3D devices; the atlas is a zoomable, movable plane rather than an unbounded or virtualised canvas.
 - **Tested in headless Chromium only,** drawing in software, at a desk and a phone size. A real phone, Safari and Firefox are not tested, and nothing measures a real GPU.
@@ -407,7 +446,7 @@ The display choices are a radio group with arrow keys; a card in a display is a 
 - **Images are yours.** Fuda hosts none; a missing image or failed request is reported in the demo's page.
 - Scanned-card import, collection-wide filters, editing, large-collection virtualisation and assistive-technology testing are on the roadmap. [Feature roadmap](docs/feature-roadmap.md)
 
-## Browser and runtime support
+## Browser and runtime support / 対応ブラウザーと実行環境
 
 Current Chromium-based browsers are what is tested. The elements use custom elements, shadow DOM, CSS 3D transforms, container queries (`cqw`) and `:where`, which every current browser supports; Firefox and Safari are expected to work and are not tested. Node 22 or later is needed only to build and test, never to use the package. WebGL is needed only for live 3D, and the cards stay pictures without it. To load the elements only where custom elements exist:
 
@@ -417,7 +456,7 @@ if ('customElements' in window) {
 }
 ```
 
-## Languages
+## Languages / 言語
 
 The elements' own words (button names, labels) are English today. The documentation is in English and Japanese: every guide in [docs/guides](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides) has a Japanese twin in [docs/guides/ja](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/ja). Text on a card (title, subtitle, description) is whatever you give it in any language, and the page's language does not change it.
 
@@ -426,15 +465,15 @@ The elements' own words (button names, labels) are English today. The documentat
 <fuda-card title="エクスプローラー・ワン" category="ロケット" subtitle="新しい探査機" description="高さ124.4 m、直径9 m。"></fuda-card>
 ```
 
-## Roadmap
+## Roadmap / ロードマップ
 
 Open work includes API and scanned-card importers, collection filters, live Hako devices, researched period designs, configurable case geometry, large-collection virtualisation and testing in more browsers and on real phones. The live 3D demo already shows Uchusen Rockets in framed cards and in a binder. [Feature roadmap](docs/feature-roadmap.md)
 
-## Architecture
+## Architecture / アーキテクチャ
 
 `element.js` is the card and loads the wear and pile code when a card asks for them; `collection-element.js` draws the ten displays; `live-3d.js` is the focus policy for one WebGL context. A page pays only for what it uses. The files and their sizes are in the [architecture guide](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/architecture.md).
 
-## Documentation
+## Documentation / ドキュメント
 
 | Guide | What it covers |
 |---|---|
@@ -458,7 +497,7 @@ Open work includes API and scanned-card importers, collection filters, live Hako
 
 Every guide has a Japanese twin (日本語) in [docs/guides/ja](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/guides/ja). The reference for every export is [docs/API.md](https://github.com/johnmorrisdotca/fuda-cards/blob/main/docs/API.md), written from the built declarations. Design notes: [feature roadmap](docs/feature-roadmap.md) · [work log](docs/work-log.md).
 
-## Development
+## Development / 開発
 
 Use Node 24 and pnpm 10.34.10 for development. Run `pnpm install`, `pnpm check`, then `pnpm dev` and open http://localhost:8050. `pnpm build` emits JavaScript and TypeScript declarations to `dist/`.
 
@@ -478,15 +517,15 @@ pnpm screenshots:readme  # retake docs/images, the thumbnail, dark thumbnail and
 
 The demo tests use port 8051 and the element tests use 8054. Set `FUDA_DEMO_PORT` or `FUDA_E2E_PORT` to use another free port in 8050–8074. CI compares the Studio, Builder and collection screenshots in its pinned Linux x64 Playwright image. On that image, run `pnpm test:demo --project=chromium-desk --update-snapshots` to update the baselines.
 
-## Contributing
+## Contributing / 開発への参加
 
 Read [AGENTS.md](AGENTS.md) for how work is done here: a board ticket for each change, a worktree, Conventional Commits, and the checks above before every push. Browsers in the tests are started only through `launch()` in `test/e2e/support.mjs`, headless and in software. Documentation changes go with the code that makes them true: a changed attribute changes its guide, its Japanese twin and the changelog in the same change.
 
-## Changes
+## Changes / 変更履歴
 
 Every release, dated, is in [CHANGELOG.md](CHANGELOG.md).
 
-## The family
+## The family / パッケージファミリー
 
 <!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
 Fuda Cards is one of forty-three packages, each made for the same site, each at
@@ -569,6 +608,6 @@ Fuda Cards is one of forty-three packages, each made for the same site, each at
 **This package is Fuda Cards.** The demos of all forty-three share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Licence
+## Licence / ライセンス
 
 MIT, Copyright (c) 2026 John Morris: see [LICENSE](LICENSE). The pictures the demos show belong to their owners and are credited in [NOTICE.md](NOTICE.md): the Starship still is CC BY 4.0 (Clarence365's model, see [assets/README.md](assets/README.md)), the hockey and baseball pictures are public domain from Wikimedia Commons and The Met, and the Pokémon card images come from TCGdex when the demo opens and are not licensed by this project.
