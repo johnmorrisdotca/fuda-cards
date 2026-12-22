@@ -1,6 +1,6 @@
 # Card pictures for the demos: what exists, and what may be shown
 
-The owner (2026-11-02): "are there not any hockey card APIs with images? we should try to find something besides pokemon. baseball perhaps? or both?" Read on 2026-11-02. Rule: use only what a source's terms allow; never ESPN or Sports Reference; no fake cards of real players; no league, team or maker marks in the package; nothing that needs a key or money.
+The demos include hockey and baseball cards alongside Pokémon. The sources were checked on 2026-11-02. Use only images and data permitted by the source's terms. Exclude ESPN and Sports Reference, fake cards of real players, and league, team or maker marks in the package. Use sources that are free and require no key.
 
 ## Result
 
