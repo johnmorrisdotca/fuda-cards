@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@johnmorrisdotca/kazoku-ui':
-        specifier: ^1.4.0
-        version: 1.4.0(esbuild@0.28.2)(marked@18.1.3)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3)
+        specifier: ^1.9.0
+        version: 1.9.0(esbuild@0.28.2)(marked@18.1.3)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3)
     devDependencies:
       '@angular/common':
         specifier: ^22.2.4
@@ -31,8 +31,8 @@ importers:
         specifier: 2.6.10
         version: 2.6.10
       '@johnmorrisdotca/uchusen-rockets':
-        specifier: 0.2.2
-        version: 0.2.2(react@19.3.1)(three@0.186.1)
+        specifier: 0.43.0
+        version: 0.43.0(react@19.3.1)(three@0.186.1)
       '@playwright/test':
         specifier: 1.64.0
         version: 1.64.0
@@ -399,8 +399,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@johnmorrisdotca/kazoku-ui@1.4.0':
-    resolution: {integrity: sha512-9CYszmT7ZZG8YLftbqF6JMLlxBcO3CfbsBIeJedWGTwxVR8exl4WbA1R4vLKgcqBTZLR8NxoRD9QCca6ydlNcA==}
+  '@johnmorrisdotca/kazoku-ui@1.9.0':
+    resolution: {integrity: sha512-Q8Ee066wvrc521uUKaQZO2li/I1c2Ql0kr2t3NvzL++9F26bqrHuojvlgBlGNGFiInHy6thgyW9WRzAlUL+qNA==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -421,13 +421,16 @@ packages:
       typescript:
         optional: true
 
-  '@johnmorrisdotca/uchusen-rockets@0.2.2':
-    resolution: {integrity: sha512-H8yq80wJu48IXJI2ETRFN2Nkbom8/fotJGN6WXX4wbfGEa5JItalRj6R3lxFZ9jw9dCp7V1WW9hVxv3DjH2OpA==}
+  '@johnmorrisdotca/uchusen-rockets@0.43.0':
+    resolution: {integrity: sha512-wuJcgSOeeKe+RKG36Rp+VmYiEbwYpa5OyiQaK2TUwBapf5vmapoKW/TM6SwfF9rnUi+eUcOY5zGwo0WIrp4q1Q==}
     engines: {node: '>=22'}
     peerDependencies:
+      '@johnmorrisdotca/hata': '>=1.8.0 <2'
       react: '>=18'
       three: '>=0.170.0'
     peerDependenciesMeta:
+      '@johnmorrisdotca/hata':
+        optional: true
       react:
         optional: true
       three:
@@ -1602,7 +1605,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@johnmorrisdotca/kazoku-ui@1.4.0(esbuild@0.28.2)(marked@18.1.3)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3)':
+  '@johnmorrisdotca/kazoku-ui@1.9.0(esbuild@0.28.2)(marked@18.1.3)(pagefind@1.6.0)(three@0.186.1)(typescript@5.9.3)':
     optionalDependencies:
       esbuild: 0.28.2
       marked: 18.1.3
@@ -1610,7 +1613,7 @@ snapshots:
       three: 0.186.1
       typescript: 5.9.3
 
-  '@johnmorrisdotca/uchusen-rockets@0.2.2(react@19.3.1)(three@0.186.1)':
+  '@johnmorrisdotca/uchusen-rockets@0.43.0(react@19.3.1)(three@0.186.1)':
     optionalDependencies:
       react: 19.3.1
       three: 0.186.1
