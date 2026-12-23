@@ -1,6 +1,7 @@
 import { strict as assert } from "node:assert";
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { SOFTWARE_GL_ARGS } from "@johnmorrisdotca/kazoku-ui/testing";
 import { test } from "vitest";
 
 const root = resolve(import.meta.dirname, "..");
@@ -34,8 +35,8 @@ test("a browser is started only through the software launch in test/e2e/support.
 test("the launch is headless, draws in software, checks it and has a time limit", () => {
   const support = read("test/e2e/support.mjs");
   for (const arg of ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"])
-    assert.ok(support.includes(arg), `support.mjs has no ${arg}`);
-  assert.match(support, /chromium\.launch\(\{\s*headless: true,[^}]*args: SOFTWARE_GL_ARGS/);
+    assert.ok(SOFTWARE_GL_ARGS.includes(arg), `the shared list has no ${arg}`);
+  assert.match(support, /chromium\.launch\(\{\s*headless: true,[^}]*args: \[\.\.\.SOFTWARE_GL_ARGS\]/);
   assert.match(support, /swiftshader\/i\.test\(renderer\)/);
   assert.match(support, /if \(!process\.env\.CI\) webkit = undefined/);
   assert.match(support, /BROWSER_LIFE_MS/);
