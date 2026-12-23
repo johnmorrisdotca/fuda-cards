@@ -142,7 +142,7 @@
     "@angular/platform-browser": "^22.2.4",
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.10",
-    "@johnmorrisdotca/uchusen-rockets": "0.43.0",
+    "@johnmorrisdotca/uchusen-rockets": "0.44.0",
     "@playwright/test": "1.64.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@types/node": "^24.19.2",
