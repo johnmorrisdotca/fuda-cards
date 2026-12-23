@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
 import { extname, resolve } from "node:path";
+import { SOFTWARE_GL_ARGS } from "@johnmorrisdotca/kazoku-ui/testing";
 import { MADE_FILES, PAGE_ADDRESSES, renderPage } from "../../scripts/pages.mjs";
 
 export const root = resolve(import.meta.dirname, "../..");
@@ -25,12 +26,7 @@ try {
 
 // A test run on a Mac's own GPU once panicked its graphics driver (2026-11-02). Every browser of these tests is headless and draws in software, and a test
 // starts one only through launch() below. test/e2e-safety.test.mjs fails when a file does otherwise. WebKit has no software switch, so it runs only on CI.
-export const SOFTWARE_GL_ARGS = [
-  "--use-gl=angle",
-  "--use-angle=swiftshader",
-  "--enable-unsafe-swiftshader",
-  "--ignore-gpu-blocklist",
-];
+
 /** No browser outlives this; a test that needs longer is too long. */
 export const BROWSER_LIFE_MS = Number(process.env.FUDA_BROWSER_LIFE_MS) || 5 * 60_000;
 if (!process.env.CI) webkit = undefined;
@@ -88,7 +84,7 @@ export async function launch() {
   const browser = await chromium.launch({
     headless: true,
     executablePath: process.env.PLAYWRIGHT_CHROMIUM,
-    args: SOFTWARE_GL_ARGS,
+    args: [...SOFTWARE_GL_ARGS],
   });
   hardStop(browser, "Chromium");
   const renderer = await glRenderer(browser);
