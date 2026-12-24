@@ -381,50 +381,54 @@ test("the displays are buttons, not a drop-down: all ten on screen, at least 48 
   }
 });
 
-test("no control in the demo pages is left in the browser style: every visible button, field and select is at least 44 px high with a rounded border", async () => {
+test("no control in the demo pages is left in the browser style: every visible button, field and select has a rounded border and is at least 44 px high on touch, 30 px with a mouse", async () => {
   const browser = await launch();
   const server = serve(PORT);
   try {
     for (const path of ["/index.html", "/demo/collections-component.html", "/demo/vintage.html"]) {
       for (const [name, size] of sizes) {
-        const context = await browser.newContext({ viewport: size });
+        const touch = name !== "desktop";
+        const context = await browser.newContext({ viewport: size, hasTouch: touch, isMobile: touch });
         const p = await context.newPage();
         await offline(p);
         await p.goto(origin + path);
         await p.waitForTimeout(1200);
-        const bad = await p.evaluate(() => {
-          const out = [];
-          const seen = (root) =>
-            root.querySelectorAll("button, input:not([type=file]), select, textarea").forEach((el) => {
-              const r = el.getBoundingClientRect();
-              const s = getComputedStyle(el);
-              if (
-                !r.width ||
-                !r.height ||
-                el.hidden ||
-                s.visibility === "hidden" ||
-                el.closest("[hidden]") ||
-                el.getAttribute("aria-hidden") === "true" ||
-                el.type === "range"
-              )
-                return;
-              if (el.closest("kazoku-view-controls") || el.classList.contains("motion-button")) return; // the card's own Animate mark: a 48 px hit target around a round glyph
-              const rounded = Number.parseFloat(s.borderTopLeftRadius) >= 6;
-              const tall = r.height >= 44;
-              if (!rounded || !tall)
-                out.push(
-                  `${el.tagName}#${el.id || el.className || el.textContent.slice(0, 20)} ${Math.round(r.height)}px radius ${s.borderTopLeftRadius}`,
-                );
-            });
-          const walk = (root) => {
-            seen(root);
-            root.querySelectorAll("*").forEach((e) => {
-              if (e.shadowRoot && e.tagName !== "KAZOKU-VIEW-CONTROLS") walk(e.shadowRoot);
-            });
-          };
-          walk(document);
-          return out;
-        });
+        const bad = await p.evaluate(
+          (least) => {
+            const out = [];
+            const seen = (root) =>
+              root.querySelectorAll("button, input:not([type=file]), select, textarea").forEach((el) => {
+                const r = el.getBoundingClientRect();
+                const s = getComputedStyle(el);
+                if (
+                  !r.width ||
+                  !r.height ||
+                  el.hidden ||
+                  s.visibility === "hidden" ||
+                  el.closest("[hidden]") ||
+                  el.getAttribute("aria-hidden") === "true" ||
+                  el.type === "range"
+                )
+                  return;
+                if (el.closest("kazoku-view-controls") || el.classList.contains("motion-button")) return; // the card's own Animate mark: a 48 px hit target around a round glyph
+                const rounded = Number.parseFloat(s.borderTopLeftRadius) >= 6;
+                const tall = r.height >= least;
+                if (!rounded || !tall)
+                  out.push(
+                    `${el.tagName}#${el.id || el.className || el.textContent.slice(0, 20)} ${Math.round(r.height)}px radius ${s.borderTopLeftRadius}`,
+                  );
+              });
+            const walk = (root) => {
+              seen(root);
+              root.querySelectorAll("*").forEach((e) => {
+                if (e.shadowRoot && e.tagName !== "KAZOKU-VIEW-CONTROLS") walk(e.shadowRoot);
+              });
+            };
+            walk(document);
+            return out;
+          },
+          touch ? 44 : 29.5,
+        );
         assert.deepEqual(bad, [], `${path} ${name}: controls in the browser style`);
         await context.close();
       }

@@ -201,3 +201,20 @@ kazoku-menu:where(:not(:defined)) {
   display: block;
   margin-top: 24px;
 }
+/* The words get the room of the longer language, so the header is the same height in English and Japanese. */
+@media (min-width: 700px) {
+  header .intro {
+    min-height: 7rem;
+  }
+}
+@media (max-width: 399px) {
+  header .intro {
+    min-height: 8.25rem;
+  }
+}
+@media (min-width: 1040px) and (max-width: 1139px) {
+  header nav {
+    min-height: 4.75rem;
+    align-content: center;
+  }
+}

@@ -40,6 +40,7 @@ const links = (here) =>
     { href: "demo/vintage.html", say: "toVintage" },
     { href: "demo/live-3d.html", say: "toLive" },
     { href: "docs/index.html", say: "pageDocs" },
+    { href: "api.html", say: "pageApi" },
   ].filter((link) => link.say !== here);
 
 const rocket = {

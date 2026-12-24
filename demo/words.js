@@ -59,7 +59,7 @@ export const WORDS = {
     toVintage: "ヴィンテージカード",
     toLive: "ライブ3D",
     pageDocs: "ドキュメント",
-    pageApi: "APIリファレンス",
+    pageApi: "API",
     stageLabel: "カード",
     groupsLabel: "設定の種類",
     notSet: "指定なし",
