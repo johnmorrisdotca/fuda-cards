@@ -13,7 +13,7 @@
 .studio-stage {
   position: relative;
   overflow: hidden;
-  height: clamp(300px, calc(52svh - 48px), 512px);
+  height: clamp(260px, calc(100svh - 520px), 480px);
   border-radius: 12px;
   background: radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.18) 70%);
 }
@@ -91,86 +91,13 @@
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
-.fam-tabs {
-  flex-wrap: wrap;
+.studio-pages {
+  margin-top: 18px;
 }
-.fam-tabs button {
-  min-width: 5rem;
-  border-radius: 8px;
-}
-/* The Menu has no size until it is defined, and the nav's words arrive after the page. Reserve both so the studio does not jump when they appear. The pill widths are the Japanese ones, the wider of the two languages. */
-header nav {
-  min-height: 3rem;
-}
-header nav a[data-say="toStudio"] {
-  min-width: 131px;
-}
-header nav a[data-say="toBuilder"] {
-  min-width: 87px;
-}
-header nav a[data-say="toCollections"] {
-  min-width: 160px;
-}
-header nav a[data-say="toBinder"] {
-  min-width: 173px;
-}
-header nav a[data-say="toVintage"] {
-  min-width: 159px;
-}
-header nav a[data-say="toLive"] {
-  min-width: 93px;
-}
-header nav a[data-say="pageDocs"] {
-  min-width: 116px;
-}
-kazoku-menu:where(:not(:defined)) {
-  display: inline-block;
-  overflow: hidden;
-  width: 89px;
-  height: 48px;
-  vertical-align: middle;
-}
-@media (max-width: 700px) {
-  /* The page frame's header takes a line of its own here, so the line about the name leaves to keep the zoom number on the first screen. */
-  header .intro {
-    min-height: 110px;
-  }
-  header .intro .name {
-    display: none;
-  }
-  header nav {
-    min-height: 156px;
-  }
-  /* The wider Japanese pills add a row here, and the zoom number leaves the first screen. The phone reserves the English pills. */
-  header nav a[data-say="toStudio"] {
-    min-width: 114px;
-  }
-  header nav a[data-say="toBuilder"] {
-    min-width: 79px;
-  }
-  header nav a[data-say="toCollections"] {
-    min-width: 143px;
-  }
-  header nav a[data-say="toBinder"] {
-    min-width: 142px;
-  }
-  header nav a[data-say="toVintage"] {
-    min-width: 126px;
-  }
-  header nav a[data-say="toLive"] {
-    min-width: 81px;
-  }
-  header nav a[data-say="pageDocs"] {
-    min-width: 65px;
-  }
-}
+
 @media (max-width: 860px) {
   .studio {
     grid-template-columns: minmax(0, 1fr);
-  }
-  /* The bar sits under the stage, and its zoom number has to be on the first screen of a phone. */
-  header {
-    margin-bottom: 0;
   }
   .studio-felt {
     padding: 0 12px;
@@ -181,7 +108,7 @@ kazoku-menu:where(:not(:defined)) {
     min-height: 220px;
   }
   .studio-stage {
-    height: 230px;
+    height: clamp(230px, 36svh, 380px);
   }
 }
 .builder-stage {
@@ -201,20 +128,15 @@ kazoku-menu:where(:not(:defined)) {
   display: block;
   margin-top: 24px;
 }
-/* The words get the room of the longer language, so the header is the same height in English and Japanese. */
-@media (min-width: 700px) {
-  header .intro {
-    min-height: 7rem;
+/* Seven groups of settings do not fit a phone in Japanese: their names stay on one line and the row scrolls. */
+@media (max-width: 699px) {
+  #controls .fam-tabs {
+    display: flex;
+    overflow-x: auto;
   }
-}
-@media (max-width: 399px) {
-  header .intro {
-    min-height: 8.25rem;
-  }
-}
-@media (min-width: 1040px) and (max-width: 1139px) {
-  header nav {
-    min-height: 4.75rem;
-    align-content: center;
+  #controls .fam-tabs > * {
+    flex: 1 0 auto;
+    padding-inline: 10px;
+    white-space: nowrap;
   }
 }

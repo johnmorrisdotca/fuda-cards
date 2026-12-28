@@ -93,6 +93,12 @@ binder.live = { cards: live, item: (card) => items.get(files.get(card.id)) };
 const stats = document.querySelector("#stats");
 const showStats = () => {
   const s = live.stats;
+  if (document.documentElement.lang === "ja") {
+    stats.textContent = s
+      ? `WebGLコンテキスト ${s.contexts}、描画 ${s.draws}回、キャンバス ${(s.canvas.pixels / 1e6).toFixed(2)} MP、静止画 ${s.stills.count}枚${live.focused ? "、1枚が3D表示" : "、すべて静止画"}`
+      : "まだ3Dコードを読み込んでいません。すべてのカードが静止画です。";
+    return;
+  }
   stats.textContent = s
     ? `WebGL contexts ${s.contexts}, draws ${s.draws}, canvas ${(s.canvas.pixels / 1e6).toFixed(2)} MP, stills ${s.stills.count}${live.focused ? ", one card live" : ", all pictures"}`
     : "No 3D code loaded yet: every card is a picture.";

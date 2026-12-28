@@ -9,11 +9,11 @@
 <!--frame:head-->
 <style>
 main{max-width:1100px;margin:auto;padding:1rem}
-h1{font-size:1.4rem;margin:.2rem 0}
+h2{font-size:1.4rem;margin:.2rem 0}
 .top{margin:.3rem 0 .8rem;color:var(--fc-muted)}
 .top a{display:inline-flex;align-items:center;min-height:48px}
 fuda-collection{--fuda-stage-height:clamp(140px,calc(100svh - 730px),620px)}
-@media(min-width:700px){fuda-collection{--fuda-stage-height:clamp(260px,calc(100svh - 520px),620px)}}
+@media(min-width:700px){fuda-collection{--fuda-stage-height:clamp(260px,calc(100svh - 600px),620px)}}
 @media(max-width:699px){fuda-collection:where(:not(:defined)){min-height:calc(var(--fuda-stage-height) + 780px)}}
 @media(max-width:600px){.long{display:none}.top{margin:.1rem 0 .4rem}}
 .tools{display:grid;gap:1rem;margin-top:1.2rem}
@@ -25,14 +25,14 @@ fuda-collection{--fuda-stage-height:clamp(140px,calc(100svh - 730px),620px)}
 <main>
 <!--frame:header-->
 
-<h1>Fuda vintage cards</h1>
-<p class="top"><a href="../index.html">← Card studio</a><span class="long"> · Real cards from 1909 to 1911, pictures that are in the public domain. Browse them in any display: flip them off the deck, fan them out.</span></p>
+<h2><span data-text-en="Fuda vintage cards" data-text-ja="札の昔のカード">Fuda vintage cards</span></h2>
+<p class="top"><a href="../index.html"><span data-text-en="← Card studio" data-text-ja="← カードスタジオ">← Card studio</span></a><span class="long"><span data-text-en=" · Real cards from 1909 to 1911, pictures that are in the public domain. Browse them in any display: flip them off the deck, fan them out." data-text-ja="・1909〜1911年の実物のカードで、画像はパブリックドメインです。表示方法を選び、山からめくったり扇形に広げたりできます。"> · Real cards from 1909 to 1911, pictures that are in the public domain. Browse them in any display: flip them off the deck, fan them out.</span></span></p>
 <fuda-collection address></fuda-collection>
 <section class="tools" aria-label="Collection">
-  <label class="demo-field">Collection<select id="which" aria-label="Collection"><option value="hockey">Hockey, 1910 to 1911 (36 cards)</option><option value="baseball">Baseball, 1909 to 1911 (24 cards)</option></select></label>
+  <label class="demo-field"><span data-text-en="Collection" data-text-ja="コレクション">Collection</span><select id="which" aria-label="Collection"><option value="hockey"><span data-text-en="Hockey, 1910 to 1911 (36 cards)" data-text-ja="ホッケー、1910〜1911年（36枚）">Hockey, 1910 to 1911 (36 cards)</span></option><option value="baseball"><span data-text-en="Baseball, 1909 to 1911 (24 cards)" data-text-ja="野球、1909〜1911年（24枚）">Baseball, 1909 to 1911 (24 cards)</span></option></select></label>
   <p id="about"></p>
   <p class="credits" id="credits"></p>
-  <p class="credits">The pictures are loaded from their public sources when this page opens; Fuda does not host or ship them. Each card was checked one at a time: Wikimedia Commons says "Public domain" on every hockey file used, and the Met marks every baseball object <code>isPublicDomain</code>. Neighbouring baseball cards the Met does not mark were left out. The cards show the clubs and makers of their day, as printed; the package carries none of them.</p>
+  <p class="credits"><span data-text-en="The pictures are loaded from their public sources when this page opens; Fuda does not host or ship them. Each card was checked one at a time: Wikimedia Commons says &quot;Public domain&quot; on every hockey file used, and the Met marks every baseball object " data-text-ja="このページを開くと公開元から画像を読み込みます。札では画像を配布していません。各カードを1枚ずつ調べ、ホッケーはウィキメディア・コモンズで「パブリックドメイン」、野球はメトロポリタン美術館で次の表示を確認しました。">The pictures are loaded from their public sources when this page opens; Fuda does not host or ship them. Each card was checked one at a time: Wikimedia Commons says "Public domain" on every hockey file used, and the Met marks every baseball object </span><code>isPublicDomain</code><span data-text-en=". Neighbouring baseball cards the Met does not mark were left out. The cards show the clubs and makers of their day, as printed; the package carries none of them." data-text-ja="。この表示がない野球カードは除きました。カードには当時のチームや製造元が印刷されています。パッケージには画像は含まれません。">. Neighbouring baseball cards the Met does not mark were left out. The cards show the clubs and makers of their day, as printed; the package carries none of them.</span></p>
 </section>
 
 <!--frame:credits-->
@@ -44,11 +44,12 @@ import {hockeyCards,hockeySource} from './vintage-hockey.js';
 import {baseballCards,baseballSource} from './vintage-baseball.js';
 import {setupPage,choiceFromSelect,keepInAddress} from './ui.js';
 setupPage();
+const tr=(en,ja)=>document.documentElement.lang==='ja'?ja:en;
 const viewer=document.querySelector('fuda-collection'),which=document.querySelector('#which');
-const sets={hockey:{cards:hockeyCards,source:hockeySource,about:'Hockey cards of 1910 to 1911 from Canadian tobacco companies. One has its back.'},baseball:{cards:baseballCards,source:baseballSource,about:'Baseball cards of the T206 White Border series, 1909 to 1911.'}};
-function show(){const set=sets[which.value];viewer.cards=set.cards;document.querySelector('#about').textContent=`${set.about} ${set.cards.length} cards.`;const c=document.querySelector('#credits');c.replaceChildren('Source: ');const a=document.createElement('a');a.href=set.source.url;a.textContent=set.source.title;c.append(a,`. Licence: ${set.source.licence}. Checked ${set.source.checked}.`)}
+const sets={hockey:{cards:hockeyCards,source:hockeySource,about:tr('Hockey cards of 1910 to 1911 from Canadian tobacco companies. One has its back.','カナダのたばこ会社が1910〜1911年に発行したホッケーカードです。1枚は裏面も見られます。')},baseball:{cards:baseballCards,source:baseballSource,about:tr('Baseball cards of the T206 White Border series, 1909 to 1911.','1909〜1911年の白い縁取りのT206シリーズの野球カードです。')}};
+function show(){const set=sets[which.value];viewer.cards=set.cards;document.querySelector('#about').textContent=tr(`${set.about} ${set.cards.length} cards.`,`${set.about}（${set.cards.length}枚）`);const c=document.querySelector('#credits');c.replaceChildren(tr('Source: ','出典：'));const a=document.createElement('a');a.href=set.source.url;a.textContent=set.source.title;c.append(a,tr(`. Licence: ${set.source.licence}. Checked ${set.source.checked}.`,`。ライセンス：${set.source.licence}。確認日：${set.source.checked}。`))}
 which.addEventListener('change',show);
-choiceFromSelect(which,{layout:'row',label:'Collection'});
+choiceFromSelect(which,{layout:'row',label:tr('Collection','コレクション')});
 keepInAddress(['which']);
 show();
 </script>

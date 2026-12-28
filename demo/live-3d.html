@@ -2,21 +2,21 @@
 <style>fuda-card:where(:not(:defined)){display:inline-block;width:300px;aspect-ratio:2.5/3.5;overflow:hidden;visibility:hidden}fuda-collection:where(:not(:defined)){display:block;min-height:calc(var(--fuda-stage-height,clamp(300px,calc(100svh - 440px),620px)) + 380px)}</style>
 <link rel="stylesheet" href="ui.css">
 <style>
-body{margin:0;background:#10151e;color:#eef1f6;font:1rem system-ui}main{max-width:1200px;margin:auto;padding:1rem}
-h1{margin:.2rem 0;font-size:1.5rem}p{max-width:62ch;color:#b8c0cc;margin:.3rem 0 .8rem}a{color:#9cc2ff}
+main{max-width:1200px;margin:auto;padding:1rem}
+h2{margin:.2rem 0;font-size:1.5rem}main>p{max-width:62ch;color:var(--muted);margin:.3rem 0 .8rem}
 .row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin:0 0 1rem}.row fuda-card{width:min(240px,44vw)}
-.stats{font:600 .85rem ui-monospace,monospace;color:#b8c0cc;margin:.3rem 0 .8rem;min-height:1.3em}
+.stats{font:600 .85rem ui-monospace,monospace;color:var(--muted);margin:.3rem 0 .8rem;min-height:1.3em}
 fuda-collection img{background:#1a2230}
 </style></head><body><main>
 <!--frame:header-->
 
-<p><a href="../index.html">← Card studio</a></p>
-<h1>Live 3D in cards</h1>
-<p id="intro">Fifty cards and one WebGL context. Rest the pointer on a card, tap it or move to it with the keyboard: it turns in 3D. Every other card is a picture and costs nothing. No 3D code loads until a card is first in focus.</p>
+<p><a href="../index.html"><span data-text-en="← Card studio" data-text-ja="← カードスタジオ">← Card studio</span></a></p>
+<h2><span data-text-en="Live 3D in cards" data-text-ja="カードの中のライブ3D">Live 3D in cards</span></h2>
+<p id="intro"><span data-text-en="Fifty cards and one WebGL context. Rest the pointer on a card, tap it or move to it with the keyboard: it turns in 3D. Every other card is a picture and costs nothing. No 3D code loads until a card is first in focus." data-text-ja="50枚のカードで1つのWebGLコンテキストを使います。ポインターを重ねるか、タップするか、キーボードで選ぶと、カードの模型が3Dで回転します。他のカードは静止画です。最初にカードを選ぶまで3Dのコードは読み込みません。">Fifty cards and one WebGL context. Rest the pointer on a card, tap it or move to it with the keyboard: it turns in 3D. Every other card is a picture and costs nothing. No 3D code loads until a card is first in focus.</span></p>
 <div class="row" id="framed"></div>
 <div class="stats" id="stats" aria-live="off"></div>
 <fuda-collection id="binder" view="binder" address></fuda-collection>
-<p><small>The rockets come from <a href="https://github.com/johnmorrisdotca/uchusen-rockets">uchusen-rockets</a> (its own MIT drawings and meshes).</small></p>
+<p><small><span data-text-en="The rockets come from " data-text-ja="ロケットの模型は">The rockets come from </span><a href="https://github.com/johnmorrisdotca/uchusen-rockets">uchusen-rockets</a><span data-text-en=" (its own MIT drawings and meshes)." data-text-ja="の図とメッシュを使っています。ライセンスはMITです。"> (its own MIT drawings and meshes).</span></small></p>
 
 <!--frame:credits-->
 </main>

@@ -11,8 +11,11 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
+  withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
-import { pageCreditsHtml, pageHeaderHtml, pageHeadHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { pageCreditsHtml, pageHeadHtml, pageTitle } from "@johnmorrisdotca/kazoku-ui/page-frame";
+
+import { WORDS } from "../demo/words.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const ID = "fuda-cards";
@@ -31,17 +34,27 @@ const IMPORT_MAP = JSON.stringify({
   },
 });
 
-const links = (here) =>
-  [
-    { href: "./", say: "toStudio" },
-    { href: "builder.html", say: "toBuilder" },
-    { href: "demo/collections-component.html", say: "toCollections" },
-    { href: "demo/tcgdex.html", say: "toBinder" },
-    { href: "demo/vintage.html", say: "toVintage" },
-    { href: "demo/live-3d.html", say: "toLive" },
-    { href: "docs/index.html", say: "pageDocs" },
-    { href: "api.html", say: "pageApi" },
-  ].filter((link) => link.say !== here);
+const demos = [
+  { href: "demo/collections-component.html", say: "toCollections" },
+  { href: "demo/collections.html", say: "toViews" },
+  { href: "demo/tcgdex.html", say: "toBinder" },
+  { href: "demo/vintage.html", say: "toVintage" },
+  { href: "demo/rolodex.html", say: "toRolodex" },
+  { href: "demo/live-3d.html", say: "toLive" },
+  { href: "builder.html", say: "toBuilder" },
+];
+const docs = "docs/index.html";
+const api = "api.html";
+
+function links(page) {
+  const prefix = page.here ? "" : "../";
+  const links = [
+    { href: "index.html", say: "toStudio" },
+    { href: docs, say: "pageDocs" },
+    { href: api, say: "pageApi" },
+  ];
+  return links.filter((link) => link.say !== page.here).map(({ href, say }) => ({ href: prefix + href, say }));
+}
 
 const rocket = {
   en: "The Starship picture is based on a CC BY 4.0 model.",
@@ -99,8 +112,9 @@ const PAGES = {
     description: "Browse and search Pokémon Base Set cards in a binder, using images and data supplied by TCGdex.",
     descriptionJa: "TCGdexの画像とデータを使い、ポケモンカード第1弾のカードをバインダーで見たり検索したりできます。",
     credits: {
-      en: [{ text: "TCGdex", href: "https://tcgdex.dev/" }, " supplies the card images and data."],
-      ja: ["カードの画像とデータは", { text: "TCGdex", href: "https://tcgdex.dev/" }, "が提供しています。"],
+      href: "https://tcgdex.dev/",
+      en: "TCGdex supplies the card images and data.",
+      ja: "カードの画像とデータはTCGdexが提供しています。",
     },
   },
   vintage: {
@@ -148,9 +162,7 @@ export const PAGE_ADDRESSES = Object.fromEntries(
   Object.entries(PAGES).map(([name, page]) => [`/${page.here ? "" : "demo/"}${name}.html`, name]),
 );
 
-/** The header's own height until its script defines it, so the page below does not move when it arrives. */
-const FRAME_HEADER_ROOM =
-  "<style>kazoku-page-header:where(:not(:defined)){display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;min-height:48px;overflow:hidden}kazoku-page-header:where(:not(:defined)) p{margin:0}kazoku-page-header:where(:not(:defined)) p:first-child{flex:1 1 20rem}@media (max-width:640px){kazoku-page-header:where(:not(:defined)){min-height:72px}kazoku-page-header:where(:not(:defined)) p:first-child{flex-basis:100%}}</style>";
+const escapeHtml = (text) => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
 
 export function renderPage(name, thumbnails = "") {
   const page = PAGES[name];
@@ -160,41 +172,80 @@ export function renderPage(name, thumbnails = "") {
     en: { name: "Fuda Cards", what: page.what, description: page.description },
     ja: { name: "Fuda Cards 札", what: page.ja, description: page.descriptionJa },
   };
-  const home = page.here ? "./" : "../index.html";
   const theme = page.dark ? ' theme="dark"' : "";
-  const frameLanguage = page.here
+  const credits = page.credits ?? rocket;
+  const header = page.embed
     ? ""
-    : `<script>
-      const frameLanguage = new URLSearchParams(location.search).get("lang");
-      if (frameLanguage === "ja" || frameLanguage === "en") {
-        for (const part of document.querySelectorAll("kazoku-page-header, kazoku-page-credits")) part.lang = frameLanguage;
-      }
-    </script>`;
+    : familyHeader({ id: ID, links: links(page) }).replace(
+        '<p data-say="pitch">',
+        `<p data-text-en="${escapeHtml(page.what)}" data-text-ja="${escapeHtml(page.ja)}">${escapeHtml(page.what)}</p><p data-say="pitch">`,
+      );
+  const footer = page.embed
+    ? ""
+    : familyFooter({
+        id: ID,
+        credits: credits.en,
+        creditsJa: credits.ja,
+        creditsHref: credits.href ?? NOTICE,
+      });
+  const words = {
+    en: { ...WORDS.en, pitch: page.description },
+    ja: { ...WORDS.ja, pitch: page.descriptionJa },
+  };
+  const frameLanguage =
+    page.here || page.embed
+      ? ""
+      : `<script>${FAMILY_SCRIPT}</script><script>familyLanguage({id:${JSON.stringify(ID)},words:${JSON.stringify(words)}})</script>`;
+  const head = (html) =>
+    html.replace(
+      "<title>",
+      `<title data-text-en="${escapeHtml(pageTitle(texts.en))}" data-text-ja="${escapeHtml(pageTitle(texts.ja, "ja"))}">`,
+    );
   const parts = {
-    "family:head": familyHead({ id: ID, title: pageTitle(texts.en), description: page.description }),
+    "family:head": head(familyHead({ id: ID, title: pageTitle(texts.en), description: page.description })),
     "family:icon": `<link rel="icon" href="${ICON}" />${thumbnails === "" ? "" : `\n    ${thumbnails}`}`,
     "family:importmap": `<script type="importmap">${IMPORT_MAP}</script>`,
-    "family:header": familyHeader({ id: ID, links: links(page.here) }),
+    "family:header": header,
+    "family:demos": demos
+      .map(({ href, say }) => `<a class="fam-chip" href="${href}" data-say="${say}"></a>`)
+      .join("\n"),
     "family:unreviewed": familyUnreviewed({ id: ID }),
-    "family:footer": familyFooter({ id: ID }),
+    "family:footer": footer,
     "family:script": `<script>${FAMILY_SCRIPT}</script>`,
-    "frame:head": pageHeadHtml(texts),
-    "frame:header":
-      FRAME_HEADER_ROOM +
-      pageHeaderHtml(texts, { home, meta: true }).replace("<kazoku-page-header", `<kazoku-page-header${theme}`),
-    "frame:credits": pageCreditsHtml(page.credits, { href: NOTICE, embed: page.embed }).replace(
-      "<kazoku-page-credits",
-      `<kazoku-page-credits${theme}`,
-    ),
+    "frame:head": page.embed
+      ? pageHeadHtml(texts)
+      : `${head(pageHeadHtml(texts))}<link rel="stylesheet" href="../family.css">`,
+    "frame:header": header,
+    "frame:credits": page.embed
+      ? pageCreditsHtml(page.credits, { href: NOTICE, embed: true }).replace(
+          "<kazoku-page-credits",
+          `<kazoku-page-credits${theme}`,
+        )
+      : footer,
     "frame:script": `${frameLanguage}<script type="module" src="${page.here ? "./" : "../"}kazoku-parts.js"></script>`,
   };
-  return readFileSync(join(root, template), "utf8").replace(
+  const html = readFileSync(join(root, template), "utf8").replace(
     /<!--\s*((?:family|frame):[A-Za-z]+)\s*-->/g,
     (_match, key) => {
+      if (key === "family:tabs") return _match;
       if (!(key in parts)) throw new Error(`${template} asks for ${key}, which scripts/pages.mjs does not know`);
       return parts[key];
     },
   );
+  if (page.embed) return html;
+  const withDocs = html.replace(
+    "</body>",
+    `<script>
+    const setDocsLanguage = () => {
+      for (const link of document.querySelectorAll('header [data-say="pageDocs"]')) {
+        link.href = "${page.here ? "" : "../"}docs/" + (document.documentElement.lang === "ja" ? "ja/" : "") + "index.html";
+      }
+    };
+    setDocsLanguage();
+    new MutationObserver(setDocsLanguage).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    </script></body>`,
+  );
+  return name === "index" ? withFamilyTabs(withDocs, { id: ID, docs, api }) : withDocs;
 }
 
 /** The family's embed builder, which the template keeps as a function, written as a module a page can import (demo/family-embed-builder.js). */

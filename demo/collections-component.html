@@ -9,13 +9,13 @@
 <!--frame:head-->
 <style>
 main{max-width:1100px;margin:auto;padding:1rem}
-h1{font-size:1.4rem;margin:.2rem 0}
+h2{font-size:1.4rem;margin:.2rem 0}
 .top{margin:.2rem 0 .4rem;color:var(--fc-muted)}
 .top a{display:inline-flex;align-items:center;min-height:48px}
 fuda-collection{--fuda-stage-height:clamp(140px,calc(100svh - 730px),620px)}
 @media(max-width:699px){fuda-collection:where(:not(:defined)){min-height:calc(var(--fuda-stage-height) + 780px)}}
 @media(max-width:600px){.long{display:none}.top{margin:.1rem 0 .4rem}}
-@media(min-width:700px){fuda-collection{--fuda-stage-height:clamp(300px,calc(100svh - 520px),620px)}}
+@media(min-width:700px){fuda-collection{--fuda-stage-height:clamp(300px,calc(100svh - 600px),620px)}}
 .tools{display:grid;gap:1rem;margin-top:1.2rem}
 .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
 #demo-collection,#status{margin:0;color:var(--fc-muted)}
@@ -26,23 +26,23 @@ small{color:var(--fc-muted)}
 <main>
 <!--frame:header-->
 
-<h1>Fuda collection views</h1>
-<p class="top"><a href="../index.html">← Card studio</a><span class="long"> · Choose a display, browse, select a card to inspect it. Zoom, Fit and move work in every view; the piles turn in 3D, fan open and give up a card to a pile beside them; the binder turns its pages.</span></p>
+<h2><span data-text-en="Fuda collection views" data-text-ja="札のコレクション表示">Fuda collection views</span></h2>
+<p class="top"><a href="../index.html"><span data-text-en="← Card studio" data-text-ja="← カードスタジオ">← Card studio</span></a><span class="long"><span data-text-en=" · Choose a display, browse, select a card to inspect it. Zoom, Fit and move work in every view; the piles turn in 3D, fan open and give up a card to a pile beside them; the binder turns its pages." data-text-ja="・表示方法を選び、カードを選んで詳しく見られます。どの表示でも拡大、全体表示、移動ができます。カードの山は3Dで回したり、扇形に広げたり、隣の山に1枚移したりできます。バインダーではページをめくれます。"> · Choose a display, browse, select a card to inspect it. Zoom, Fit and move work in every view; the piles turn in 3D, fan open and give up a card to a pile beside them; the binder turns its pages.</span></span></p>
 <fuda-collection address></fuda-collection>
 <section class="tools" aria-label="Collection tools">
-  <label class="demo-field">Demo collector<select id="demo-user" aria-label="Demo user"></select></label>
+  <label class="demo-field fam-label"><span data-text-en="Demo collector" data-text-ja="デモのコレクター">Demo collector</span><select id="demo-user" aria-label="Demo user"></select></label>
   <p id="demo-collection"></p>
-  <label class="demo-field">Saved collection<select id="saved"><option value="">Choose a collection</option></select></label>
-  <div class="row">
-    <button class="btn" id="save" type="button">Save current collection</button>
-    <button class="btn" id="load" type="button">Load</button>
-    <button class="btn" id="delete" type="button">Delete</button>
-    <button class="btn" id="legacy" type="button">Import older saved collections</button>
-    <button class="btn" id="export" type="button">Export current collection</button>
-    <span class="btn file-btn">Load your collection (JSON)<input type="file" id="file" accept=".json,application/json" aria-label="Load your collection (JSON)"></span>
+  <label class="demo-field fam-label"><span data-text-en="Saved collection" data-text-ja="保存したコレクション">Saved collection</span><select class="fam-field" id="saved"><option value=""><span data-text-en="Choose a collection" data-text-ja="コレクションを選ぶ">Choose a collection</span></option></select></label>
+  <div class="row fam-actions">
+    <button class="fam-button" id="save" type="button"><span data-text-en="Save current collection" data-text-ja="今のコレクションを保存">Save current collection</span></button>
+    <button class="fam-button" id="load" type="button"><span data-text-en="Load" data-text-ja="読み込む">Load</span></button>
+    <button class="fam-button" id="delete" type="button"><span data-text-en="Delete" data-text-ja="削除">Delete</span></button>
+    <button class="fam-button" id="legacy" type="button"><span data-text-en="Import older saved collections" data-text-ja="以前のコレクションを取り込む">Import older saved collections</span></button>
+    <button class="fam-button" id="export" type="button"><span data-text-en="Export current collection" data-text-ja="今のコレクションを書き出す">Export current collection</span></button>
+    <span class="fam-button file-btn"><span data-text-en="Load your collection (JSON)" data-text-ja="コレクションを読み込む（JSON）">Load your collection (JSON)</span><input type="file" id="file" accept=".json,application/json" aria-label="Load your collection (JSON)"></span>
   </div>
   <p id="status" role="status"></p>
-  <small>Sample images come from TCGdex and Hako Devices. Pokémon card images belong to their owners; this demo is not affiliated with Pokémon or TCGdex. For cards whose pictures are free to use, see <a href="vintage.html">the vintage cards</a>.</small>
+  <small><span data-text-en="Sample images come from TCGdex and Hako Devices. Pokémon card images belong to their owners; this demo is not affiliated with Pokémon or TCGdex. For cards whose pictures are free to use, see " data-text-ja="見本の画像はTCGdexとHako Devicesのものです。ポケモンカードの画像の権利はそれぞれの権利者に帰属します。このデモはポケモンやTCGdexとは提携していません。自由に使える画像は、">Sample images come from TCGdex and Hako Devices. Pokémon card images belong to their owners; this demo is not affiliated with Pokémon or TCGdex. For cards whose pictures are free to use, see </span><a href="vintage.html"><span data-text-en="the vintage cards" data-text-ja="昔のカードのページでご覧ください">the vintage cards</span></a>.</small>
 </section>
 
 <!--frame:credits-->
@@ -54,21 +54,22 @@ import {demoUsers} from './users.js';
 import {listCollections,saveCollection,deleteCollection,importLegacy} from './storage.js';
 import {setupPage,choiceFromSelect} from './ui.js';
 setupPage();
+const tr=(en,ja)=>document.documentElement.lang==='ja'?ja:en;
 const viewer=document.querySelector('fuda-collection');
 const userSelect=document.querySelector('#demo-user');
-for (const user of demoUsers) userSelect.add(new Option(`${user.name}: ${user.collection} (${user.cards.length} cards)`,user.id));
+for (const user of demoUsers) userSelect.add(new Option(tr(`${user.name}: ${user.collection} (${user.cards.length} cards)`,`${user.name}：${user.collection}（${user.cards.length}枚）`),user.id));
 const status=document.querySelector('#status'),saved=document.querySelector('#saved');
-function selectUser(){const user=demoUsers.find(item=>item.id===userSelect.value);if(!user)return;viewer.cards=user.cards;document.querySelector('#demo-collection').textContent=`${user.name}’s collection: ${user.collection} · ${user.cards.length} cards`;status.textContent='Demo user selected.';updateSaved();}
+function selectUser(){const user=demoUsers.find(item=>item.id===userSelect.value);if(!user)return;viewer.cards=user.cards;document.querySelector('#demo-collection').textContent=tr(`${user.name}’s collection: ${user.collection} · ${user.cards.length} cards`,`${user.name}のコレクション：${user.collection}・${user.cards.length}枚`);status.textContent=tr('Demo user selected.','デモの利用者を選びました。');updateSaved();}
 userSelect.addEventListener('change',selectUser);
-function updateSaved(selected=''){try{const data=listCollections(localStorage,userSelect.value);saved.replaceChildren(new Option('Choose a collection',''));Object.keys(data).sort().forEach(name=>saved.add(new Option(name,name)));saved.value=selected}catch(error){saved.replaceChildren(new Option('Choose a collection',''));status.textContent=`Could not read collections: ${error.message}`}}
-choiceFromSelect(userSelect,{layout:'row',label:'Demo collector'});
+function updateSaved(selected=''){try{const data=listCollections(localStorage,userSelect.value);saved.replaceChildren(new Option(tr('Choose a collection','コレクションを選ぶ'),''));Object.keys(data).sort().forEach(name=>saved.add(new Option(name,name)));saved.value=selected}catch(error){saved.replaceChildren(new Option(tr('Choose a collection','コレクションを選ぶ'),''));status.textContent=tr(`Could not read collections: ${error.message}`,`コレクションを読み取れませんでした。 ${error.message}`)}}
+choiceFromSelect(userSelect,{layout:'row',label:tr('Demo collector','デモのコレクター')});
 selectUser();
-document.querySelector('#save').onclick=()=>{const name=prompt('Name this collection:');if(!name||!name.trim())return;try{const trimmed=name.trim();const all=listCollections(localStorage,userSelect.value);if(Object.hasOwn(all,trimmed)&&!confirm(`Replace “${trimmed}”?`))return;saveCollection(localStorage,userSelect.value,trimmed,viewer.cards);updateSaved(trimmed);status.textContent='Collection saved for this demo user in this browser.'}catch(error){status.textContent=`Could not save collection: ${error.message}`}};
-document.querySelector('#load').onclick=()=>{if(!saved.value){status.textContent='Choose a saved collection first.';return}try{viewer.cards=listCollections(localStorage,userSelect.value)[saved.value];document.querySelector('#demo-collection').textContent=`Saved collection: ${saved.value} · ${viewer.cards.length} cards`;status.textContent=`Loaded ${saved.value}.`}catch(error){status.textContent=`Could not load collection: ${error.message}`}};
-document.querySelector('#delete').onclick=()=>{const name=saved.value;if(!name){status.textContent='Choose a saved collection first.';return}if(!confirm(`Delete “${name}” from this demo user?`))return;try{deleteCollection(localStorage,userSelect.value,name);updateSaved();status.textContent=`Deleted ${name}.`}catch(error){status.textContent=`Could not delete collection: ${error.message}`}};
-document.querySelector('#legacy').onclick=()=>{try{const count=importLegacy(localStorage,userSelect.value);updateSaved();status.textContent=`Imported ${count} older collections. Existing names were kept.`}catch(error){status.textContent=`Could not import older collections: ${error.message}`}};
+document.querySelector('#save').onclick=()=>{const name=prompt(tr('Name this collection:','コレクションの名前を入力してください。'));if(!name||!name.trim())return;try{const trimmed=name.trim();const all=listCollections(localStorage,userSelect.value);if(Object.hasOwn(all,trimmed)&&!confirm(tr(`Replace “${trimmed}”?`,`「${trimmed}」を上書きしますか？`)))return;saveCollection(localStorage,userSelect.value,trimmed,viewer.cards);updateSaved(trimmed);status.textContent=tr('Collection saved for this demo user in this browser.','このデモの利用者のコレクションをブラウザーに保存しました。')}catch(error){status.textContent=tr(`Could not save collection: ${error.message}`,`コレクションを保存できませんでした。 ${error.message}`)}};
+document.querySelector('#load').onclick=()=>{if(!saved.value){status.textContent=tr('Choose a saved collection first.','先に保存したコレクションを選んでください。');return}try{viewer.cards=listCollections(localStorage,userSelect.value)[saved.value];document.querySelector('#demo-collection').textContent=tr(`Saved collection: ${saved.value} · ${viewer.cards.length} cards`,`保存したコレクション：${saved.value}・${viewer.cards.length}枚`);status.textContent=tr(`Loaded ${saved.value}.`,`「${saved.value}」を読み込みました。`)}catch(error){status.textContent=tr(`Could not load collection: ${error.message}`,`コレクションを読み込めませんでした。 ${error.message}`)}};
+document.querySelector('#delete').onclick=()=>{const name=saved.value;if(!name){status.textContent=tr('Choose a saved collection first.','先に保存したコレクションを選んでください。');return}if(!confirm(tr(`Delete “${name}” from this demo user?`,`この利用者の「${name}」を削除しますか？`)))return;try{deleteCollection(localStorage,userSelect.value,name);updateSaved();status.textContent=tr(`Deleted ${name}.`,`「${name}」を削除しました。`)}catch(error){status.textContent=tr(`Could not delete collection: ${error.message}`,`コレクションを削除できませんでした。 ${error.message}`)}};
+document.querySelector('#legacy').onclick=()=>{try{const count=importLegacy(localStorage,userSelect.value);updateSaved();status.textContent=tr(`Imported ${count} older collections. Existing names were kept.`,`以前のコレクションを${count}件取り込みました。既存の名前はそのままです。`)}catch(error){status.textContent=tr(`Could not import older collections: ${error.message}`,`以前のコレクションを取り込めませんでした。 ${error.message}`)}};
 document.querySelector('#export').onclick=()=>{const blob=new Blob([JSON.stringify(viewer.cards,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='fuda-collection.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),0)};
-document.querySelector('#file').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{viewer.cards=JSON.parse(await file.text());document.querySelector('#demo-collection').textContent=`Imported collection · ${viewer.cards.length} cards`;status.textContent=`Loaded ${viewer.cards.length} cards.`}catch(error){status.textContent=`Could not load collection: ${error.message}`}finally{e.target.value=''}};
+document.querySelector('#file').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{viewer.cards=JSON.parse(await file.text());document.querySelector('#demo-collection').textContent=tr(`Imported collection · ${viewer.cards.length} cards`,`取り込んだコレクション・${viewer.cards.length}枚`);status.textContent=tr(`Loaded ${viewer.cards.length} cards.`,`${viewer.cards.length}枚のカードを読み込みました。`)}catch(error){status.textContent=tr(`Could not load collection: ${error.message}`,`コレクションを読み込めませんでした。 ${error.message}`)}finally{e.target.value=''}};
 </script>
 <!--frame:script-->
 </body>
