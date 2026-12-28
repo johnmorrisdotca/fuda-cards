@@ -74,3 +74,5 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - name: Live 3D on one context, nothing drawn at rest or out of sight, no growth in GPU objects (software GL, never a graphics card)
         run: pnpm test:freeze
+        env:
+          FUDA_BROWSER_LIFE_MS: 600000
