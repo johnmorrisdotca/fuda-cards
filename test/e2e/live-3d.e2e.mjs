@@ -50,6 +50,8 @@ async function open(
   await page.waitForFunction(
     () => window.fudaLive && document.querySelector("#binder").shadowRoot.querySelectorAll(".card[data-i]").length >= 9,
   );
+  // A card out of sight does not draw, so the framed cards and the binder are both brought onto the screen.
+  await page.evaluate(() => document.querySelector("#framed").scrollIntoView());
   return { context, page, requests, problems };
 }
 
