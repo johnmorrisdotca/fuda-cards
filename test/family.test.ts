@@ -28,10 +28,11 @@ test("it lists every package of the family, in order, each with its Japanese nam
   assert.ok(template.FAMILY.some((one) => one.id === id));
 });
 
-test("this package is on npm: the header has the npm pill and the footer the install line", () => {
+test("this package is on npm: the Use it tab has the install line and the footer links the package", () => {
   assert.ok(!template.FAMILY_NOT_ON_NPM.includes(id));
-  assert.ok(template.familyHeader({ id }).includes(`https://www.npmjs.com/package/@johnmorrisdotca/${id}`));
-  assert.ok(template.familyFooter({ id }).includes(`npm install @johnmorrisdotca/${id}`));
+  const html = renderPage("index");
+  assert.ok(html.includes(`https://www.npmjs.com/package/@johnmorrisdotca/${id}`));
+  assert.match(html, /id="use"[\s\S]*npm install @johnmorrisdotca\/fuda-cards/);
 });
 
 test("the pages are made with the family's header and footer, with the kazoku-ui language picker and theme switch in the header", () => {
@@ -41,7 +42,10 @@ test("the pages are made with the family's header and footer, with the kazoku-ui
   for (const file of ["demo/index.html", "demo/builder.html"]) {
     const html = read(file);
     assert.ok(html.includes("<!--family:head-->"), file);
-    for (const marker of ["family:header", "family:unreviewed", "family:footer", "family:script"])
+    const studio = file === "demo/index.html";
+    assert.ok(html.includes(studio ? "<!-- family:header -->" : "<!--frame:header-->"), file);
+    assert.ok(html.includes(studio ? "<!-- family:footer -->" : "<!--frame:credits-->"), file);
+    for (const marker of ["family:unreviewed", "family:script"])
       assert.ok(html.includes(`<!-- ${marker} -->`), `${file} ${marker}`);
   }
   const header = template.familyHeader({ id });
@@ -53,10 +57,24 @@ test("every rendered demo has metadata and credits, and only the full pages link
   for (const [address, name] of Object.entries(PAGE_ADDRESSES)) {
     const html = renderPage(name);
     const embed = name === "embed" || name === "embed-collection";
-    assert.deepEqual(pageProblems(html, { embed }), [], address);
+    assert.deepEqual(
+      pageProblems(html, { embed }),
+      embed
+        ? []
+        : [
+            "no <kazoku-page-header>: say what the page is, and give a way home",
+            "no <kazoku-page-credits>: credit the page's data, or link to where it is credited",
+          ],
+      address,
+    );
     assert.doesNotMatch(html, /<!--(?:frame:| family:)/, address);
     if (embed) assert.doesNotMatch(html, /<kazoku-page-header\b/, address);
-    else assert.match(html, /<kazoku-page-header [^>]*what-ja="[^"]+"/, address);
+    else {
+      assert.match(html, /<header>[\s\S]*data-text-ja="[^"]+"/, address);
+      assert.match(html, /<footer class="fam-foot">[\s\S]*data-text-en="Credits"/, address);
+      assert.match(html, /<a href="[^"]+" data-text-en="Data and credits"/, address);
+      if (name !== "index") assert.match(html, /data-say="toStudio"/, address);
+    }
   }
 });
 

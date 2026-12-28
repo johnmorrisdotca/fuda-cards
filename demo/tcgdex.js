@@ -1,6 +1,7 @@
 import { zoomView } from "../dist/zoom.js";
 import { fetchSet } from "./tcgdex-data.js";
 
+const tr = (en, ja) => (document.documentElement.lang === "ja" ? ja : en);
 const grid = document.querySelector("#cards");
 const status = document.querySelector("#status");
 const search = document.querySelector("#search");
@@ -26,7 +27,7 @@ function render() {
   for (const c of list.slice(page * pageSize, (page + 1) * pageSize)) {
     const button = document.createElement("button");
     button.className = "card";
-    button.setAttribute("aria-label", `View ${c.name}, number ${c.number}`);
+    button.setAttribute("aria-label", tr(`View ${c.name}, number ${c.number}`, `${c.name}（番号${c.number}）を見る`));
     if (c.image) {
       const img = document.createElement("img");
       img.src = c.image;
@@ -38,7 +39,7 @@ function render() {
       button.append(img);
     } else {
       const placeholder = document.createElement("span");
-      placeholder.textContent = `${c.name} — image unavailable`;
+      placeholder.textContent = tr(`${c.name} — image unavailable`, `${c.name}・画像を表示できません`);
       button.append(placeholder);
     }
     button.addEventListener("click", () => {
@@ -53,7 +54,10 @@ function render() {
     });
     grid.append(button);
   }
-  document.querySelector("#page").textContent = `Page ${page + 1} of ${pages} · ${list.length} cards`;
+  document.querySelector("#page").textContent = tr(
+    `Page ${page + 1} of ${pages} · ${list.length} cards`,
+    `${pages}ページ中${page + 1}ページ目・${list.length}枚`,
+  );
   previous.disabled = page === 0;
   next.disabled = page >= pages - 1;
   zoom.refresh();
@@ -77,19 +81,27 @@ next.addEventListener("click", () => {
   render();
 });
 async function load() {
-  status.textContent = "Loading cards from TCGdex…";
+  status.textContent = tr("Loading cards from TCGdex…", "TCGdexからカードを読み込んでいます…");
   document.querySelector("#retry").hidden = true;
   try {
     cards = await fetchSet();
     page = 0;
     render();
     status.textContent = cards.length
-      ? "Cards from the Pokémon Base Set, supplied by TCGdex."
-      : "No cards were returned.";
+      ? tr("Cards from the Pokémon Base Set, supplied by TCGdex.", "TCGdexが提供するポケモンカード第1弾です。")
+      : tr("No cards were returned.", "カードが見つかりませんでした。");
   } catch (e) {
-    status.textContent = `Could not load cards. ${e instanceof Error ? e.message : ""} Check your connection and try again.`;
+    status.textContent = tr(
+      `Could not load cards. ${e instanceof Error ? e.message : ""} Check your connection and try again.`,
+      `カードを読み込めませんでした。 ${e instanceof Error ? e.message : ""} 接続を確認してもう一度お試しください。`,
+    );
     document.querySelector("#retry").hidden = false;
   }
 }
 document.querySelector("#retry").addEventListener("click", load);
+new MutationObserver(() => {
+  search.placeholder = tr("Name or card number", "名前またはカード番号");
+  render();
+}).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+search.placeholder = tr("Name or card number", "名前またはカード番号");
 void load();

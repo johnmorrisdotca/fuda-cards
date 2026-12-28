@@ -1,4 +1,9 @@
 {
+  "credits": {
+    "en": "The Starship picture is based on a CC BY 4.0 model.",
+    "ja": "スターシップの画像はCC BY 4.0のモデルをもとにしています。",
+    "href": "https://github.com/johnmorrisdotca/fuda-cards/blob/main/NOTICE.md"
+  },
   "job": "Collectible card frames for the web",
   "pitch": {
     "en": "Collectible card frames for images and live 3D: a true thickness, an edge, foil, stacks, wear and a binder, as two web components.",

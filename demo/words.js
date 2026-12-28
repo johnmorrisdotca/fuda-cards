@@ -2,14 +2,15 @@
 // the words the family shares are the family template's.
 export const WORDS = {
   en: {
-    pitch:
-      "Collectible card frames: a true thickness, foil, stacks, wear and a binder. Turn, tip and zoom the card, and change anything about it.",
+    pitch: "Turn, tip and zoom a collectible card, and change anything about it.",
     name: "Fuda is the Japanese word 札 for a card or a tag.",
     nameLink: "About the name",
     foot: "Your choices are in the page address, so a link opens the same card. Nothing is stored or sent.",
     toStudio: "Card Studio",
     toBuilder: "Builder",
-    toCollections: "Collection views",
+    toCollections: "Collections with profiles",
+    toViews: "Collection views",
+    toRolodex: "Rolodex",
     toBinder: "Pokémon binder",
     toVintage: "Vintage cards",
     toLive: "Live 3D",
@@ -47,14 +48,15 @@ export const WORDS = {
     copied: "Copied.",
   },
   ja: {
-    pitch:
-      "コレクション用のカード枠です。本物の厚み、箔、山、傷み、バインダーを備えています。カードを回し、傾け、拡大して、好きなように変えられます。",
+    pitch: "カードを回し、傾け、拡大して、好きなように変えられます。",
     name: "「札（ふだ）」は、カードや札を指す日本語です。",
     nameLink: "名前について",
     foot: "選んだ内容はページのアドレスに入るので、リンクを開くと同じカードが開きます。何も保存も送信もしません。",
     toStudio: "カードスタジオ",
     toBuilder: "ビルダー",
-    toCollections: "コレクションの表示",
+    toCollections: "プロフィール付きコレクション",
+    toViews: "コレクションの表示",
+    toRolodex: "回転式カード表示",
     toBinder: "ポケモンのバインダー",
     toVintage: "ヴィンテージカード",
     toLive: "ライブ3D",

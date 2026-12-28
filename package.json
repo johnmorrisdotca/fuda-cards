@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/fuda-cards",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "description": "Collectible card frames for the web: images and live 3D in a card with a true thickness, foil, stacks, wear and a binder.",
   "keywords": [
     "collectible-cards",
@@ -125,7 +125,7 @@
     "test:demo": "pnpm site && kazoku-docs-site build && playwright test"
   },
   "dependencies": {
-    "@johnmorrisdotca/kazoku-ui": "^1.17.1"
+    "@johnmorrisdotca/kazoku-ui": "^2.1.3"
   },
   "peerDependencies": {
     "three": ">=0.160.0"

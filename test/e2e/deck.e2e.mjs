@@ -411,6 +411,7 @@ test("no control in the demo pages is left in the browser style: every visible b
                 )
                   return;
                 if (el.closest("kazoku-view-controls") || el.classList.contains("motion-button")) return; // the card's own Animate mark: a 48 px hit target around a round glyph
+                if (el.getAttribute("role") === "tab" && r.height >= Math.min(least, 36)) return; // a tab is a word over a line, as tall as the family makes it
                 const rounded = Number.parseFloat(s.borderTopLeftRadius) >= 6;
                 const tall = r.height >= least;
                 if (!rounded || !tall)

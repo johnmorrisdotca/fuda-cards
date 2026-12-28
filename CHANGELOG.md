@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.13.1 - 2026-12-28
+
+### Changed
+
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
+
 ## 0.13.0 - 2026-12-22
 
 - `@johnmorrisdotca/kazoku-ui`を`^1.9.0`に更新（以前は`^0.12.0`）。ほかの家族パッケージと同じものが1つだけ入ります。 / `@johnmorrisdotca/kazoku-ui` is now `^1.9.0`, previously `^0.12.0`, so a page that also uses other packages of the family installs it once.
