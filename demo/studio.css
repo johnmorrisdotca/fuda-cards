@@ -108,7 +108,7 @@
     min-height: 220px;
   }
   .studio-stage {
-    height: clamp(230px, 36svh, 380px);
+    height: clamp(230px, 31svh, 380px);
   }
 }
 .builder-stage {

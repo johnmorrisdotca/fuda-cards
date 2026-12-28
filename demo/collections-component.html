@@ -15,7 +15,7 @@ h2{font-size:1.4rem;margin:.2rem 0}
 fuda-collection{--fuda-stage-height:clamp(140px,calc(100svh - 730px),620px)}
 @media(max-width:699px){fuda-collection:where(:not(:defined)){min-height:calc(var(--fuda-stage-height) + 780px)}}
 @media(max-width:600px){.long{display:none}.top{margin:.1rem 0 .4rem}}
-@media(min-width:700px){fuda-collection{--fuda-stage-height:clamp(300px,calc(100svh - 600px),620px)}}
+@media(min-width:700px){fuda-collection{--fuda-stage-height:clamp(230px,calc(100svh - 570px),620px)}}
 .tools{display:grid;gap:1rem;margin-top:1.2rem}
 .row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
 #demo-collection,#status{margin:0;color:var(--fc-muted)}
@@ -26,8 +26,7 @@ small{color:var(--fc-muted)}
 <main>
 <!--frame:header-->
 
-<h2><span data-text-en="Fuda collection views" data-text-ja="札のコレクション表示">Fuda collection views</span></h2>
-<p class="top"><a href="../index.html"><span data-text-en="← Card studio" data-text-ja="← カードスタジオ">← Card studio</span></a><span class="long"><span data-text-en=" · Choose a display, browse, select a card to inspect it. Zoom, Fit and move work in every view; the piles turn in 3D, fan open and give up a card to a pile beside them; the binder turns its pages." data-text-ja="・表示方法を選び、カードを選んで詳しく見られます。どの表示でも拡大、全体表示、移動ができます。カードの山は3Dで回したり、扇形に広げたり、隣の山に1枚移したりできます。バインダーではページをめくれます。"> · Choose a display, browse, select a card to inspect it. Zoom, Fit and move work in every view; the piles turn in 3D, fan open and give up a card to a pile beside them; the binder turns its pages.</span></span></p>
+<p class="top"><a href="../index.html"><span data-text-en="← Card studio" data-text-ja="← カードスタジオ">← Card studio</span></a><span class="long"><span data-text-en=" · Choose a display, then select a card to look closer. Zoom, Fit and move work in every view." data-text-ja="・表示方法を選び、カードを選ぶと詳しく見られます。どの表示でも拡大、全体表示、移動ができます。"> · Choose a display, then select a card to look closer. Zoom, Fit and move work in every view.</span></span></p>
 <fuda-collection address></fuda-collection>
 <section class="tools" aria-label="Collection tools">
   <label class="demo-field fam-label"><span data-text-en="Demo collector" data-text-ja="デモのコレクター">Demo collector</span><select id="demo-user" aria-label="Demo user"></select></label>

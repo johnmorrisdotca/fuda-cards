@@ -165,7 +165,7 @@ test.describe("the Card Studio", () => {
     await page.keyboard.press("Escape");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
     await expect(page.locator("#opt-tab-look")).toHaveText("見た目");
-    await expect(page.locator("header")).toContainText("カードスタジオ");
+    await expect(page.locator("header")).toContainText("カードを回し");
     await expect(page).toHaveTitle(/カードスタジオ/);
     const after = await page.locator("#card").boundingBox();
     expect(Math.abs(after.x - before.x) + Math.abs(after.y - before.y)).toBeLessThan(4);

@@ -59,6 +59,8 @@ jobs:
           retention-days: 7
       - name: The elements in Chromium, drawing in software
         run: pnpm test:e2e
+        env:
+          FUDA_BROWSER_LIFE_MS: 600000
       - name: Every way to use it (a script tag, Vite, webpack, React, Vue, Svelte, Angular, an iframe, TypeScript, Node), from the package as npm packs it
         run: pnpm test:usage
   freeze:

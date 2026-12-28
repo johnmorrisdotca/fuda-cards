@@ -49,11 +49,10 @@ const api = "api.html";
 function links(page) {
   const prefix = page.here ? "" : "../";
   const links = [
-    { href: "index.html", say: "toStudio" },
     { href: docs, say: "pageDocs" },
     { href: api, say: "pageApi" },
   ];
-  return links.filter((link) => link.say !== page.here).map(({ href, say }) => ({ href: prefix + href, say }));
+  return links.map(({ href, say }) => ({ href: prefix + href, say }));
 }
 
 const rocket = {
@@ -81,14 +80,13 @@ const PAGES = {
     what: "Collection views",
     ja: "コレクションの表示",
     description: "Try ten ways to display a card collection, or load cards from a JSON file.",
-    descriptionJa: "カードコレクションの10種類の表示を試したり、JSONファイルからカードを読み込んだりできます。",
+    descriptionJa: "カードの並べ方を10種類から選べます。JSONファイルも読み込めます。",
   },
   "collections-component": {
     what: "Collection viewer with profiles",
     ja: "プロフィール付きコレクションビューアー",
-    description: "Browse sample collections, switch demo profiles, and import, save or export card lists.",
-    descriptionJa:
-      "見本のコレクションを見たり、デモのプロフィールを切り替えたり、カード一覧を読み込み、保存、書き出しできます。",
+    description: "Browse sample collections, switch profiles, and save or load card lists.",
+    descriptionJa: "見本のコレクションを見たり、カード一覧を保存したり読み込んだりできます。",
     credits: {
       en: "The collector profiles and their collections are examples.",
       ja: "コレクターのプロフィールとコレクションは見本です。",
@@ -109,8 +107,8 @@ const PAGES = {
     dark: true,
     what: "Pokémon Base Set binder",
     ja: "ポケモンカード第1弾のバインダー",
-    description: "Browse and search Pokémon Base Set cards in a binder, using images and data supplied by TCGdex.",
-    descriptionJa: "TCGdexの画像とデータを使い、ポケモンカード第1弾のカードをバインダーで見たり検索したりできます。",
+    description: "Browse and search the Pokémon Base Set cards in a binder.",
+    descriptionJa: "ポケモンカード第1弾のカードを、バインダーで見たり探したりできます。",
     credits: {
       href: "https://tcgdex.dev/",
       en: "TCGdex supplies the card images and data.",
@@ -120,10 +118,8 @@ const PAGES = {
   vintage: {
     what: "Vintage hockey and baseball cards",
     ja: "昔のホッケーと野球のカード",
-    description:
-      "View public-domain hockey and baseball cards from Wikimedia Commons and The Metropolitan Museum of Art.",
-    descriptionJa:
-      "ウィキメディア・コモンズとメトロポリタン美術館が公開するパブリックドメインのホッケーと野球のカードを見られます。",
+    description: "Old hockey and baseball cards, free of copyright, from two public collections.",
+    descriptionJa: "著作権の切れた、昔のホッケーと野球のカードを見られます。",
     credits: {
       en: "Public-domain card images from Wikimedia Commons and The Metropolitan Museum of Art.",
       ja: "カード画像はウィキメディア・コモンズとメトロポリタン美術館のパブリックドメイン資料です。",
@@ -133,8 +129,8 @@ const PAGES = {
     dark: true,
     what: "Live 3D in cards",
     ja: "カードの中のライブ3D",
-    description: "Focus a rocket card to see its model in live 3D while the other cards show still images.",
-    descriptionJa: "ロケットのカードにフォーカスすると、その模型を3Dで表示します。他のカードは静止画のままです。",
+    description: "Focus a rocket card to see its model in live 3D. The others stay pictures.",
+    descriptionJa: "選んだロケットのカードだけが3Dで動き、ほかは写真のままです。",
     credits: {
       en: "Rocket models and still images are from Uchusen Rockets.",
       ja: "ロケットの模型と静止画はUchusen Rocketsのものです。",
@@ -178,7 +174,9 @@ export function renderPage(name, thumbnails = "") {
     ? ""
     : familyHeader({ id: ID, links: links(page) }).replace(
         '<p data-say="pitch">',
-        `<p data-text-en="${escapeHtml(page.what)}" data-text-ja="${escapeHtml(page.ja)}">${escapeHtml(page.what)}</p><p data-say="pitch">`,
+        page.here === "toStudio"
+          ? '<p data-say="pitch">'
+          : `<p><a href="${page.here ? "" : "../"}index.html" data-say="toStudio"></a> · <span data-text-en="${escapeHtml(page.what)}" data-text-ja="${escapeHtml(page.ja)}">${escapeHtml(page.what)}</span></p><p data-say="pitch">`,
       );
   const footer = page.embed
     ? ""
@@ -214,7 +212,7 @@ export function renderPage(name, thumbnails = "") {
     "family:script": `<script>${FAMILY_SCRIPT}</script>`,
     "frame:head": page.embed
       ? pageHeadHtml(texts)
-      : `${head(pageHeadHtml(texts))}<link rel="stylesheet" href="../family.css">`,
+      : `${head(pageHeadHtml(texts))}<link rel="stylesheet" href="../family.css"><style>:root{--intro-room-wide:10.8rem}@media(max-width:699px){:root{--intro-room:10.7rem}header .intro .name,header .intro [data-say="pitch"]{display:none}}</style>`,
     "frame:header": header,
     "frame:credits": page.embed
       ? pageCreditsHtml(page.credits, { href: NOTICE, embed: true }).replace(
