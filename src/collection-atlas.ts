@@ -72,7 +72,9 @@ export function renderAtlas(host: CollectionHost, view: HTMLElement, updateLive:
     const end = Math.min(rows, Math.ceil((box.bottom - rect.top) / cellY) + 1);
     // At a distant zoom, one pattern shows the slots without loading every picture.
     if ((right - left) * (end - top) > limit) {
-      overview.setAttribute("aria-label", `Inspect ${host.data[host.index].name}`);
+      const { name } = host.data[host.index];
+      const ja = (host.lang || document.documentElement.lang).startsWith("ja");
+      overview.setAttribute("aria-label", ja ? `${name}を見る` : `Inspect ${name}`);
       if (!overview.parentElement) {
         const focused = plane.contains(host.root.activeElement);
         plane.replaceChildren(overview);
