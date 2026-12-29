@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [0.14.0] - 2026-12-28
+
 - カードのパックのデモでは、パックが自動で開き、カードが1枚ずつ配られて、山や扇の形に並びます。動きを減らす設定では、すべてのカードがすぐに表示されます。 / The card pack demo opens each pack automatically and deals the cards one by one into a stack or fan. With reduced motion, all cards appear at once.
 
 ## 0.13.2 - 2026-12-28
