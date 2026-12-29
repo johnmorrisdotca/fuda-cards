@@ -17,6 +17,7 @@ test("every demo page that uses a fuda element carries the line in its head befo
     "demo/collections.html",
     "demo/collections-component.html",
     "demo/live-3d.html",
+    "demo/packs.html",
     "demo/embed.html",
     "demo/collection-embed.html",
   ];

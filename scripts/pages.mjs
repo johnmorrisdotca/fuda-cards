@@ -41,6 +41,7 @@ const demos = [
   { href: "demo/vintage.html", say: "toVintage" },
   { href: "demo/rolodex.html", say: "toRolodex" },
   { href: "demo/live-3d.html", say: "toLive" },
+  { href: "demo/packs.html", say: "toPacks" },
   { href: "builder.html", say: "toBuilder" },
 ];
 const docs = "docs/index.html";
@@ -134,6 +135,16 @@ const PAGES = {
     credits: {
       en: "Rocket models and still images are from Uchusen Rockets.",
       ja: "ロケットの模型と静止画はUchusen Rocketsのものです。",
+    },
+  },
+  packs: {
+    what: "Card packs",
+    ja: "カードのパック",
+    description: "Choose a wrapper and watch the cards come out one by one. Pick a card to see it in 3D.",
+    descriptionJa: "包みを選ぶと、カードが1枚ずつ出てきます。カードを選ぶと、模型が3Dで動きます。",
+    credits: {
+      en: "The cards use rocket models and still images from Uchusen Rockets.",
+      ja: "カードのロケットの模型と静止画はUchusen Rocketsのものです。",
     },
   },
   embed: {

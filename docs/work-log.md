@@ -366,3 +366,10 @@
 - The Mac package gate and docs check passed, and Vitest measured the same coverage in the Linux x64 Playwright image. The Biome exception for the React JSX augmentation lives in the config so that all 15 example files still match the English and Japanese guides verbatim.
 - The first Linux x64 Chromium element pass recorded 82 passes and one CI-only WebKit skip. The back-face pixel comparison differed at desktop yaw 260, and the combined slow-network capture reached the five-minute browser limit. The pair now waits for artwork and fonts and shares an identical crop. The back-face test passed a focused Linux ARM64 run. Each slow-network viewport now gets a separate browser with the same lifetime limit and page coverage.
 - Verified all 85 local Chromium element cases on port 8070 across the x64 suite and ARM64 rechecks. The back-face comparison passed, and both slow-network viewports passed all 14 scenes without exposing pixels outside the cards. All 18 live 3D freeze cases passed on both architectures. The x64 demo run on port 8071 passed all 24 applicable Chromium cases, including three screenshot comparisons and the axe scans. WebKit remains a CI check.
+
+## 2026-12-28 — Card packs (MODULES-54)
+
+- Added a bilingual demo with wax paper, silver film and foil wrappers. The flap lifts and the cards come out in order. The viewer can skip or replay the deal, change the layout and select a card with the pointer or arrow keys.
+- The demo uses the existing stack spacing and shared 3D view. Each sample card has a still image. Only the selected card can go live. Reduced motion shows all the cards at once and keeps them still.
+- Each pack links to its count source. The booster includes the Energy card described in the materials guide. Check the two baseball references against the original listings before release.
+- Added tests for counts, layout, order, replay, motion settings and focus changes. This stage was offline. The build and tests remain for the next check.
