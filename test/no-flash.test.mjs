@@ -39,4 +39,8 @@ test("the element keeps the art invisible until the card is laid out and its ima
   assert.match(css, /\.art ::slotted\(\*\) \{[^}]*opacity: 0/);
   assert.match(css, /\.art\.ready ::slotted\(\*\) \{ opacity: 1; \}/);
   assert.match(css, /prefers-reduced-motion: reduce\) \{[^@]*\.art ::slotted\(\*\) \{ transition: none; \}/);
+  assert.ok(
+    css.indexOf("transition: opacity 0.35s") < css.indexOf(".art ::slotted(*) { transition: none; }"),
+    "reduced motion must come after",
+  );
 });

@@ -87,7 +87,6 @@ const TURN_CSS = `
 @media (prefers-reduced-motion: reduce) {
   :host([card-spin]) .rotation { animation: none; }
   :host .card { transition: none; }
-  .art ::slotted(*) { transition: none; }
 }
 .card {
   /* The card's thickness and the pitch of one card in a stack, in pixels at this card's width (a card is 63 mm wide). */
@@ -185,10 +184,6 @@ const ART_CSS = `
   from { object-position: 50% 0%; }
   to { object-position: 50% 100%; }
 }
-@media (prefers-reduced-motion: reduce) {
-  :host([motion="pan"][moving]) .art ::slotted(img) { animation: none; }
-  .motion-button { transition: none; }
-}
 .motion-button {
   position: absolute;
   right: 0;
@@ -222,6 +217,10 @@ const ART_CSS = `
 .glyph svg { width: 11px; height: 11px; fill: currentColor; }
 .motion-button[aria-pressed=true] .play, .motion-button[aria-pressed=false] .pause { display: none; }
 .motion-button[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  :host([motion="pan"][moving]) .art ::slotted(img) { animation: none; }
+  .motion-button, .art ::slotted(*) { transition: none; }
+}
 `;
 
 /**
