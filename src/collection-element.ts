@@ -11,6 +11,7 @@ import {
   parseCollection,
 } from "./collection.js";
 import { readAddress, writeAddress } from "./collection-address.js";
+import { atlasPoint, renderAtlas } from "./collection-atlas.js";
 import { binderPageCount, renderBinder, syncBinderChoices } from "./collection-binder-view.js";
 import { buildControls } from "./collection-controls.js";
 import { applyFan, playFlip, renderDeck } from "./collection-deck.js";
@@ -92,7 +93,7 @@ export class FudaCollection extends HTMLElement {
   /** @internal */
   fanPlaces: FanPlace[] = [];
   private liveSetup: CollectionLive | null = null;
-  private liveOff: Array<() => void> = [];
+  private liveOff = new Map<HTMLElement, () => void>();
   static get observedAttributes() {
     return [
       "view",
@@ -114,6 +115,11 @@ export class FudaCollection extends HTMLElement {
   }
   set cards(value: readonly CollectionCardInput[] | { readonly cards: readonly CollectionCardInput[] }) {
     this.data = parseCollection(value);
+    if (this.selected) {
+      this.q<HTMLDialogElement>("dialog").close();
+      this.selected = null;
+      this.back = false;
+    }
     this.index = Math.min(this.index, Math.max(0, this.data.length - 1));
     this.flip = null;
     this.render();
@@ -129,18 +135,21 @@ export class FudaCollection extends HTMLElement {
   get live() {
     return this.liveSetup;
   }
-  /** The cards are drawn again on every move, so their live views are made again too: the pictures stay in the shared cache. */
   private attachLive(v: HTMLElement) {
-    for (const off of this.liveOff) off();
-    this.liveOff = [];
+    for (const [el, off] of this.liveOff) {
+      if (v.contains(el)) continue;
+      off();
+      this.liveOff.delete(el);
+    }
     const setup = this.liveSetup;
     if (!setup) return;
     for (const el of Array.from(v.querySelectorAll<HTMLElement>(".card[data-i]:not(.ghost)"))) {
+      if (this.liveOff.has(el)) continue;
       const c = this.data[Number(el.dataset.i)];
       const item = c && setup.item(c);
       if (!item) continue;
       const still = el.querySelector("img") ?? undefined;
-      this.liveOff.push(setup.cards.add(el, item, still ? { still } : {}));
+      this.liveOff.set(el, setup.cards.add(el, item, still ? { still } : {}));
     }
   }
   /** The card on top of the deck, or the first card of the page or fan (counting from 0). */
@@ -153,8 +162,9 @@ export class FudaCollection extends HTMLElement {
   }
   disconnectedCallback() {
     clearTimeout(this.addressTimer);
-    for (const off of this.liveOff) off();
-    this.liveOff = [];
+    if (this.zoom) this.zoom.onDraw = undefined;
+    for (const off of this.liveOff.values()) off();
+    this.liveOff.clear();
   }
   attributeChangedCallback(name: string) {
     this.pageSize = Math.min(100, Math.max(1, Math.floor(Number(this.getAttribute("page-size")) || 9)));
@@ -308,6 +318,13 @@ export class FudaCollection extends HTMLElement {
     const stage = this.q(".stage");
     const v = this.q(".v");
     const t = this.timeVars();
+    if (view === "atlas" && how?.kind === "move") {
+      this.q(".count").textContent = `${this.index + 1} / ${this.data.length}`;
+      const target = v.querySelector(`[data-i="${this.index}"]`) ?? atlasPoint(this.index, this.data.length);
+      this.zoom!.reveal(target, t.on ? t.ms : 0);
+      return;
+    }
+    this.zoom!.onDraw = undefined;
     const playing = t.on && how && this.data.length > 0;
     const before = playing ? snapshotRects(v) : new Map<string, DOMRect>();
     const left =
@@ -362,12 +379,7 @@ export class FudaCollection extends HTMLElement {
       });
     } else if (view === "atlas") {
       v.classList.add("atlas");
-      const plane = document.createElement("div");
-      plane.className = "plane";
-      this.data.forEach((c, k) => {
-        plane.append(this.image(c, k));
-      });
-      v.append(plane);
+      renderAtlas(this, v, () => this.attachLive(v));
     } else {
       v.classList.add("stack", view);
       const count = Math.min(3, this.data.length);

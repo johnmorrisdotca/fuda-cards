@@ -176,20 +176,26 @@ export function parseCollection(input: unknown): CollectionCard[] {
   if (!Array.isArray(value)) throw new Error("Collection must be an array or an object containing a cards array.");
   const ids = new Set<string>();
   return Array.from(value, (item: unknown, i: number) => {
-    if (!item || typeof item !== "object") throw new Error(`Card ${i + 1} must be an object.`);
+    if (!item || typeof item !== "object" || Array.isArray(item)) throw new Error(`Card ${i + 1} must be an object.`);
     const c = item as Record<string, unknown>;
     if (typeof c.name !== "string" || !c.name.trim() || typeof c.image !== "string" || !c.image.trim())
       throw new Error(`Card ${i + 1} needs a name and image URL.`);
-    const id = typeof c.id === "string" && c.id ? c.id : String(i);
-    if (ids.has(id)) throw new Error(`Duplicate card id: ${id}`);
+    if (c.id !== undefined && (typeof c.id !== "string" || !c.id.trim()))
+      throw new Error(`Card ${i + 1} id must be a non-empty string.`);
+    const id = c.id ?? String(i);
+    if (ids.has(id)) throw new Error(`Duplicate card id: ${id} (card ${i + 1}).`);
     ids.add(id);
-    if (c.backImage !== undefined && typeof c.backImage !== "string")
-      throw new Error(`Card ${i + 1} backImage must be a URL.`);
+    for (const key of ["image", "backImage"] as const) {
+      const url = c[key];
+      if (url === undefined) continue;
+      if (typeof url !== "string" || !url.trim() || !URL.canParse(url, "https://example.invalid/"))
+        throw new Error(`Card ${i + 1} ${key} must be a URL.`);
+    }
     if (c.kind !== undefined && !collectionKinds.includes(c.kind as CollectionKind))
       throw new Error(`Card ${i + 1} kind must be "card" or "object".`);
     let metadata: CollectionMetadata | undefined;
     if (c.metadata !== undefined) {
-      if (!c.metadata || typeof c.metadata !== "object" || Array.isArray(c.metadata))
+      if (Object.prototype.toString.call(c.metadata) !== "[object Object]")
         throw new Error(`Card ${i + 1} metadata must be an object.`);
       const m = c.metadata as Record<string, unknown>;
       for (const key of ["set", "number", "edition", "condition", "grade", "notes"])

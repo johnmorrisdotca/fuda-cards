@@ -25,11 +25,11 @@ Import `@johnmorrisdotca/fuda-cards/collection-element` once, then set the `card
 </script>
 ```
 
-Assign an array of `CollectionCardInput` records or an object with a `cards` array. Each item needs a `name` and an `image` URL. Ids must be unique, and the parser uses the item's zero-based position when `id` is omitted. Reading the property returns normalised `CollectionCard` records with ids. The deck uses a navy back when `backImage` is omitted. The inspection dialog offers a back view when a back image is supplied.
+Assign an array of `CollectionCardInput` records or an object with a `cards` array. Each item needs a `name` and an `image` URL. For a custom design, supply the whole picture, including its frame. Ids must be unique, non-blank strings. The parser uses the item's zero-based position when `id` is omitted. Reading the property returns normalised `CollectionCard` records with ids. The deck uses a navy back when `backImage` is omitted. The inspection dialog offers a back view for a card with a back image.
 
 ## Check a list first
 
-`parseCollection` is the check the element runs, exported so you can run it on a file before you hand it over. It returns the normalised list or throws an `Error` that names the item.
+`parseCollection` is the check the element runs, exported so you can run it on a file before you hand it over. It checks the syntax of relative and absolute image URLs and returns the normalised list or throws an `Error` that names the item. A failed assignment keeps the previous list.
 
 ```ts
 import { collectionKinds, collectionViews, isCard, parseCollection, randomDrawIndex } from '@johnmorrisdotca/fuda-cards/collection';
@@ -56,7 +56,7 @@ try { parseCollection([{ name: 'No picture' }]); } catch (error) { console.log((
 
 ## Metadata
 
-`metadata` is optional and has `set`, `number`, `edition`, `condition`, `grade` and `notes` (strings), and `year` and `quantity` (whole numbers, `quantity` at least 1). Nothing assumes a price or a grade.
+`metadata` is optional and has `set`, `number`, `edition`, `condition`, `grade` and `notes` (strings), and `year` and `quantity` (whole numbers, `year` at least 0 and `quantity` at least 1). Inspection shows the supplied details and skips blank fields.
 
 ## The ten displays
 
@@ -72,6 +72,8 @@ try { parseCollection([{ name: 'No picture' }]); } catch (error) { console.log((
 | `spotlight` | Spotlight Carousel | one card lit, its neighbours around it |
 | `atlas` | Card Table | all the cards on a plane |
 | `fan` | Fan of Cards | a hand |
+
+Above 160 items, the Card Table draws pictures near the visible area. Fit shows the whole layout. Tap a position to inspect the item, or use Previous and Next to choose one and press Enter on the overview. Zoom in to see the pictures.
 
 ![The rolodex display on a phone: three cards leaning like a hand](../images/rolodex-phone-light.webp)
 

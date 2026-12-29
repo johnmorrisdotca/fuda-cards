@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- カードテーブルでは、161枚以上のときに画面の近くの画像だけを表示します。全体表示では、各カードの位置を確認できます。 / For 161 or more items, the Card Table draws pictures only near the screen. Fit shows where each card is.
+- 詳細画面に収集情報を表示します。読み込み時にIDと画像のURLを検査し、問題のある項目を示します。 / Inspection shows collector details. Imports check IDs and image URLs and identify the item with a problem.
+
 ## [0.14.0] - 2026-12-28
 
 - カードのパックのデモでは、パックが自動で開き、カードが1枚ずつ配られて、山や扇の形に並びます。動きを減らす設定では、すべてのカードがすぐに表示されます。 / The card pack demo opens each pack automatically and deals the cards one by one into a stack or fan. With reduced motion, all cards appear at once.

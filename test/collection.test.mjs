@@ -34,6 +34,40 @@ test("rejects malformed cards and duplicate ids", () => {
     /Duplicate/,
   );
 });
+test("checks each supplied id, image and collector field before accepting a list", () => {
+  const card = { name: "Hand drawn", image: "./art/blue sky.png" };
+  for (const id of [null, 7, "", "  "])
+    assert.throws(() => parseCollection([card, { ...card, id }]), /Card 2 id/);
+  assert.throws(() => parseCollection([{ ...card, id: "1" }, card]), /Duplicate card id: 1.*card 2/);
+  assert.throws(() => parseCollection([Object.assign([], card)]), /Card 1 must be an object/);
+  for (const key of ["image", "backImage"])
+    assert.throws(() => parseCollection([card, { ...card, [key]: "https://[" }]), new RegExp(`Card 2 ${key}`));
+  assert.throws(() => parseCollection([{ ...card, backImage: " " }]), /backImage/);
+  for (const metadata of [null, [], new Date(), { year: -1 }, { quantity: Infinity }, { notes: false }])
+    assert.throws(() => parseCollection([card, { ...card, metadata }]), /Card 2 metadata/);
+});
+
+test("keeps custom pictures and collector details in the usual card format", () => {
+  const card = {
+    id: "print",
+    name: "Print",
+    image: "data:image/png;base64,AA==",
+    backImage: "blob:https://example.org/back",
+    metadata: {
+      set: "Spring",
+      year: 0,
+      number: "001",
+      edition: "First",
+      condition: "Good",
+      grade: "A",
+      quantity: 1,
+      notes: "Gift",
+    },
+  };
+  const object = { id: "pin", name: "Pin", kind: "object", image: "../pin.png" };
+  assert.deepEqual(parseCollection({ cards: [card, object] }), [card, object]);
+});
+
 test("imports collection objects and preserves collector metadata", () => {
   const [card] = parseCollection({
     name: "My cards",

@@ -229,6 +229,118 @@ test("every collection view zooms, fits, moves and keeps its clicks", async () =
   }
 });
 
+test("a large Card Table keeps a small window of pictures and fits the whole table", async () => {
+  const browser = await launch();
+  const server = serve(PORT);
+  try {
+    for (const [device, size] of sizes) {
+      const { p, problems } = await open(browser, size, "/demo/collections.html", { reducedMotion: "reduce" });
+      const viewer = p.locator("fuda-collection");
+      const cards = viewer.locator(".plane .card");
+      await viewer.evaluate((c) => {
+        c.setAttribute("view", "atlas");
+        const image = c.cards[0].image;
+        c.cards = Array.from({ length: 10003 }, (_, i) => ({ name: `Card ${i + 1}`, image }));
+        const active = new Set();
+        c.live = {
+          item: (card) => card,
+          cards: {
+            add(el) {
+              active.add(el);
+              return () => active.delete(el);
+            },
+          },
+        };
+        c.active = active;
+      });
+      const checkWindow = async () => {
+        const drawn = await viewer.evaluate((c) => {
+          const cards = [...c.shadowRoot.querySelectorAll(".plane .card")];
+          return {
+            count: cards.length,
+            images: c.shadowRoot.querySelectorAll(".plane img").length,
+            live: c.active.size,
+            connected: cards.every((el) => c.active.has(el)),
+          };
+        });
+        assert.ok(drawn.count > 0 && drawn.count <= 160, `${device}: ${drawn.count} cards`);
+        assert.equal(drawn.images, drawn.count);
+        assert.equal(drawn.live, drawn.count);
+        assert.ok(drawn.connected);
+      };
+      await checkWindow();
+      assert.equal(await cards.first().getAttribute("data-i"), "0");
+      const retained = await viewer.evaluate((c) => {
+        const first = c.shadowRoot.querySelector(".plane .card");
+        const bar = c.shadowRoot.querySelector("kazoku-view-controls");
+        const { panX, panY } = bar.state;
+        bar.set({ panX: panX - 10 });
+        const same = first === c.shadowRoot.querySelector(".plane .card");
+        bar.set({ panX: panX - 600, panY: panY - 600 });
+        return same;
+      });
+      assert.ok(retained, "a small pan keeps the same button");
+      await checkWindow();
+      assert.ok(Number(await cards.first().getAttribute("data-i")) > 0);
+      await viewer.locator(".prev").click();
+      assert.equal(await component.read(p), "10003 / 10003");
+      await checkWindow();
+      const last = viewer.locator('.plane [data-i="10002"]');
+      await last.click();
+      assert.equal(await viewer.locator("dialog p").textContent(), "Card 10003");
+      await component.dismiss(p);
+      await pressFit(p);
+      assert.equal(await cards.count(), 0);
+      assert.equal(await viewer.evaluate((c) => c.active.size), 0);
+      const fit = await viewer.evaluate((c) => {
+        const r = c.shadowRoot;
+        const box = r.querySelector(".stage").getBoundingClientRect();
+        const plane = r.querySelector(".plane").getBoundingClientRect();
+        return (
+          r.querySelector("kazoku-view-controls").state.zoom === 1 &&
+          plane.left >= box.left &&
+          plane.right <= box.right &&
+          plane.top >= box.top &&
+          plane.bottom <= box.bottom
+        );
+      });
+      assert.ok(fit, "Fit includes even the partial last row");
+      const overview = viewer.locator(".overview");
+      await overview.scrollIntoViewIfNeeded();
+      const box = await overview.boundingBox();
+      // The centre of slot 5000 in a 101-column table with 100 rows.
+      await p.mouse.click(box.x + box.width / 2, box.y + (box.height * 49.5) / 100);
+      assert.equal(await viewer.locator("dialog p").textContent(), "Card 5000");
+      await component.dismiss(p);
+      await overview.press("Enter");
+      assert.equal(await viewer.locator("dialog p").textContent(), "Card 10003");
+      await component.dismiss(p);
+      await viewer.evaluate((c) => {
+        const bar = c.shadowRoot.querySelector("kazoku-view-controls");
+        bar.set({ zoom: bar.controller.startZoom });
+      });
+      await p.emulateMedia({ reducedMotion: "no-preference" });
+      await component.advance(p);
+      await p.waitForFunction(() => {
+        const root = document.querySelector("fuda-collection").shadowRoot;
+        return root.querySelector('.plane [data-i="0"]') && !root.querySelector(".v").getAnimations().length;
+      });
+      await checkWindow();
+      assert.equal(await cards.first().getAttribute("data-i"), "0");
+      await viewer.evaluate((c) => {
+        c.cards = [];
+      });
+      assert.equal(await viewer.evaluate((c) => c.active.size), 0);
+      assert.equal(await component.read(p), "No cards");
+      assert.deepEqual(problems, [], `${device}: the page raised errors`);
+      await p.close();
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
+
 test("the standalone rolodex and the Pokémon binder demo zoom and fit too", async () => {
   const browser = await launch();
   const server = serve(PORT);

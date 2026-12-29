@@ -295,16 +295,16 @@ The display choices are a radio group with arrow keys; a card in a display is a 
 
 ## Limits / 制限
 
-- **Early prototype.** Classic, sport and cosmic are exploratory CSS designs, not historically researched recreations or photorealistic materials. The case and rotating displays use CSS perspective rather than fully modelled 3D devices; the atlas is a zoomable, movable plane rather than an unbounded or virtualised canvas.
-  <br>**開発初期の試作品。** Classic、sport、cosmicはCSSで試作したデザインで、史料に基づく再現や、写真のようにリアルな素材の表現には至っていません。ケースと回転する表示では、機器全体を3Dでモデリングする代わりにCSSで遠近感を出しています。アトラスは拡大や移動ができる平面で、範囲が無限に広がったり、表示を仮想化したりするキャンバスではありません。
+- **Early prototype.** Classic, sport and cosmic are exploratory CSS designs, not historically researched recreations or photorealistic materials. The case and rotating displays use CSS perspective rather than fully modelled 3D devices. The Card Table draws up to 160 pictures at a time. Fit shows the positions of all items in a larger collection.
+  <br>**開発初期の試作品。** Classic、sport、cosmicはCSSで試作したデザインで、史料に基づく再現や、写真のようにリアルな素材の表現には至っていません。ケースと回転する表示では、機器全体を3Dでモデリングする代わりにCSSで遠近感を出しています。カードテーブルで一度に表示する画像は最大160枚です。これを超えるときは、全体表示で全項目の位置が見えます。
 - **Tested in headless Chromium only,** drawing in software, at a desk and a phone size. A real phone, Safari and Firefox are not tested, and nothing measures a real GPU.
   <br>**テストはヘッドレスChromiumのみです。** デスクトップとスマートフォンの画面サイズで、ソフトウェア描画を使って確認しています。実機のスマートフォン、Safari、Firefoxではテストしておらず、実際のGPUでの計測も行っていません。
 - **Wear** is not drawn on the images of a collection or on the cards under a stack's top card.
   <br>**傷み**は、コレクション内の画像や、山の一番上より下にあるカードには描きません。
 - **Images are yours.** Fuda hosts none; a missing image or failed request is reported in the demo's page.
   <br>**画像は利用者のものです。** Fudaは画像を配信しません。画像が見つからない場合や取得に失敗した場合は、デモのページに表示します。
-- Scanned-card import, collection-wide filters, editing, large-collection virtualisation and assistive-technology testing are on the roadmap. [Feature roadmap](docs/feature-roadmap.md)
-  <br>スキャンしたカードの取り込み、コレクション全体の絞り込み、編集、大きなコレクションの仮想化、支援技術でのテストを予定しています。[機能ロードマップ](docs/feature-roadmap.md)
+- Scanned-card import, collection-wide filters, editing, large-collection support in the wall and story views and assistive-technology testing are on the roadmap. [Feature roadmap](docs/feature-roadmap.md)
+  <br>スキャンしたカードの取り込み、コレクション全体の絞り込み、編集、壁とストーリー表示での大きなコレクションへの対応、支援技術でのテストを予定しています。[機能ロードマップ](docs/feature-roadmap.md)
 
 ## Browser and runtime support / 対応ブラウザーと実行環境
 
@@ -331,9 +331,9 @@ The elements' own words (button names, labels) are English today. The documentat
 
 ## Roadmap / ロードマップ
 
-Open work includes API and scanned-card importers, collection filters, live Hako devices, researched period designs, configurable case geometry, large-collection virtualisation and testing in more browsers and on real phones. The live 3D demo already shows Uchusen Rockets in framed cards and in a binder. [Feature roadmap](docs/feature-roadmap.md)
+Open work includes API and scanned-card importers, collection filters, live Hako devices, researched period designs, configurable case geometry, large-collection support in the wall and story views and testing in more browsers and on real phones. The live 3D demo already shows Uchusen Rockets in framed cards and in a binder. [Feature roadmap](docs/feature-roadmap.md)
 
-APIやスキャンしたカードの取り込み、コレクションの絞り込み、Hako Devicesのライブ表示、資料を調べて当時のデザインを再現すること、展示ケースの形を設定できるようにすること、大きなコレクションの仮想化、より多くのブラウザーや実機のスマートフォンでのテストなどが残っています。ライブ3Dのデモでは、すでにUchusen Rocketsをカード枠に収めて表示し、バインダーにも並べています。[機能ロードマップ](docs/feature-roadmap.md)
+APIやスキャンしたカードの取り込み、コレクションの絞り込み、Hako Devicesのライブ表示、資料を調べて当時のデザインを再現すること、展示ケースの形を設定できるようにすること、壁とストーリー表示での大きなコレクションへの対応、より多くのブラウザーや実機のスマートフォンでのテストなどが残っています。ライブ3Dのデモでは、すでにUchusen Rocketsをカード枠に収めて表示し、バインダーにも並べています。[機能ロードマップ](docs/feature-roadmap.md)
 
 ## Architecture / アーキテクチャ
 

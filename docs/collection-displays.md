@@ -26,6 +26,7 @@ The shared `@johnmorrisdotca/kazoku-ui` controls zoom and pan every collection d
 
 - The controls take every press on the view, including one that starts on a card, so a drag or a pinch works over the cards. A tap that did not move is passed to the card as a click, and the keyboard still opens a focused card with Enter.
 - **Fit** shows every card the view draws, at most at natural size. The wall, story and atlas open at half size or larger and start at their first card; the other views open at Fit. Zoom out goes to 0.4 of Fit.
+- **Card Table** uses five columns for up to 160 items. For larger lists it uses a nearly square layout and keeps at most 160 pictures near the view. When more slots would be needed, one pattern shows their positions. Tap a slot to inspect it, or use Previous and Next to choose a card and press Enter on the overview.
 - Changing the card, the page or the view type is separate from zoom: paging keeps the zoom and the position, zooming keeps the page, and choosing another view type starts that view at its opening size.
 - The controls sit under the view. Keep what is above the viewer short so they are on the first screen; `--fuda-stage-height` sets the view's height.
 

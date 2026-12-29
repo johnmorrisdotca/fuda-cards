@@ -1,5 +1,30 @@
-// The card detail dialog.
+import { type CollectionMetadata, isCard } from "./collection.js";
 import type { CollectionHost } from "./collection-host.js";
+
+const labels = {
+  set: ["Set", "セット"],
+  year: ["Year", "年"],
+  number: ["Number", "番号"],
+  edition: ["Edition", "版"],
+  condition: ["Condition", "状態"],
+  grade: ["Grade", "評価"],
+  quantity: ["Quantity", "数量"],
+  notes: ["Notes", "メモ"],
+} as const;
+
+function details(metadata: CollectionMetadata, japanese: boolean) {
+  const list = document.createElement("dl");
+  for (const key of Object.keys(labels) as (keyof CollectionMetadata)[]) {
+    const value = metadata[key];
+    if (value === undefined || !String(value).trim()) continue;
+    const term = document.createElement("dt");
+    term.textContent = labels[key][japanese ? 1 : 0];
+    const description = document.createElement("dd");
+    description.textContent = String(value);
+    list.append(term, description);
+  }
+  return list;
+}
 
 export function renderDetail(host: CollectionHost) {
   const dlg = host.q<HTMLDialogElement>("dialog");
@@ -12,11 +37,11 @@ export function renderDetail(host: CollectionHost) {
     const img = document.createElement("img");
     img.className = "detail";
     img.src = host.back && host.selected.backImage ? host.selected.backImage : host.selected.image;
-    img.alt = `${host.selected.name}, ${host.back ? "back" : "front"}`;
+    img.alt = isCard(host.selected) ? `${host.selected.name}, ${host.back ? "back" : "front"}` : host.selected.name;
     const label = document.createElement("p");
     label.textContent = host.selected.name;
     dlg.append(img, label);
-    if (host.selected.backImage) {
+    if (isCard(host.selected) && host.selected.backImage) {
       const flip = document.createElement("button");
       flip.textContent = host.back ? "Show front" : "Show back";
       flip.onclick = () => {
@@ -24,6 +49,10 @@ export function renderDetail(host: CollectionHost) {
         renderDetail(host);
       };
       dlg.append(flip);
+    }
+    if (host.selected.metadata) {
+      const list = details(host.selected.metadata, host.matches(":lang(ja)"));
+      if (list.childElementCount) dlg.append(list);
     }
   }
   if (!dlg.open) dlg.showModal();

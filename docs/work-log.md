@@ -375,3 +375,10 @@
 - Added tests for counts, layout, order, replay, motion settings and focus changes. This stage was offline. The build and tests remain for the next check.
 - Corrected the stack spacing to use card width and moved the test click onto the exposed part of card 01. Added a check for the height of the rendered stack. The full diff passed the whitespace check. The browser tests still need a run.
 - GitHub's browser run failed three pack tests. The fade of card art and the Animate button still ran with reduced motion, because a later rule overrode the one that turns it off. The other two were test faults: a rounding difference between CSS delays, and a click above the rotated first card. All five pack tests and eight pile tests then passed in the Playwright image in software.
+
+## 2026-12-29 — Card Table and collection input (MODULES-32, MODULES-36)
+
+- The assigned branch started with a finite Card Table and optional collector details. The table drew every image, and the inspection dialog showed only the name and picture.
+- Added a bounded window of pictures, a whole-table overview and cleanup for live views. Inspection now shows collector details and keeps objects face up. Imports check ids, image URLs and metadata before replacing the list.
+- Added tests for a 10,003-item table, custom pictures, rejected imports and inspection in both languages. Run the checks and browser tests on the test machine. This stage was limited to reading and editing.
+- Custom designs use the existing image and live scene fields. Per-item frame settings need a format decision.
