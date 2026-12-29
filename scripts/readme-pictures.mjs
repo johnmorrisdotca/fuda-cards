@@ -163,8 +163,12 @@ const THUMBNAIL_CARDS = [
   { variant: "sport", number: "NO. 002", rarity: "✦✦ EPIC", yaw: 0 },
   { variant: "cosmic", number: "NO. 003", rarity: "✦✦✦ LEGEND", yaw: -16 },
 ];
-// The icon: one cosmic card with its words left out, so that only the frame, the picture and the lines show.
-const ICON_CARDS = [{ variant: "cosmic", number: "", rarity: "", yaw: -10, quiet: true }];
+// The icon: a hand of three foil cards, one of each style, with a white rocket on a bright sky, so that it still reads as cards at 40 pixels.
+const ICON_CARDS = [
+  { variant: "cosmic", number: "NO. 003", rarity: "✦✦✦ LEGEND", yaw: 0, turn: -15, sky: "#35107a, #d13fa0" },
+  { variant: "sport", number: "NO. 002", rarity: "✦✦ EPIC", yaw: 0, turn: 0, sky: "#0a5c7a, #4fd0b8" },
+  { variant: "classic", number: "NO. 001", rarity: "✦ RARE", yaw: 0, turn: 15, sky: "#0d3f9e, #4aa3f0 55%, #ffb054" },
+];
 
 /** Lay the cards out alone on the studio page, wait until every picture is drawn, and take the drawing on a clear ground. */
 async function thumbnailStage(page, cards) {
@@ -195,13 +199,20 @@ async function thumbnailStage(page, cards) {
       art.src = "assets/starship-v3-preview.jpg";
       card.append(art);
       row.append(card);
-      // The whole picture shows (a still card); the icon's card leaves its words out.
-      if (one.quiet) {
+      // The icon's hand of cards: each turned about a point under the hand, the later ones on top, its rocket laid over a sky.
+      if (one.sky) {
+        card.setAttribute("title", "Falcon Heavy");
+        card.setAttribute("subtitle", "Three cores, side by side");
+        card.setAttribute("description", "Height: 70 m · Diameter: 3.66 m · 27 Merlin 1D engines at launch.");
+        card.style.cssText += `;grid-area:1/1;rotate:${one.turn}deg;transform-origin:50% 150%`;
+        art.src = "assets/falcon-heavy-preview.jpg";
+        art.style.cssText = "mix-blend-mode:screen;transform:scale(1.5) translateY(12%)";
         const style = document.createElement("style");
-        style.textContent = ".heading,.subtitle,.description,.footer{color:transparent!important}";
+        style.textContent = `.art{background:linear-gradient(${one.sky})!important;overflow:hidden}`;
         card.shadowRoot.append(style);
       }
     }
+    if (cards[0].sky) row.style.cssText = "display:grid;place-items:center;padding:90px 260px 40px;width:max-content";
     document.body.replaceChildren(row);
   }, cards);
   await page.waitForFunction(() =>
