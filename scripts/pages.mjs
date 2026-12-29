@@ -141,7 +141,7 @@ const PAGES = {
     what: "Card packs",
     ja: "カードのパック",
     description: "Choose a wrapper and watch the cards come out one by one. Pick a card to see it in 3D.",
-    descriptionJa: "包みを選ぶと、カードが1枚ずつ出てきます。カードを選ぶと、模型が3Dで動きます。",
+    descriptionJa: "包みを選ぶと、カードが1枚ずつ出てきます。カードを選ぶと、3Dで見られます。",
     credits: {
       en: "The cards use rocket models and still images from Uchusen Rockets.",
       ja: "カードのロケットの模型と静止画はUchusen Rocketsのものです。",

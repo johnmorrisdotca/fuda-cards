@@ -254,7 +254,7 @@ The framework guide covers Vue's `:cards.prop`, Svelte and Angular's `CUSTOM_ELE
 
 **Card packs.** Choose wax paper, silver film or foil. The pack opens on its own and deals the cards into a stack or fan. Skip the deal or play it again. Select a card or use the left and right arrow keys to move the live 3D view. The other cards show still pictures. [Open a pack](https://johnmorrisdotca.github.io/fuda-cards/demo/packs.html)
 
-**カードのパック。** ろう紙、銀色のフィルム、アルミ箔から包みを選べます。パックが自動で開き、カードが1枚ずつ山や扇の形に並びます。途中でスキップしたり、もう一度開いたりできます。カードを選ぶか、左右の矢印キーで3D表示を切り替えます。ほかのカードは静止画です。[パックを開く](https://johnmorrisdotca.github.io/fuda-cards/demo/packs.html)
+**カードのパック。** ろう紙、銀色のフィルム、アルミ箔から包みを選べます。パックが自動で開き、カードが1枚ずつ配られて、山や扇の形に並びます。途中でスキップしたり、もう一度開いたりできます。カードを選ぶか左右の矢印キーを押すと、3Dで表示するカードが変わります。ほかのカードは静止画です。[パックを開く](https://johnmorrisdotca.github.io/fuda-cards/demo/packs.html)
 
 **Vintage cards.** `demo/vintage.html` shows real 1909 to 1911 hockey and baseball cards whose pictures are in the public domain (Wikimedia Commons and The Met's Open Access, each card's rights checked one by one), loaded from their sources and never shipped; [docs/card-images.md](docs/card-images.md) says what card-picture sources exist, their terms and what was not used.
 

@@ -29,7 +29,7 @@ function showStatus() {
   const opening = selected < 0;
   reveal.textContent = opening ? text("Skip", "スキップ") : text("Open again", "もう一度開く");
   status.textContent = opening
-    ? text(`Opening ${pack.count} cards`, `${pack.count}枚のカードを開いています`)
+    ? text(`Opening ${pack.count} cards`, `パックを開いています（${pack.count}枚）`)
     : `${selected + 1} / ${cards.length} · ${cards[selected].title}`;
 }
 
