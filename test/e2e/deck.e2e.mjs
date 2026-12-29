@@ -342,12 +342,12 @@ test("the displays are buttons, not a drop-down: all ten on screen, at least 48 
         const { context, p } = await open(browser, size, "", { colorScheme: scheme });
         const info = await shadow(
           p,
-          `const b = [...root.querySelectorAll('.displays button')]; const rects = b.map((x) => x.getBoundingClientRect()); const host = root.querySelector('.displays').getBoundingClientRect(); return { n: b.length, minHeight: Math.min(...rects.map((r) => r.height)), minWidth: Math.min(...rects.map((r) => r.width)), checked: b.filter((x) => x.getAttribute('aria-checked') === 'true').map((x) => x.dataset.value), selects: root.querySelectorAll('select').length, spans: Math.max(...rects.map((r) => r.right)) - Math.min(...rects.map((r) => r.left)), host: host.width, bg: getComputedStyle(root.querySelector('.shell')).backgroundColor, roles: new Set(b.map((x) => x.getAttribute('role'))).size, wide: document.documentElement.scrollWidth <= innerWidth };`,
+          `const b = [...root.querySelectorAll('.displays button')]; const rects = b.map((x) => x.getBoundingClientRect()); const host = root.querySelector('.displays').getBoundingClientRect(); return { n: b.length, minHeight: Math.min(...rects.map((r) => r.height)), minWidth: Math.min(...rects.map((r) => r.width)), checked: b.filter((x) => x.getAttribute('aria-checked') === 'true').map((x) => x.dataset.value), selects: root.querySelectorAll('.displays select').length, spans: Math.max(...rects.map((r) => r.right)) - Math.min(...rects.map((r) => r.left)), host: host.width, bg: getComputedStyle(root.querySelector('.shell')).backgroundColor, roles: new Set(b.map((x) => x.getAttribute('role'))).size, wide: document.documentElement.scrollWidth <= innerWidth };`,
         );
         assert.equal(info.n, 10, `${name} ${scheme}`);
         assert.ok(info.minHeight >= 48, `${name} ${scheme}: a button is ${info.minHeight}px high`);
         assert.deepEqual(info.checked, ["deck"]);
-        assert.equal(info.selects, 0, `${name} ${scheme}: no drop-down in the collection`);
+        assert.equal(info.selects, 0, `${name} ${scheme}: no drop-down in the display picker`);
         assert.ok(
           info.spans >= info.host - 2,
           `${name} ${scheme}: the buttons span the width (${info.spans} of ${info.host})`,

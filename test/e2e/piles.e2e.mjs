@@ -1,4 +1,4 @@
-// Browser test: run with `pnpm test:e2e`. Every pile of cards (the collection's Overlapping Deck, Random Draw, Jukebox and Flip Tower, the Fan of Cards,
+// Browser test: run with `pnpm test:e2e`. Every pile of cards (the collection's Overlapping Deck, Random Draw, the Fan of Cards,
 // and `<fuda-card stack>`) turns, fans open and closes back exactly, and has a card taken off it; and everything that moves ends in the same place
 // with Animate on or off.
 
@@ -201,6 +201,33 @@ test("Animate on and off end in exactly the same place, nothing is left running,
       ["one Next", "deck", press("Next →")],
       ["a quick double Next", "deck", press("Next →", 2)],
       ["Next in the rolodex", "rolodex", press("Next →")],
+      ["Next in the story", "story", press("Next →")],
+      ["Next on the wall", "wall", press("Next →")],
+      ["Next in the case", "case", press("Next →")],
+      ...["jukebox", "tower"].map((layout) => [
+        `Next in the ${layout}`,
+        "deck",
+        async (p) => {
+          const host = p.locator("fuda-collection");
+          await host.locator(`[data-value="${layout}"]`).click();
+          await settle(p);
+          if (layout !== "tower" || (await host.getAttribute("animate")) === "off") {
+            await press("Next →")(p);
+            return;
+          }
+          const rotation = await host.evaluate((el) => {
+            const root = el.shadowRoot;
+            root.querySelector(".next").click();
+            const old = root.querySelector('.tower .ghost[data-i="0"]');
+            const turn = old?.getAnimations()[0];
+            if (!turn) return 0;
+            turn.currentTime = turn.effect.getTiming().duration / 2;
+            return new DOMMatrix(getComputedStyle(old).transform).m23;
+          });
+          assert.ok(rotation > 0 && rotation < 1, "the outgoing card turns around its top edge");
+          await host.locator(".tower .ghost").waitFor({ state: "detached" });
+        },
+      ]),
       ["a quick double Next in the spotlight", "spotlight", press("Next →", 2)],
       [
         "Next in the open fan of cards",

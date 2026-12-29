@@ -7,6 +7,28 @@ import {
   parseCollection,
   randomDrawIndex,
 } from "../src/collection.ts";
+import { carouselCards } from "../src/collection-views.ts";
+
+test("the carousel wraps around its centre without duplicating short collections", () => {
+  assert.deepEqual(carouselCards(0, 0, 2), []);
+  assert.deepEqual(carouselCards(0, 1, 2), [{ offset: 0, at: 0 }]);
+  assert.deepEqual(carouselCards(1, 2, 1), [
+    { offset: 0, at: 1 },
+    { offset: 1, at: 0 },
+  ]);
+  assert.deepEqual(carouselCards(0, 6, 2), [
+    { offset: -2, at: 4 },
+    { offset: -1, at: 5 },
+    { offset: 0, at: 0 },
+    { offset: 1, at: 1 },
+    { offset: 2, at: 2 },
+  ]);
+  assert.deepEqual(
+    carouselCards(5, 6, 1).map(({ at }) => at),
+    [4, 5, 0],
+  );
+  assert.deepEqual(carouselCards(5, 6, 0), [{ offset: 0, at: 5 }]);
+});
 
 test("each display has a distinct stable id, and the two dropped names still open a display", () => {
   assert.equal(collectionViews.length, 10);
@@ -34,6 +56,41 @@ test("rejects malformed cards and duplicate ids", () => {
     /Duplicate/,
   );
 });
+test("checks each supplied id, image and collector field before accepting a list", () => {
+  const card = { name: "Hand drawn", image: "./art/blue sky.png" };
+  for (const id of [null, 7, "", "  "]) assert.throws(() => parseCollection([card, { ...card, id }]), /Card 2 id/);
+  assert.throws(() => parseCollection([{ ...card, id: "1" }, card]), /Duplicate card id: 1.*card 2/);
+  assert.throws(() => parseCollection([Object.assign([], card)]), /Card 1 must be an object/);
+  for (const key of ["image", "backImage"])
+    for (const url of ["https://[", "https:", " HTTP: "])
+      assert.throws(() => parseCollection([card, { ...card, [key]: url }]), new RegExp(`Card 2 ${key}`));
+  assert.deepEqual(parseCollection([{ ...card, backImage: "" }]), [{ ...card, id: "0" }]);
+  assert.throws(() => parseCollection([{ ...card, backImage: " " }]), /backImage/);
+  for (const metadata of [null, [], new Date(), { year: -1 }, { quantity: Infinity }, { notes: false }])
+    assert.throws(() => parseCollection([card, { ...card, metadata }]), /Card 2 metadata/);
+});
+
+test("keeps custom pictures and collector details in the usual card format", () => {
+  const card = {
+    id: "print",
+    name: "Print",
+    image: "data:image/png;base64,AA==",
+    backImage: "blob:https://example.org/back",
+    metadata: {
+      set: "Spring",
+      year: 0,
+      number: "001",
+      edition: "First",
+      condition: "Good",
+      grade: "A",
+      quantity: 1,
+      notes: "Gift",
+    },
+  };
+  const object = { id: "pin", name: "Pin", kind: "object", image: "../pin.png" };
+  assert.deepEqual(parseCollection({ cards: [card, object] }), [card, object]);
+});
+
 test("imports collection objects and preserves collector metadata", () => {
   const [card] = parseCollection({
     name: "My cards",

@@ -9,7 +9,7 @@ interface ViewState {
 }
 export interface ZoomControls extends HTMLElement {
   readonly state: ViewState;
-  readonly controller: { readonly startZoom: number };
+  readonly controller: { readonly startZoom: number; freePan: number | undefined };
   view: HTMLElement | undefined;
   set(next: Partial<ViewState>): void;
   readonly turning?: boolean;
@@ -38,10 +38,11 @@ export interface ZoomView {
   setTurnable(on: boolean, never?: boolean): void;
   /** The selector of the items that must be visible at Fit. It can change with the display. */
   items: string;
+  onDraw?: () => void;
   /** Run a change that moves the view (a refit, a pan) so that the view glides to its new place over `ms` instead of jumping; 0 jumps. */
   animated(change: () => void, ms: number): void;
   /** Move the view so the item is in the middle of the stage, gliding over `ms` (0 jumps). Does nothing when the item is not in the view. */
-  reveal(item: Element, ms: number): void;
+  reveal(item: Element | { x: number; y: number }, ms: number): void;
   /** True while the view is turned in 3D. */
   turned(): boolean;
 }
@@ -69,6 +70,7 @@ export function zoomView(stage: HTMLElement, view: HTMLElement, options: ZoomOpt
 
   let box = { w: 0, h: 0, cx: 0, cy: 0, bw: 0, bh: 0 };
   let fit = 1;
+  let stripRatio = 0;
   let turnable = false;
   const self: ZoomView = {
     controls,
@@ -84,9 +86,11 @@ export function zoomView(stage: HTMLElement, view: HTMLElement, options: ZoomOpt
   };
 
   let glide: Animation | undefined;
+  let frame = 0;
   /** A glide that is still running would be measured as if it were the layout, so a new measure ends it first. */
   function settleGlide() {
     if (glide) {
+      cancelAnimationFrame(frame);
       glide.cancel();
       glide = undefined;
     }
@@ -125,12 +129,16 @@ export function zoomView(stage: HTMLElement, view: HTMLElement, options: ZoomOpt
 
   function draw(state: ViewState) {
     const scale = fit * state.zoom;
+    // A long strip can put the last card farther from the centre than the stage allows.
+    const freePan = stripRatio && state.zoom > 1 ? (stripRatio * scale) / 2 : undefined;
+    if (controls.controller.freePan !== freePan) controls.controller.freePan = freePan;
     view.style.transformOrigin = `${box.cx}px ${box.cy}px`;
     const turn = turnable ? ` rotateX(${state.tilt ?? 0}deg) rotateY(${state.yaw ?? 0}deg)` : "";
     // The turn, for the items that must stay square to the reader (they turn the other way by this much).
     view.style.setProperty("--fuda-yaw", turnable ? String(state.yaw ?? 0) : "0");
     view.style.setProperty("--fuda-tilt", turnable ? String(state.tilt ?? 0) : "0");
     view.style.transform = `translate(${box.w / 2 - box.cx + state.panX}px,${box.h / 2 - box.cy + state.panY}px) scale(${scale})${turn}`;
+    self.onDraw?.();
   }
 
   function setTurnable(on: boolean, never = false) {
@@ -153,22 +161,38 @@ export function zoomView(stage: HTMLElement, view: HTMLElement, options: ZoomOpt
     if (ms > 0 && from && from !== "none" && to && from !== to) {
       settleGlide();
       glide = view.animate([{ transform: from }, { transform: to }], { duration: ms, easing: EASE });
+      if (self.onDraw) {
+        const follow = () => {
+          self.onDraw?.();
+          if (glide?.playState === "running" && self.onDraw) frame = requestAnimationFrame(follow);
+        };
+        follow();
+      }
     }
   }
 
-  function reveal(item: Element, ms: number) {
-    animated(() => {
-      measure();
+  function centreItem(item: Element | { x: number; y: number }) {
+    let point: { x: number; y: number };
+    if (item instanceof Element) {
       const previous = view.style.transform;
       view.style.transform = "none";
       const origin = stage.getBoundingClientRect();
       const r = item.getBoundingClientRect();
       view.style.transform = previous;
       if (!r.width) return;
-      const s = fit * controls.state.zoom;
-      const px = r.left + r.width / 2 - origin.left - stage.clientLeft;
-      const py = r.top + r.height / 2 - origin.top - stage.clientTop;
-      controls.set({ panX: -s * (px - box.cx), panY: -s * (py - box.cy) });
+      point = {
+        x: r.left + r.width / 2 - origin.left - stage.clientLeft,
+        y: r.top + r.height / 2 - origin.top - stage.clientTop,
+      };
+    } else point = item;
+    const s = fit * controls.state.zoom;
+    controls.set({ panX: -s * (point.x - box.cx), panY: -s * (point.y - box.cy) });
+  }
+
+  function reveal(item: Element | { x: number; y: number }, ms: number) {
+    animated(() => {
+      measure();
+      centreItem(item);
       draw(controls.state);
     }, ms);
   }
@@ -176,6 +200,8 @@ export function zoomView(stage: HTMLElement, view: HTMLElement, options: ZoomOpt
   function refresh(open = false) {
     measure();
     if (!box.w || !box.h) return;
+    const current = self.minOpen ? view.querySelector(".card[aria-current]") : null;
+    stripRatio = current ? Math.max(box.bw / box.w, box.bh / box.h) : 0;
     fit = Math.min(1, (box.w - 2 * MARGIN) / (box.bw || 1), (box.h - 2 * MARGIN) / (box.bh || 1));
     if (!(fit > 0)) fit = 1;
     controls.setAttribute("zoom-max", String(Math.max(5, Math.ceil(2 / fit))));
@@ -185,15 +211,21 @@ export function zoomView(stage: HTMLElement, view: HTMLElement, options: ZoomOpt
       const scale = Math.max(fit, Math.min(1, self.minOpen));
       controls.setAttribute("zoom", String(scale));
       const s = fit * controls.state.zoom;
-      controls.set({
-        panX: box.bw * s > box.w - 2 * MARGIN ? MARGIN - box.w / 2 + (box.bw * s) / 2 : 0,
-        panY: box.bh * s > box.h - 2 * MARGIN ? MARGIN - box.h / 2 + (box.bh * s) / 2 : 0,
-      });
+      if (current && current !== view.firstElementChild) centreItem(current);
+      else {
+        controls.set({
+          panX: box.bw * s > box.w - 2 * MARGIN ? MARGIN - box.w / 2 + (box.bw * s) / 2 : 0,
+          panY: box.bh * s > box.h - 2 * MARGIN ? MARGIN - box.h / 2 + (box.bh * s) / 2 : 0,
+        });
+      }
     }
     draw(controls.state);
   }
 
-  controls.addEventListener("kazoku-viewchange", (e) => draw((e as CustomEvent<ViewState>).detail));
+  controls.addEventListener("kazoku-viewchange", (e) => {
+    if (self.onDraw) settleGlide();
+    draw((e as CustomEvent<ViewState>).detail);
+  });
   new ResizeObserver(() => refresh()).observe(stage);
   let queued = 0;
   view.addEventListener("transitionend", () => {

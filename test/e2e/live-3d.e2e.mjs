@@ -528,6 +528,31 @@ test("every display of the collection goes live on the card in focus, on the one
       assert.ok(result.width > 10, `${view}: the canvas has a size`);
       assert.equal(result.contexts, 1, `${view}: one context`);
     }
+    const collection = page.locator("#binder");
+    await collection.locator('.displays [data-value="case"]').click();
+    const card = collection.locator(".cabinet .card").first();
+    const position = await collection.evaluate((el) => el.position);
+    await card.press("Enter");
+    await page.waitForFunction(() => window.fudaLive.focused?.classList.contains("scene"));
+    await collection.locator("dialog .scene canvas").waitFor({ timeout: 20000 });
+    assert.equal(await collection.locator("canvas").count(), 1);
+    assert.equal(await page.evaluate(() => window.__kazokuCount.contexts), 1);
+    const setup = await collection.evaluateHandle((el) => el.live);
+    await collection.evaluate((el) => {
+      el.live = null;
+    });
+    assert.equal(await page.evaluate(() => window.fudaLive.focused), undefined);
+    assert.equal(await collection.locator("dialog .scene").count(), 0);
+    assert.equal(await collection.locator("dialog > img.detail").isVisible(), true);
+    await collection.evaluate((el, live) => {
+      el.live = live;
+    }, setup);
+    await setup.dispose();
+    await collection.locator("dialog .scene canvas").waitFor({ timeout: 20000 });
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => !window.fudaLive.focused?.classList.contains("scene"));
+    assert.equal(await collection.locator("dialog canvas").count(), 0);
+    assert.equal(await collection.evaluate((el) => el.position), position);
     assert.deepEqual(problems, []);
     await context.close();
   } finally {

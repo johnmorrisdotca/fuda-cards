@@ -26,25 +26,25 @@ Each needs genuine distinct presentation, responsive layout, selection and keybo
 - [~] Ten display tiles support arrow keys, light and dark themes, and address persistence. The Jukebox and Flip Tower names remain accepted as deck aliases.
 - [~] Binder. Ring and zip covers, clear or black pocket sheets, page sizes and animated page turns are implemented. The binder has software Chromium end-to-end coverage. Real devices and additional browsers remain to be checked.
 - [~] Rolodex: rotating file of index cards.
-- [~] Convention case: angled tiered rows, configurable spacing and overlap, 3D case and full-screen inspection.
-- [x] Jukebox. Removed as a separate display in 0.8.0. `view="jukebox"` opens the deck.
+- [~] Convention case: stepped shelves, up to 10 × 10 cards, adjustable tilt, spacing, overlap, height, frame, lid, lighting and holders. Inspection uses the selected card's live model when supplied.
+- [~] Jukebox: choose it in the deck and select a neighbour to move it to the centre. Select the centre card to inspect it.
 - [~] Random draw: filter by name and sample matching cards; empty and single-match logic tested. Browser interaction verification remains.
-- [~] Vertical story scroll.
-- [~] Sliding gallery wall.
-- [x] Flip tower: dropped in 0.8.0 (no real counterpart; `view="tower"` opens the deck).
-- [~] Spotlight carousel.
-- [~] Card Table (`view="atlas"`) pans and zooms over a finite plane of cards. Large-collection virtualisation remains open.
+- [~] Vertical story scroll: captioned cards with up and down navigation.
+- [~] Sliding gallery wall: framed cards with left and right navigation.
+- [~] Flip tower: choose it in the deck to turn one card at a time around its top edge.
+- [~] Spotlight carousel: a lit round stage with up to two neighbours on each side.
+- [~] Card Table (`view="atlas"`) pans and zooms over a finite plane. Above 160 items it draws a window of pictures and shows a whole-table overview at Fit.
 - [~] Zoom, Fit and pan are available across the ten collection displays, the standalone Rolodex and the Pokémon binder. Pile displays also rotate when they contain cards. Software Chromium coverage includes desktop and phone-sized viewports.
 - [ ] Preserve position and independent controls across selection, flipping, and 3D interaction.
 
 ## Collection data and users
-- [~] JSON imports and host-supplied card records, with optional ids and reverse images. The typed collection element accepts either an array or an object with a `cards` array. Validation rejects incomplete records and missing array entries.
+- [~] JSON imports and host-supplied records accept an array or an object with a `cards` array. Validation checks each item, including supplied ids, image URLs and metadata, before replacing the list. Inspection shows collector details. The new import and inspection tests await a run.
 - [~] Three fictional demo users: two Pokémon collectors and a retro gaming Hako collector; five published Hako SVG URLs returned successful image responses.
 - [~] Named collections saved per demo profile locally, with delete, JSON import/export, legacy import, and storage errors reported; core flows exercised in Chromium. Cross-device sync requires a chosen backend and is not implemented.
 - [~] Pokémon TCGdex set example using API-provided full-card images; verify live API behavior, missing images, source usage rules and back images.
 - [~] Hockey and baseball card pictures (0.6.0): researched (docs/card-images.md): no free card API with showable pictures; public-domain 1909 to 1911 cards from Wikimedia Commons and The Met are in `demo/vintage.html`. Provider adapters for other APIs are not built.
 - [~] Random Draw filters by name. The standalone Pokémon binder filters by name or card number. General collection search, sorting and editing remain open. The input model already accepts quantity, condition, grade and notes.
-- [~] Collection records accept complete card images and flat object images. The host can supply a live scene for an item through `collection.live`. Custom-framed collection records remain planned.
+- [~] Collection records accept custom full-card images and flat object images. The host can supply a live scene through `collection.live`. Per-record frame settings need a separate format decision.
 
 ## Delivery and quality
 - [~] The demos use the shared page frame and the Builder uses the shared embed panel. Static checks cover the generated pages. Browser review of the new layout and controls remains open.

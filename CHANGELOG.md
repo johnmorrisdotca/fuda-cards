@@ -2,10 +2,27 @@
 
 ## Unreleased
 
+## [0.15.0] - 2026-12-29
+
+### Added
+
+- 展示ケースにひな壇状の棚を追加しました。最大10列×10段まで並べられ、傾き、すき間、重なり、素材、照明を調整できます。 / The display case has stepped shelves for up to 10 columns by 10 rows. Adjust the tilt, spacing, overlap, materials and lighting.
+- デッキでジュークボックスとカードめくりを選べます。ジュークボックスでは隣のカードを選ぶと中央に移ります。 / Choose Jukebox or Flip tower in the deck. Select a neighbour in the jukebox to bring it to the centre.
+- 縦スクロールにカード名、ギャラリーに額、スポットライトに円形の台を追加しました。 / Story scroll shows card titles, the gallery wall frames each card and the spotlight carousel has a round stage.
+- カードテーブルでは、161枚以上になると、画面に映る範囲とその周りの画像だけを表示します。全体表示では、各カードの位置を確認できます。 / For 161 or more items, the Card Table draws pictures only near the screen. Fit shows where each card is.
+- 詳細画面に、セット、番号、状態などのコレクション情報を表示します。読み込み時にIDと画像のURLを検査し、問題のある項目を示します。 / Inspection shows collector details. Imports check IDs and image URLs and identify the item with a problem.
+
+### Fixed
+
+- Studio と埋め込みのデモは、最初に明るい色のファルコンヘビーの画像を表示するようになりました。 / The Studio and embed demos start with a light-coloured picture of a Falcon Heavy.
+- 動きをオフにしていても、縦スクロールとギャラリーで「Previous」「Next」を押すと、選んだカードが表示されるようになりました。 / Previous and Next bring the selected card into view in the story and gallery with animation off.
+- 縦スクロールとギャラリーでは、長い列でも最後のカードまで移動できるようになりました。カードを読み込み直しても、選んだカードは見えたままです。 / Story and wall navigation reach the last card in a long strip and keep the selected card in view when the cards reload.
+- 展示ケースでカードの詳細を開いたままライブ3Dを外すと、静止画の表示に戻ります。 / Removing live 3D restores the still image in an open case detail.
+
 ## [0.14.0] - 2026-12-28
 
 - カードのパックのデモでは、パックが自動で開き、カードが1枚ずつ配られて、山や扇の形に並びます。動きを減らす設定では、すべてのカードがすぐに表示されます。 / The card pack demo opens each pack automatically and deals the cards one by one into a stack or fan. With reduced motion, all cards appear at once.
-- 動きを減らす設定で、カードの絵がふわっと現れないようにしました。 / With reduced motion, card art and the Animate button no longer fade.
+- 動きを減らす設定で、カードの絵と「Animate」（絵を動かす）ボタンがふわっと現れたり消えたりしないようにしました。 / With reduced motion, card art and the Animate button no longer fade.
 
 ## 0.13.2 - 2026-12-28
 

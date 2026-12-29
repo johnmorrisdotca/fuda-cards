@@ -2,7 +2,7 @@
 
 import type { CollectionView } from "./collection.js";
 import type { CollectionHost } from "./collection-host.js";
-import { gliding, pages, scrolling } from "./collection-views.js";
+import { gliding, pages } from "./collection-views.js";
 
 /** Where every card is on screen now, by data index. */
 export function snapshotRects(v: HTMLElement) {
@@ -42,9 +42,24 @@ export function playMove(
     enterCards(Array.from(v.querySelectorAll(".card")), ms * 0.7, how.dir);
     return;
   }
-  if (scrolling.includes(view)) {
-    const el = v.querySelector(`[data-i="${host.index}"]`);
-    if (el) host.zoom!.reveal(el, ms);
+  if (view === "tower") {
+    const old = left[0];
+    const stand = v.querySelector(".stand");
+    if (!stand || !old || old.dataset.i === String(host.index) || old.classList.contains("flat")) return;
+    old.classList.add("ghost");
+    old.removeAttribute("aria-current");
+    old.setAttribute("aria-hidden", "true");
+    old.tabIndex = -1;
+    stand.append(old);
+    const turn = old.animate(
+      [
+        { transform: "rotateX(0deg)", opacity: 1 },
+        { transform: `rotateX(${how.dir * 90}deg)`, opacity: 0 },
+      ],
+      { duration: ms, easing: "cubic-bezier(.2,.8,.2,1)" },
+    );
+    const done = () => old.remove();
+    turn.finished.then(done, done);
     return;
   }
   if (!gliding.includes(view) || host.zoom!.turned()) return;
@@ -65,10 +80,12 @@ export function playMove(
       easing: "cubic-bezier(.2,.8,.2,1)",
     });
   }
-  const leaving = v.querySelector(".deck-pile") ?? v;
+  const leaving = v.querySelector(".deck-pile,.stand") ?? v;
   for (const old of left) {
     if (kept.has(old.dataset.i!)) continue;
     old.classList.add("ghost");
+    old.removeAttribute("aria-current");
+    old.setAttribute("aria-hidden", "true");
     old.removeAttribute("role");
     old.tabIndex = -1;
     leaving.append(old);

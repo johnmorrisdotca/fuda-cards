@@ -289,22 +289,22 @@ The list, with the default of each, is in [Accessibility and theming](https://gi
 
 ## Accessibility / アクセシビリティ
 
-The display choices are a radio group with arrow keys; a card in a display is a button named "Inspect" and its name, opened with Enter or Space; every control is at least 48 px; the zoom keys are `+`, `-` and `0`; and with reduced motion the rotation, flip transition, pan, autoplay and live 3D are off while every move still ends in the same place. You supply the `alt` of your pictures. Tested in headless Chromium at a desk and a phone size; see the limits below.
+The display choices are a radio group with arrow keys. Use Enter or Space to inspect a card or centre a neighbour in a carousel. The zoom keys are `+`, `-` and `0`. With reduced motion, rotation, flip transitions, animated pans, autoplay and live 3D are off. You supply the `alt` of your pictures. Tested in headless Chromium at a desk and a phone size. See the limits below.
 
-表示の選択はラジオグループになっており、矢印キーで切り替えられます。表示の中のカードは、「Inspect」とカード名を組み合わせた名前のボタンで、EnterかSpaceで開きます。各操作ボタンは48 px以上で、ズームのキーは`+`、`-`、`0`です。動きの軽減が有効なときは、回転、裏返すときのアニメーション、パン、自動再生、ライブ3Dがオフになりますが、どの操作も同じ位置で終わります。画像の`alt`は利用する側で用意してください。デスクトップとスマートフォンの大きさで、ヘッドレスChromiumで確認しました。下の制限も参照してください。
+表示の選択はラジオグループになっており、矢印キーで切り替えられます。EnterかSpaceでカードの詳細を開いたり、カルーセルの隣のカードを中央に移したりできます。ズームのキーは`+`、`-`、`0`です。動きの軽減が有効なときは、回転、裏返すときのアニメーション、パンのアニメーション、自動再生、ライブ3Dがオフになります。画像の`alt`は利用する側で用意してください。デスクトップとスマートフォンの大きさで、ヘッドレスChromiumで確認しました。下の制限も参照してください。
 
 ## Limits / 制限
 
-- **Early prototype.** Classic, sport and cosmic are exploratory CSS designs, not historically researched recreations or photorealistic materials. The case and rotating displays use CSS perspective rather than fully modelled 3D devices; the atlas is a zoomable, movable plane rather than an unbounded or virtualised canvas.
-  <br>**開発初期の試作品。** Classic、sport、cosmicはCSSで試作したデザインで、史料に基づく再現や、写真のようにリアルな素材の表現には至っていません。ケースと回転する表示では、機器全体を3Dでモデリングする代わりにCSSで遠近感を出しています。アトラスは拡大や移動ができる平面で、範囲が無限に広がったり、表示を仮想化したりするキャンバスではありません。
+- **Early prototype.** Classic, sport and cosmic are exploratory CSS designs, not historically researched recreations or photorealistic materials. The case and rotating displays use CSS perspective rather than fully modelled 3D devices. The Card Table draws up to 160 pictures at a time. Fit shows the positions of all items in a larger collection.
+  <br>**開発初期の試作品。** Classic、sport、cosmicはCSSで試作したデザインで、史料に基づく再現や、写真のようにリアルな素材の表現には至っていません。ケースと回転する表示では、機器全体を3Dでモデリングする代わりにCSSで遠近感を出しています。カードテーブルで一度に表示する画像は最大160枚です。これを超えるときは、全体表示で全項目の位置が見えます。
 - **Tested in headless Chromium only,** drawing in software, at a desk and a phone size. A real phone, Safari and Firefox are not tested, and nothing measures a real GPU.
   <br>**テストはヘッドレスChromiumのみです。** デスクトップとスマートフォンの画面サイズで、ソフトウェア描画を使って確認しています。実機のスマートフォン、Safari、Firefoxではテストしておらず、実際のGPUでの計測も行っていません。
 - **Wear** is not drawn on the images of a collection or on the cards under a stack's top card.
   <br>**傷み**は、コレクション内の画像や、山の一番上より下にあるカードには描きません。
 - **Images are yours.** Fuda hosts none; a missing image or failed request is reported in the demo's page.
   <br>**画像は利用者のものです。** Fudaは画像を配信しません。画像が見つからない場合や取得に失敗した場合は、デモのページに表示します。
-- Scanned-card import, collection-wide filters, editing, large-collection virtualisation and assistive-technology testing are on the roadmap. [Feature roadmap](docs/feature-roadmap.md)
-  <br>スキャンしたカードの取り込み、コレクション全体の絞り込み、編集、大きなコレクションの仮想化、支援技術でのテストを予定しています。[機能ロードマップ](docs/feature-roadmap.md)
+- Scanned-card import, collection-wide filters, editing, large-collection support in the wall and story views and assistive-technology testing are on the roadmap. [Feature roadmap](docs/feature-roadmap.md)
+  <br>スキャンしたカードの取り込み、コレクション全体の絞り込み、編集、ギャラリーと縦スクロールの表示での大きなコレクションへの対応、支援技術でのテストを予定しています。[機能ロードマップ](docs/feature-roadmap.md)
 
 ## Browser and runtime support / 対応ブラウザーと実行環境
 
@@ -331,9 +331,9 @@ The elements' own words (button names, labels) are English today. The documentat
 
 ## Roadmap / ロードマップ
 
-Open work includes API and scanned-card importers, collection filters, live Hako devices, researched period designs, configurable case geometry, large-collection virtualisation and testing in more browsers and on real phones. The live 3D demo already shows Uchusen Rockets in framed cards and in a binder. [Feature roadmap](docs/feature-roadmap.md)
+Open work includes API and scanned-card importers, collection filters, live Hako devices, researched period designs, large-collection support in the wall and story views and testing in more browsers and on real phones. The live 3D demo already shows Uchusen Rockets in framed cards and in a binder. [Feature roadmap](docs/feature-roadmap.md)
 
-APIやスキャンしたカードの取り込み、コレクションの絞り込み、Hako Devicesのライブ表示、資料を調べて当時のデザインを再現すること、展示ケースの形を設定できるようにすること、大きなコレクションの仮想化、より多くのブラウザーや実機のスマートフォンでのテストなどが残っています。ライブ3Dのデモでは、すでにUchusen Rocketsをカード枠に収めて表示し、バインダーにも並べています。[機能ロードマップ](docs/feature-roadmap.md)
+APIやスキャンしたカードの取り込み、コレクションの絞り込み、Hako Devicesのライブ表示、資料を調べて当時のデザインを再現すること、ギャラリーと縦スクロールの表示での大きなコレクションへの対応、より多くのブラウザーや実機のスマートフォンでのテストなどが残っています。ライブ3Dのデモでは、すでにUchusen Rocketsをカード枠に収めて表示し、バインダーにも並べています。[機能ロードマップ](docs/feature-roadmap.md)
 
 ## Architecture / アーキテクチャ
 
@@ -552,6 +552,6 @@ Fuda Cards は、同じサイトのために作られた小さなパッケージ
 
 ## Licence / ライセンス
 
-MIT, Copyright (c) 2026 John Morris: see [LICENSE](LICENSE). The pictures the demos show belong to their owners and are credited in [NOTICE.md](NOTICE.md): the Starship still is CC BY 4.0 (Clarence365's model, see [assets/README.md](assets/README.md)), the hockey and baseball pictures are public domain from Wikimedia Commons and The Met, and the Pokémon card images come from TCGdex when the demo opens and are not licensed by this project.
+MIT, Copyright (c) 2026 John Morris: see [LICENSE](LICENSE). The pictures the demos show belong to their owners and are credited in [NOTICE.md](NOTICE.md): the Starship and Falcon Heavy stills are CC BY 4.0 (models by Clarence365 and Antonio_Adams, see [assets/README.md](assets/README.md)), the hockey and baseball pictures are public domain from Wikimedia Commons and The Met, and the Pokémon card images come from TCGdex when the demo opens and are not licensed by this project.
 
-MITライセンスです（Copyright (c) 2026 John Morris）。[LICENSE](LICENSE)を参照してください。デモの画像はそれぞれの権利者に帰属し、クレジットは[NOTICE.md](NOTICE.md)にあります。Starshipの静止画はCC BY 4.0です（モデルはClarence365氏の作品です。[assets/README.md](assets/README.md)を参照してください）。ホッケーと野球の画像はWikimedia CommonsとThe Metから取得したパブリックドメインの画像です。ポケモンのカード画像はデモを開くとTCGdexから取得し、このプロジェクトのライセンスの対象外です。
+MITライセンスです（Copyright (c) 2026 John Morris）。[LICENSE](LICENSE)を参照してください。デモの画像はそれぞれの権利者に帰属し、クレジットは[NOTICE.md](NOTICE.md)にあります。スターシップとファルコンヘビーの静止画はCC BY 4.0です（モデルはそれぞれClarence365氏とAntonio_Adams氏の作品です。[assets/README.md](assets/README.md)を参照してください）。ホッケーと野球の画像はWikimedia CommonsとThe Metから取得したパブリックドメインの画像です。ポケモンのカード画像はデモを開くとTCGdexから取得し、このプロジェクトのライセンスの対象外です。

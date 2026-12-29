@@ -1,5 +1,6 @@
 import { strict as assert } from "node:assert";
 import { afterAll, beforeAll, test, vi } from "vitest";
+import { caseLayout, casePageCount } from "../src/collection-case.ts";
 
 let FudaCollection;
 beforeAll(async () => {
@@ -59,6 +60,56 @@ test("a shorter replacement clamps the position and a display change returns to 
   element.cards = [];
   element.move(1);
   assert.equal(element.position, 0);
+});
+
+test("case pages use the chosen grid and keep partial pages when set by attribute", () => {
+  const element = new FudaCollection();
+  element.setAttribute("view", "case");
+  element.setAttribute("page-size", "100");
+  assert.deepEqual(caseLayout(element), { cols: 10, rows: 10, per: 100 });
+  element.cards = Array.from({ length: 105 }, (_, index) => ({ name: `Card ${index + 1}`, image: "front.jpg" }));
+  element.move(-1);
+  assert.equal(element.position, 100);
+  element.lang = "en";
+  assert.equal(casePageCount(element, 100), "Page 2 / 2");
+  element.lang = "ja";
+  assert.equal(casePageCount(element, 100), "ページ 2 / 2");
+  element.move(1);
+  assert.equal(element.position, 0);
+  element.caseGrid = { cols: 2, rows: 3 };
+  element.move(1);
+  assert.equal(element.position, 6);
+  element.setAttribute("page-size", "7");
+  element.setAttribute("columns", "3");
+  assert.deepEqual(caseLayout(element), { cols: 3, rows: 3, per: 7 });
+  element.move(1);
+  assert.equal(element.position, 7);
+});
+
+test("the two deck layouts stay local and a display change restores the pile", () => {
+  const element = new FudaCollection();
+  let layout = "jukebox";
+  element.layouts = {
+    get: () => layout,
+    set: (value) => {
+      layout = value;
+    },
+  };
+  element.cards = ["First", "Second", "Third"].map((name) => ({ name, image: "front.jpg" }));
+  assert.equal(element.layout, "jukebox");
+  assert.equal(element.piled, false);
+  element.move(-1);
+  assert.equal(element.position, 2);
+  layout = "tower";
+  assert.equal(element.layout, "tower");
+  assert.equal(element.turnable, false);
+  element.move(1);
+  assert.equal(element.position, 0);
+  element.setAttribute("view", "wall");
+  assert.equal(element.layout, "wall");
+  element.setAttribute("view", "jukebox");
+  assert.equal(element.layout, "deck");
+  assert.equal(element.piled, true);
 });
 
 test("binder navigation wraps to the first card on the last occupied sheet", () => {

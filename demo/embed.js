@@ -10,6 +10,6 @@ for (const [name, value] of query) {
 const art = document.createElement("img");
 art.alt = query.get("title") ?? "";
 const image = query.get("image");
-art.src = image && /^(https?:|data:image\/|\.{0,2}\/)/.test(image) ? image : "../assets/starship-v3-preview.jpg";
+art.src = image && /^(https?:|data:image\/|\.{0,2}\/)/.test(image) ? image : "../assets/falcon-heavy-preview.jpg";
 card.append(art);
 document.body.prepend(card);

@@ -26,6 +26,7 @@ The shared `@johnmorrisdotca/kazoku-ui` controls zoom and pan every collection d
 
 - The controls take every press on the view, including one that starts on a card, so a drag or a pinch works over the cards. A tap that did not move is passed to the card as a click, and the keyboard still opens a focused card with Enter.
 - **Fit** shows every card the view draws, at most at natural size. The wall, story and atlas open at half size or larger and start at their first card; the other views open at Fit. Zoom out goes to 0.4 of Fit.
+- **Card Table** uses five columns for up to 160 items. For larger lists it uses a nearly square layout and keeps at most 160 pictures near the view. When more slots would be needed, one pattern shows their positions. Tap a slot to inspect it, or use Previous and Next to choose a card and press Enter on the overview.
 - Changing the card, the page or the view type is separate from zoom: paging keeps the zoom and the position, zooming keeps the page, and choosing another view type starts that view at its opening size.
 - The controls sit under the view. Keep what is above the viewer short so they are on the first screen; `--fuda-stage-height` sets the view's height.
 
@@ -65,15 +66,17 @@ Options
 
 ## Convention display case
 
+Choose the grid, tilt, spacing, row height and overlap below the stage. The shelves step forward in depth. Choose a glass or acrylic lid, wood or metal frame, warm or cool light and optional holders. Use Fit to see the whole case. Select a card to inspect it and close the detail to return to the same page and zoom.
+
 - A three-dimensional tabletop showcase with cards on angled, stepped risers, inspired by convention and card-shop cases. Configurable rows and columns (including 10 × 10), tilt, spacing, row height and overlap; avoid assuming one fixed industry layout.
 - Configurable case materials and appearance: glass or clear acrylic lid, frame, lighting and optional graded holders. Keep reflections from hiding card content.
 - Browse the case using touch or pointer, with keyboard-accessible card selection and a reduced-motion option. Select any card to open a large, full-screen-style detail view, then return to the same position. Preserve card flip controls and interaction with a 3D model inside the selected card.
 - Support a responsive alternative for small displays and large collections; avoid rendering a separate active 3D viewer per card at once. The host controls the collection and card content.
 - Research: [angled modular display risers](https://boxboy.co/products/modular-display-risers), [staggered rear rows](https://dhoptcg.com/?product=glass-display-shelves), and [a 13-column, 7-row cabinet](https://www.jz-shop.com.tw/en/graded-card-display-case-slim). These examples show different capacities, so dimensions and overlap should remain adjustable.
 
-## Jukebox-style display (dropped in 0.8.0)
+## Jukebox and flip tower
 
-A jukebox plays records, not cards, and the display drew the deck's pile of three cards, so it was removed (see the real-life audit above). `view="jukebox"` still opens the deck.
+Choose Jukebox or Flip tower under Deck layout. In the jukebox, select a neighbour to bring it to the centre. Select the centre card to inspect it. The tower turns one card at a time around its top edge. Use Up and Down to move between cards. The old `view="jukebox"` and `view="tower"` links open the pile.
 
 ## Feeling lucky
 

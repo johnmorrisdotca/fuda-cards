@@ -3,6 +3,7 @@ import { binderCovers } from "./binder.js";
 import { createChoice } from "./choice.js";
 import { collectionViews, randomDrawIndex } from "./collection.js";
 import { writeAddress } from "./collection-address.js";
+import { caseControls } from "./collection-case.js";
 import type { CollectionHost } from "./collection-host.js";
 import { icon } from "./collection-icons.js";
 import { COLLECTION_CSS, COLLECTION_SHELL } from "./collection-styles.js";
@@ -28,6 +29,18 @@ export function buildControls(host: CollectionHost) {
     },
   });
   host.q(".displays").append(host.tiles.element);
+  const ja = (host.lang || document.documentElement.lang).startsWith("ja");
+  host.layouts = createChoice({
+    label: ja ? "デッキの表示" : "Deck layout",
+    value: "deck",
+    options: [
+      { value: "deck", label: ja ? "山札" : "Pile", icon: icon("deck") },
+      { value: "jukebox", label: ja ? "ジュークボックス" : "Jukebox", icon: icon("jukebox") },
+      { value: "tower", label: ja ? "カードめくり" : "Flip tower", icon: icon("tower") },
+    ],
+    onChange: () => host.render(true, { kind: "view", dir: 1 }),
+  });
+  host.q(".opts").after(host.layouts.element, caseControls(host));
   host.landing = createChoice({
     label: "A card taken off lands",
     value: host.land,
@@ -128,30 +141,48 @@ export function buildControls(host: CollectionHost) {
     items: ".card,.slot",
     theme: host.getAttribute("theme") ?? undefined,
   });
-  let startX = 0;
+  let start: { x: number; y: number } | undefined;
   stage.addEventListener(
     "touchstart",
     (e) => {
-      if (e.touches.length === 1) startX = e.touches[0].clientX;
+      start = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : undefined;
     },
     { passive: true },
   );
   stage.addEventListener(
     "touchend",
     (e) => {
-      if (!host.stacked || host.piled || host.zoom!.zoomed() || e.changedTouches.length !== 1) return;
-      const dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) > 45) {
+      const from = start;
+      start = undefined;
+      if (!from || host.piled || host.layout === "atlas" || !host.data.length || e.changedTouches.length !== 1) return;
+      const { state, controller } = host.zoom!.controls;
+      if (state.zoom > Math.max(1, controller.startZoom) * 1.05) return;
+      const dx = e.changedTouches[0].clientX - from.x;
+      const dy = e.changedTouches[0].clientY - from.y;
+      const vertical = host.layout === "story" || host.layout === "tower";
+      const distance = vertical ? dy : dx;
+      if (Math.abs(distance) > 45 && Math.abs(distance) > Math.abs(vertical ? dx : dy)) {
         if (e.cancelable) e.preventDefault();
-        host.move(dx < 0 ? 1 : -1);
+        host.move(distance < 0 ? 1 : -1);
       }
     },
     { passive: false },
   );
-  stage.addEventListener("keydown", (e: KeyboardEvent) => {
-    if (!host.stacked || host.piled || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
-    e.preventDefault();
-    host.move(e.key === "ArrowRight" ? 1 : -1);
-    host.q(".stack .card:last-child")?.focus();
-  });
+  stage.addEventListener(
+    "keydown",
+    (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (host.piled || host.layout === "atlas" || !host.data.length) return;
+      const vertical = host.layout === "story" || host.layout === "tower";
+      const next = vertical ? "ArrowDown" : "ArrowRight";
+      const prev = vertical ? "ArrowUp" : "ArrowLeft";
+      if (e.key !== next && e.key !== prev) return;
+      e.preventDefault();
+      e.stopPropagation();
+      host.move(e.key === next ? 1 : -1);
+      const target = host.q(".card[aria-current]") ?? host.q(`.card[data-i="${host.index}"]`);
+      target?.focus({ preventScroll: true });
+    },
+    true,
+  );
 }

@@ -55,10 +55,10 @@ const api = familyEmbedBuilder({
 /** What a card starts with, so that the first code and preview are a card and not an empty frame. */
 const INITIAL = {
   card: {
-    title: "Explorer One",
+    title: "Falcon Heavy",
     category: "ROCKET",
-    subtitle: "Falcon 9 Block 5",
-    description: "A first stage that lands itself.",
+    subtitle: "Centre core + 2 side boosters",
+    description: "Height: 70 m · Width: 12.2 m · 27 Merlin 1D engines on three cores.",
     motion: "pan",
   },
   collection: { view: "deck" },
@@ -98,7 +98,7 @@ function drawPreview() {
   if (maker === "card") {
     const art = document.createElement("img");
     art.alt = "";
-    art.src = picture(2);
+    art.src = "assets/falcon-heavy-preview.jpg";
     element.append(art);
   } else element.cards = SAMPLE;
   stage.replaceChildren(element);

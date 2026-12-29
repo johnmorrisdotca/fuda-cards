@@ -22,7 +22,7 @@ async function load(browser, size, [scriptDelay, artDelay], throttle) {
   const context = await browser.newContext({ viewport: size, deviceScaleFactor: 1, serviceWorkers: "block" });
   const page = await context.newPage();
   await offline(page);
-  await page.route(/\/assets\/starship-v3-preview\.jpg$/, async (route) => {
+  await page.route(/\/assets\/falcon-heavy-preview\.jpg$/, async (route) => {
     await sleep(artDelay);
     route.fulfill({ contentType: "image/svg+xml", body: art });
   });

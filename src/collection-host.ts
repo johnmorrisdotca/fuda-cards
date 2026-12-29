@@ -1,5 +1,6 @@
 import type { ChoiceHandle } from "./choice.js";
 import type { CollectionCard, CollectionView } from "./collection.js";
+import type { CollectionLive } from "./collection-element.js";
 import type { FanPlace, Timing } from "./pile.js";
 import type { ZoomView } from "./zoom.js";
 
@@ -21,10 +22,14 @@ export interface CollectionHost extends HTMLElement {
   index: number;
   pageSize: number;
   selected: CollectionCard | null;
+  live: CollectionLive | null;
+  detailOff?: () => void;
   back: boolean;
   drawFilter: string;
   zoom: ZoomView | null;
   tiles?: ChoiceHandle;
+  layouts?: ChoiceHandle;
+  caseGrid?: { cols: number; rows: number };
   landing?: ChoiceHandle;
   fanChoice?: ChoiceHandle;
   animateChoice?: ChoiceHandle;
@@ -37,9 +42,9 @@ export interface CollectionHost extends HTMLElement {
   addressTimer: number;
   fanPlaces: FanPlace[];
   readonly currentView: CollectionView;
+  readonly layout: CollectionView;
   readonly land: "face-up" | "face-down";
   readonly fanOpen: boolean;
-  readonly stacked: boolean;
   readonly piled: boolean;
   readonly hasCards: boolean;
   readonly turnable: boolean;

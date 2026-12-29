@@ -30,9 +30,10 @@ An example supported collection format:
 ```
 
 - **What an item is.** `kind` is `"card"` (the default: a collection written without it is all cards, as before) or `"object"`. A card is flat and thin with a back, so it turns in 3D, can be seen from behind and lands turned over when taken off a pile. An object is a picture of a thing that is not a card (a games console, a trophy): it has no back and no thickness, so it never turns over, is never seen edge-on or from behind, and always lands facing up. No angle, tilt, Auto-turn or "turned over" landing is offered for a collection with no card in it, and an angle in the address is dropped. In a mixed collection the controls are there for the cards, and the objects stay square to the reader. Objects can still be fanned open (a flat layout) and taken off a pile (they fly across and land facing up). A real 3D object would be a third kind, once an item can carry one.
-- Represent photographed or scanned cards as full-card front and back images, so collectors can display what they already own. Alternatively, use a Fuda frame with a separate image or host-provided interactive artwork in its window.
+- Supply the finished front and back pictures for a custom design, including any frame. For interactive artwork, use the host's `collection.live` callback to choose the scene for each item.
 - Keep collector details optional: set, year, card number, edition, condition, grade, quantity, notes, and other metadata. Do not assume every item has a market price or grade.
-- Use unique ids to identify cards. Without an id, the parser uses the item's zero-based position. `parseCollection` validates the whole input before returning a normalised array, and a failed assignment keeps the previous collection.
+- Use unique, non-blank string ids. Without an id, the parser uses the item's zero-based position. `parseCollection` checks the whole input, including the syntax of relative and absolute image URLs. A failed assignment keeps the previous collection.
+- Inspection shows the supplied collector details as text. A card can show its reverse image. An object always shows its front.
 - Allow host-supplied visual content, including interactive 3D elements, in addition to serializable image references; JSON alone cannot contain a live 3D viewer.
 - All ten displays consume the same normalised collection. The Random Draw view filters by name.
 

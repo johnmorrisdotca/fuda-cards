@@ -118,7 +118,7 @@ export type CollectionCardInput = Omit<CollectionCard, "id"> & { id?: string };
  */
 export const isCard = (card: Pick<CollectionCard, "kind">): boolean => card.kind !== "object";
 /**
- * The ten displays, in the order the buttons show them, each with the label on its button. `jukebox` and `tower` were two more names for the deck's pile of cards (no real counterpart for cards, and the same drawing), so they are no longer offered; see {@link collectionViewAliases}.
+ * The ten displays, in the order the buttons show them, each with the label on its button. The deck has a choice of pile, jukebox or flip tower. The older names `jukebox` and `tower` still open the pile. See {@link collectionViewAliases}.
  *
  * @example
  * ```ts
@@ -176,20 +176,29 @@ export function parseCollection(input: unknown): CollectionCard[] {
   if (!Array.isArray(value)) throw new Error("Collection must be an array or an object containing a cards array.");
   const ids = new Set<string>();
   return Array.from(value, (item: unknown, i: number) => {
-    if (!item || typeof item !== "object") throw new Error(`Card ${i + 1} must be an object.`);
+    if (!item || typeof item !== "object" || Array.isArray(item)) throw new Error(`Card ${i + 1} must be an object.`);
     const c = item as Record<string, unknown>;
     if (typeof c.name !== "string" || !c.name.trim() || typeof c.image !== "string" || !c.image.trim())
       throw new Error(`Card ${i + 1} needs a name and image URL.`);
-    const id = typeof c.id === "string" && c.id ? c.id : String(i);
-    if (ids.has(id)) throw new Error(`Duplicate card id: ${id}`);
+    if (c.id !== undefined && (typeof c.id !== "string" || !c.id.trim()))
+      throw new Error(`Card ${i + 1} id must be a non-empty string.`);
+    const id = c.id ?? String(i);
+    if (ids.has(id)) throw new Error(`Duplicate card id: ${id} (card ${i + 1}).`);
     ids.add(id);
-    if (c.backImage !== undefined && typeof c.backImage !== "string")
-      throw new Error(`Card ${i + 1} backImage must be a URL.`);
+    for (const key of ["image", "backImage"] as const) {
+      const url = c[key];
+      if (url === undefined || (key === "backImage" && url === "")) continue;
+      if (typeof url === "string" && url.trim()) {
+        const absolute = /^[a-z][a-z\d+.-]*:/i.test(url.trim().replace(/[\t\n\r]/g, ""));
+        if (URL.canParse(url, absolute ? undefined : "https://example.invalid/")) continue;
+      }
+      throw new Error(`Card ${i + 1} ${key} must be a URL.`);
+    }
     if (c.kind !== undefined && !collectionKinds.includes(c.kind as CollectionKind))
       throw new Error(`Card ${i + 1} kind must be "card" or "object".`);
     let metadata: CollectionMetadata | undefined;
     if (c.metadata !== undefined) {
-      if (!c.metadata || typeof c.metadata !== "object" || Array.isArray(c.metadata))
+      if (Object.prototype.toString.call(c.metadata) !== "[object Object]")
         throw new Error(`Card ${i + 1} metadata must be an object.`);
       const m = c.metadata as Record<string, unknown>;
       for (const key of ["set", "number", "edition", "condition", "grade", "notes"])
