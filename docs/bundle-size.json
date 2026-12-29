@@ -3,16 +3,16 @@
   "entries": {
     ".": {
       "minified": 13533,
-      "gzip": 5511
+      "gzip": 5558
     },
     "./element": {
       "minified": 25646,
-      "gzip": 8536,
+      "gzip": 8570,
       "chunks": {
         "count": 4,
         "minified": 20232,
-        "gzip": 8608,
-        "largestGzip": 4074
+        "gzip": 8652,
+        "largestGzip": 4084
       }
     },
     "./element/define": {
@@ -21,27 +21,27 @@
       "chunks": {
         "count": 3,
         "minified": 20005,
-        "gzip": 8412,
-        "largestGzip": 4095
+        "gzip": 8455,
+        "largestGzip": 4103
       }
     },
     "./live-3d": {
       "minified": 3031,
-      "gzip": 1457,
+      "gzip": 1458,
       "chunks": {
         "count": 1,
         "minified": 12479,
-        "gzip": 5058,
-        "largestGzip": 5058
+        "gzip": 5087,
+        "largestGzip": 5087
       }
     },
     "./collection": {
       "minified": 3873,
-      "gzip": 1696
+      "gzip": 1703
     },
     "./collection-element": {
       "minified": 142094,
-      "gzip": 45462
+      "gzip": 45840
     }
   }
 }
