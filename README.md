@@ -552,6 +552,6 @@ Fuda Cards は、同じサイトのために作られた小さなパッケージ
 
 ## Licence / ライセンス
 
-MIT, Copyright (c) 2026 John Morris: see [LICENSE](LICENSE). The pictures the demos show belong to their owners and are credited in [NOTICE.md](NOTICE.md): the Starship still is CC BY 4.0 (Clarence365's model, see [assets/README.md](assets/README.md)), the hockey and baseball pictures are public domain from Wikimedia Commons and The Met, and the Pokémon card images come from TCGdex when the demo opens and are not licensed by this project.
+MIT, Copyright (c) 2026 John Morris: see [LICENSE](LICENSE). The pictures the demos show belong to their owners and are credited in [NOTICE.md](NOTICE.md): the Starship and Falcon Heavy stills are CC BY 4.0 (models by Clarence365 and Antonio_Adams, see [assets/README.md](assets/README.md)), the hockey and baseball pictures are public domain from Wikimedia Commons and The Met, and the Pokémon card images come from TCGdex when the demo opens and are not licensed by this project.
 
-MITライセンスです（Copyright (c) 2026 John Morris）。[LICENSE](LICENSE)を参照してください。デモの画像はそれぞれの権利者に帰属し、クレジットは[NOTICE.md](NOTICE.md)にあります。Starshipの静止画はCC BY 4.0です（モデルはClarence365氏の作品です。[assets/README.md](assets/README.md)を参照してください）。ホッケーと野球の画像はWikimedia CommonsとThe Metから取得したパブリックドメインの画像です。ポケモンのカード画像はデモを開くとTCGdexから取得し、このプロジェクトのライセンスの対象外です。
+MITライセンスです（Copyright (c) 2026 John Morris）。[LICENSE](LICENSE)を参照してください。デモの画像はそれぞれの権利者に帰属し、クレジットは[NOTICE.md](NOTICE.md)にあります。Starshipとファルコンヘビーの静止画はCC BY 4.0です（モデルはそれぞれClarence365氏とAntonio_Adams氏の作品です。[assets/README.md](assets/README.md)を参照してください）。ホッケーと野球の画像はWikimedia CommonsとThe Metから取得したパブリックドメインの画像です。ポケモンのカード画像はデモを開くとTCGdexから取得し、このプロジェクトのライセンスの対象外です。

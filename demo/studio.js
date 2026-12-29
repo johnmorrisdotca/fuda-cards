@@ -14,10 +14,10 @@ const view = $("#view");
 
 // What the Studio starts with: the rocket on a gold card that turns on its own, nothing else chosen.
 const START = {
-  title: "Starship Block 3",
+  title: "Falcon Heavy",
   category: "ROCKET",
-  subtitle: "Starship + Super Heavy",
-  description: "Height: 124.4 m · Diameter: 9 m · 33 Raptor 3 booster engines.",
+  subtitle: "Centre core + 2 side boosters",
+  description: "Height: 70 m · Width: 12.2 m · 27 Merlin 1D engines on three cores.",
   motion: "pan",
   "card-spin": "center",
 };

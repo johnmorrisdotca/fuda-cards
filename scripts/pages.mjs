@@ -57,8 +57,8 @@ function links(page) {
 }
 
 const rocket = {
-  en: "The Starship picture is based on a CC BY 4.0 model.",
-  ja: "スターシップの画像はCC BY 4.0のモデルをもとにしています。",
+  en: "The Falcon Heavy picture is based on a CC BY 4.0 model.",
+  ja: "ファルコンヘビーの画像はCC BY 4.0のモデルをもとにしています。",
 };
 const PAGES = {
   index: {
