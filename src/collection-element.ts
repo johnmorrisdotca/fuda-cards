@@ -257,9 +257,10 @@ export class FudaCollection extends HTMLElement {
         this.q(".count").textContent = `${this.index + 1} / ${this.data.length}`;
         const t = this.timeVars();
         this.zoom.reveal(card, t.on ? t.ms : 0);
+        return;
       }
-      return;
     }
+    // A long Card Table may not have drawn the card yet: the redraw goes to its place.
     this.render(false, { kind: "move", dir: n > 0 ? 1 : -1 });
   }
   /** @internal */

@@ -233,15 +233,16 @@ test("a Card Table keeps its picture limit during a jump and ignores gaps at Fit
   const browser = await launch();
   const server = serve(PORT);
   try {
-    const { p, problems } = await open(browser, { width: 1280, height: 1600 }, "/demo/collections.html", {
+    const { p, problems } = await open(browser, { width: 2200, height: 2000 }, "/demo/collections.html", {
       reducedMotion: "reduce",
     });
     const viewer = p.locator("fuda-collection");
     const peak = await viewer.evaluate((c) => {
       const root = c.shadowRoot;
       const stage = root.querySelector(".stage");
-      stage.style.width = "1100px";
-      stage.style.height = "950px";
+      // A card that is jumped to is brought towards the middle, so a corner holds 15 by 10 pictures on a stage this size.
+      stage.style.width = "2060px";
+      stage.style.height = "1000px";
       c.setAttribute("view", "atlas");
       const image = c.cards[0].image;
       c.cards = Array.from({ length: 10000 }, (_, i) => ({ name: `Card ${i + 1}`, image }));
