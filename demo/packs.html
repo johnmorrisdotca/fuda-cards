@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>fuda-card:where(:not(:defined)){display:inline-block;width:300px;aspect-ratio:2.5/3.5;overflow:hidden;visibility:hidden}fuda-collection:where(:not(:defined)){display:block;min-height:calc(var(--fuda-stage-height,clamp(300px,calc(100svh - 440px),620px)) + 380px)}</style>
+  <!--frame:head-->
+  <link rel="stylesheet" href="packs.css">
+</head>
+<body>
+<main>
+  <!--frame:header-->
+  <div class="fam-actions pack-controls">
+    <select class="fam-field" id="pack"></select>
+    <div class="fam-seg" id="layouts" role="group">
+      <button type="button" data-layout="stack" data-text-en="Stack" data-text-ja="山">Stack</button>
+      <button type="button" data-layout="fan" data-text-en="Fan" data-text-ja="扇">Fan</button>
+    </div>
+    <button class="fam-button" type="button" id="reveal" data-primary="true"></button>
+  </div>
+  <div class="fam-actions pack-controls">
+    <button class="fam-button" type="button" id="previous" disabled data-text-en="Previous" data-text-ja="前へ">Previous</button>
+    <button class="fam-button" type="button" id="next" disabled data-text-en="Next" data-text-ja="次へ">Next</button>
+    <span role="status" id="status"></span>
+  </div>
+  <div class="fam-felt" id="table" aria-busy="true">
+    <div id="wrapper" aria-hidden="true"><div class="flap"></div></div>
+  </div>
+  <p><a id="source" data-text-en="Source for the card count" data-text-ja="枚数の出典">Source for the card count</a></p>
+  <!--frame:credits-->
+</main>
+<script type="importmap">{"imports":{
+  "@johnmorrisdotca/kazoku-ui/view-controls/define":"../node_modules/@johnmorrisdotca/kazoku-ui/dist/view-controls/define.js",
+  "@johnmorrisdotca/kazoku-ui/renderer":"../node_modules/@johnmorrisdotca/kazoku-ui/dist/renderer/index.js",
+  "three":"../node_modules/three/build/three.module.js",
+  "three/addons/":"../node_modules/three/examples/jsm/"
+}}</script>
+<script type="module" src="packs.js"></script>
+<!--frame:script-->
+</body>
+</html>
