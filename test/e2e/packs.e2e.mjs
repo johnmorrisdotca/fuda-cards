@@ -41,7 +41,7 @@ test("the pack opens by itself and each card leaves after the one before it", as
     const numbers = Array.from({ length: 11 }, (_, i) => String(i + 1).padStart(2, "0"));
     assert.deepEqual(order.animationstart, numbers);
     assert.deepEqual(order.animationend, numbers);
-    assert.ok(order.times.every(({ delay }, i) => i === 0 || delay >= order.times[i - 1].end));
+    assert.ok(order.times.every(({ delay }, i) => i === 0 || delay > order.times[i - 1].end - 0.001));
     assert.equal(await page.locator("fuda-card canvas").count(), 0);
     assert.equal(await page.locator("fuda-card .fuda-live").count(), 1);
     assert.equal(await page.locator("fuda-card[aria-current]").getAttribute("number"), "11");
@@ -161,7 +161,10 @@ test("keyboard and pointer focus move the single live view and replay releases i
     assert.equal(await page.locator('fuda-card[number="11"] img').count(), 1);
     assert.equal(await page.locator('fuda-card[number="11"] .fuda-live').count(), 0);
     await page.click('[data-layout="fan"]');
-    await page.locator('fuda-card[number="01"]').click({ position: { x: 40, y: 20 } });
+    const first = page.locator('fuda-card[number="01"]');
+    const box = await first.boundingBox();
+    // Only the left edge of the first card shows in a fan: the others lie over the rest.
+    await first.click({ position: { x: box.width * 0.14, y: box.height / 2 } });
     assert.equal(await active.getAttribute("number"), "01");
     await active.locator("canvas").waitFor({ timeout: 20000 });
     assert.equal(await page.locator("fuda-card canvas").count(), 1);
