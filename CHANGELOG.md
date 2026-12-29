@@ -11,6 +11,8 @@
 ### Fixed
 
 - 動きをオフにしても、縦スクロールとギャラリーで前後のカードに移動できます。 / Previous and Next bring the selected card into view in the story and gallery with animation off.
+- 縦スクロールとギャラリーでは、長い列の最後まで移動でき、カードを読み直しても選んだカードが見えます。 / Story and wall navigation reach the last card in a long strip and keep the selected card in view when the cards reload.
+- 展示ケースで3D表示を外すと、開いているカードに静止画が戻ります。 / Removing live 3D restores the still image in an open case detail.
 
 ## 0.13.2 - 2026-12-28
 

@@ -9,7 +9,7 @@ interface ViewState {
 }
 export interface ZoomControls extends HTMLElement {
   readonly state: ViewState;
-  readonly controller: { readonly startZoom: number };
+  readonly controller: { readonly startZoom: number; freePan: number | undefined };
   view: HTMLElement | undefined;
   set(next: Partial<ViewState>): void;
   readonly turning?: boolean;
@@ -69,6 +69,7 @@ export function zoomView(stage: HTMLElement, view: HTMLElement, options: ZoomOpt
 
   let box = { w: 0, h: 0, cx: 0, cy: 0, bw: 0, bh: 0 };
   let fit = 1;
+  let stripRatio = 0;
   let turnable = false;
   const self: ZoomView = {
     controls,
@@ -125,6 +126,9 @@ export function zoomView(stage: HTMLElement, view: HTMLElement, options: ZoomOpt
 
   function draw(state: ViewState) {
     const scale = fit * state.zoom;
+    // A long strip can put the last card farther from the centre than the stage allows.
+    const freePan = stripRatio && state.zoom > 1 ? (stripRatio * scale) / 2 : undefined;
+    if (controls.controller.freePan !== freePan) controls.controller.freePan = freePan;
     view.style.transformOrigin = `${box.cx}px ${box.cy}px`;
     const turn = turnable ? ` rotateX(${state.tilt ?? 0}deg) rotateY(${state.yaw ?? 0}deg)` : "";
     // The turn, for the items that must stay square to the reader (they turn the other way by this much).
@@ -156,19 +160,23 @@ export function zoomView(stage: HTMLElement, view: HTMLElement, options: ZoomOpt
     }
   }
 
+  function centreItem(item: Element) {
+    const previous = view.style.transform;
+    view.style.transform = "none";
+    const origin = stage.getBoundingClientRect();
+    const r = item.getBoundingClientRect();
+    view.style.transform = previous;
+    if (!r.width) return;
+    const s = fit * controls.state.zoom;
+    const px = r.left + r.width / 2 - origin.left - stage.clientLeft;
+    const py = r.top + r.height / 2 - origin.top - stage.clientTop;
+    controls.set({ panX: -s * (px - box.cx), panY: -s * (py - box.cy) });
+  }
+
   function reveal(item: Element, ms: number) {
     animated(() => {
       measure();
-      const previous = view.style.transform;
-      view.style.transform = "none";
-      const origin = stage.getBoundingClientRect();
-      const r = item.getBoundingClientRect();
-      view.style.transform = previous;
-      if (!r.width) return;
-      const s = fit * controls.state.zoom;
-      const px = r.left + r.width / 2 - origin.left - stage.clientLeft;
-      const py = r.top + r.height / 2 - origin.top - stage.clientTop;
-      controls.set({ panX: -s * (px - box.cx), panY: -s * (py - box.cy) });
+      centreItem(item);
       draw(controls.state);
     }, ms);
   }
@@ -176,6 +184,8 @@ export function zoomView(stage: HTMLElement, view: HTMLElement, options: ZoomOpt
   function refresh(open = false) {
     measure();
     if (!box.w || !box.h) return;
+    const current = self.minOpen ? view.querySelector(".card[aria-current]") : null;
+    stripRatio = current ? Math.max(box.bw / box.w, box.bh / box.h) : 0;
     fit = Math.min(1, (box.w - 2 * MARGIN) / (box.bw || 1), (box.h - 2 * MARGIN) / (box.bh || 1));
     if (!(fit > 0)) fit = 1;
     controls.setAttribute("zoom-max", String(Math.max(5, Math.ceil(2 / fit))));
@@ -185,10 +195,13 @@ export function zoomView(stage: HTMLElement, view: HTMLElement, options: ZoomOpt
       const scale = Math.max(fit, Math.min(1, self.minOpen));
       controls.setAttribute("zoom", String(scale));
       const s = fit * controls.state.zoom;
-      controls.set({
-        panX: box.bw * s > box.w - 2 * MARGIN ? MARGIN - box.w / 2 + (box.bw * s) / 2 : 0,
-        panY: box.bh * s > box.h - 2 * MARGIN ? MARGIN - box.h / 2 + (box.bh * s) / 2 : 0,
-      });
+      if (current && current !== view.firstElementChild) centreItem(current);
+      else {
+        controls.set({
+          panX: box.bw * s > box.w - 2 * MARGIN ? MARGIN - box.w / 2 + (box.bw * s) / 2 : 0,
+          panY: box.bh * s > box.h - 2 * MARGIN ? MARGIN - box.h / 2 + (box.bh * s) / 2 : 0,
+        });
+      }
     }
     draw(controls.state);
   }

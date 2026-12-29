@@ -132,6 +132,7 @@ export class FudaCollection extends HTMLElement {
   set live(value: CollectionLive | null) {
     this.liveSetup = value;
     this.render();
+    if ((this.detailOff || this.layout === "case") && this.root.querySelector("dialog")?.open) renderDetail(this);
   }
   get live() {
     return this.liveSetup;

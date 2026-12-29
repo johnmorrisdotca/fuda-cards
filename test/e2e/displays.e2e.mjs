@@ -23,7 +23,7 @@ test("case, carousels and scrolling displays keep the reader's place on a desk a
           },
           { length, image },
         );
-      const choose = (value) => host.locator(`[data-value="${value}"]`).click();
+      const choose = (value) => host.locator(`.displays [data-value="${value}"]`).click();
       const current = host.locator(".card[aria-current]");
       const position = () => host.evaluate((el) => el.position);
       const dialog = host.locator("dialog");
@@ -76,11 +76,20 @@ test("case, carousels and scrolling displays keep the reader's place on a desk a
       await dialog.waitFor({ state: "hidden" });
       assert.equal(await position(), 100);
       assert.equal(await view.evaluate((v) => v.style.transform), transform);
+      for (const modifier of ["altKey", "ctrlKey", "metaKey"]) {
+        const allowed = await last.evaluate((card, key) =>
+          card.dispatchEvent(
+            new KeyboardEvent("keydown", { key: "ArrowLeft", [key]: true, bubbles: true, cancelable: true }),
+          ),
+        );
+        assert.equal(allowed, true);
+        assert.equal(await position(), 100);
+      }
       await last.press("ArrowRight");
       assert.equal(await position(), 0);
 
       await choose("deck");
-      await choose("jukebox");
+      await host.locator('[data-value="jukebox"]').click();
       assert.equal(await host.getAttribute("view"), "deck");
       assert.equal(await host.locator(".jukebox .card").count(), 3);
       await host.locator('.card[data-offset="-1"]').click();
@@ -92,7 +101,7 @@ test("case, carousels and scrolling displays keep the reader's place on a desk a
       await dialog.getByRole("button", { name: "Close" }).click();
       assert.equal(await position(), 100);
 
-      await choose("tower");
+      await host.locator('[data-value="tower"]').click();
       assert.equal(await host.locator(".tower .card").count(), 1);
       await current.press("ArrowDown");
       assert.equal(await position(), 0);
@@ -122,14 +131,23 @@ test("case, carousels and scrolling displays keep the reader's place on a desk a
         assert.equal(await position(), 11);
         assert.equal(await current.getAttribute("data-i"), "11");
         assert.equal(await first.evaluate((el) => el.isConnected), true);
-        const distance = await current.evaluate((el, axis) => {
-          const stage = el.closest(".stage").getBoundingClientRect();
-          const card = el.getBoundingClientRect();
-          const size = axis === "x" ? "width" : "height";
-          return Math.abs(card[axis] + card[size] / 2 - stage[axis] - stage[size] / 2);
-        }, axis);
-        assert.ok(distance < 2, `${name} ${display}: selected card is centred`);
+        const distance = () =>
+          current.evaluate((el, axis) => {
+            const stage = el.closest(".stage").getBoundingClientRect();
+            const card = el.getBoundingClientRect();
+            const size = axis === "x" ? "width" : "height";
+            return Math.abs(card[axis] + card[size] / 2 - stage[axis] - stage[size] / 2);
+          }, axis);
+        assert.ok((await distance()) < 2, `${name} ${display}: selected card is centred`);
+        await host.evaluate((el) => {
+          const cards = el.cards;
+          el.cards = cards;
+        });
+        assert.equal(await current.getAttribute("data-i"), "11");
+        assert.ok((await distance()) < 2, `${name} ${display}: redraw keeps the selected card centred`);
       }
+      await choose("deck");
+      assert.equal(await host.evaluate((el) => el.zoom.controls.controller.freePan), undefined);
       assert.deepEqual(problems, []);
       await context.close();
     }

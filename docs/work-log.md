@@ -372,3 +372,5 @@
 - MODULES-28 adds stepped shelves, ten case settings and live inspection with the shared card viewer. The page size still limits the last row when the host supplies a partial grid.
 - MODULES-29 and MODULES-31 add Jukebox and Flip tower under Deck layout. Existing links open the pile. Story and wall navigation now reveal the chosen card with motion off. Spotlight has a round stage and up to four neighbours.
 - Added checks for paging, short collections, keyboard and touch selection, motion settings and live inspection. Execution and visual review are pending. Regenerate the API guide from its source comment before checking the docs.
+- The story and wall now use the measured strip to set pan limits and keep the selected card in view on redraw. The case refreshes open details when live content changes. Modified arrows pass through to the browser.
+- Scoped the display picker checks and added checks for redraws, shortcuts, live cleanup and the tower turn. The review covered the source and tests. Browser and package checks remain pending.

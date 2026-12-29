@@ -32,7 +32,7 @@ Each needs genuine distinct presentation, responsive layout, selection and keybo
 - [~] Sliding gallery wall: framed cards with left and right navigation.
 - [~] Flip tower: choose it in the deck to turn one card at a time around its top edge.
 - [~] Spotlight carousel: a lit round stage with up to two neighbours on each side.
-- [~] Browser checks for the new layouts, case inspection and motion settings are pending.
+- [~] Browser checks are pending for the new layouts, case inspection, keyboard shortcuts, scrolling after a redraw and the tower turn.
 - [~] Card Table (`view="atlas"`) pans and zooms over a finite plane of cards. Large-collection virtualisation remains open.
 - [~] Zoom, Fit and pan are available across the ten collection displays, the standalone Rolodex and the Pokémon binder. Pile displays also rotate when they contain cards. Software Chromium coverage includes desktop and phone-sized viewports.
 - [ ] Preserve position and independent controls across selection, flipping, and 3D interaction.

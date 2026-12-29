@@ -171,6 +171,7 @@ export function buildControls(host: CollectionHost) {
   stage.addEventListener(
     "keydown",
     (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
       if (host.piled || host.layout === "atlas" || !host.data.length) return;
       const vertical = host.layout === "story" || host.layout === "tower";
       const next = vertical ? "ArrowDown" : "ArrowRight";

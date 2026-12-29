@@ -208,9 +208,24 @@ test("Animate on and off end in exactly the same place, nothing is left running,
         `Next in the ${layout}`,
         "deck",
         async (p) => {
-          await p.locator("fuda-collection").locator(`[data-value="${layout}"]`).click();
+          const host = p.locator("fuda-collection");
+          await host.locator(`[data-value="${layout}"]`).click();
           await settle(p);
-          await press("Next →")(p);
+          if (layout !== "tower" || (await host.getAttribute("animate")) === "off") {
+            await press("Next →")(p);
+            return;
+          }
+          const rotation = await host.evaluate((el) => {
+            const root = el.shadowRoot;
+            root.querySelector(".next").click();
+            const old = root.querySelector('.tower .ghost[data-i="0"]');
+            const turn = old?.getAnimations()[0];
+            if (!turn) return 0;
+            turn.currentTime = turn.effect.getTiming().duration / 2;
+            return new DOMMatrix(getComputedStyle(old).transform).m23;
+          });
+          assert.ok(rotation > 0 && rotation < 1, "the outgoing card turns around its top edge");
+          await host.locator(".tower .ghost").waitFor({ state: "detached" });
         },
       ]),
       ["a quick double Next in the spotlight", "spotlight", press("Next →", 2)],
