@@ -65,15 +65,17 @@ Options
 
 ## Convention display case
 
+Choose the grid, tilt, spacing, row height and overlap below the stage. The shelves step forward in depth. Choose a glass or acrylic lid, wood or metal frame, warm or cool light and optional holders. Use Fit to see the whole case. Select a card to inspect it and close the detail to return to the same page and zoom.
+
 - A three-dimensional tabletop showcase with cards on angled, stepped risers, inspired by convention and card-shop cases. Configurable rows and columns (including 10 × 10), tilt, spacing, row height and overlap; avoid assuming one fixed industry layout.
 - Configurable case materials and appearance: glass or clear acrylic lid, frame, lighting and optional graded holders. Keep reflections from hiding card content.
 - Browse the case using touch or pointer, with keyboard-accessible card selection and a reduced-motion option. Select any card to open a large, full-screen-style detail view, then return to the same position. Preserve card flip controls and interaction with a 3D model inside the selected card.
 - Support a responsive alternative for small displays and large collections; avoid rendering a separate active 3D viewer per card at once. The host controls the collection and card content.
 - Research: [angled modular display risers](https://boxboy.co/products/modular-display-risers), [staggered rear rows](https://dhoptcg.com/?product=glass-display-shelves), and [a 13-column, 7-row cabinet](https://www.jz-shop.com.tw/en/graded-card-display-case-slim). These examples show different capacities, so dimensions and overlap should remain adjustable.
 
-## Jukebox-style display (dropped in 0.8.0)
+## Jukebox and flip tower
 
-A jukebox plays records, not cards, and the display drew the deck's pile of three cards, so it was removed (see the real-life audit above). `view="jukebox"` still opens the deck.
+Choose Jukebox or Flip tower under Deck layout. In the jukebox, select a neighbour to bring it to the centre. Select the centre card to inspect it. The tower turns one card at a time around its top edge. Use Up and Down to move between cards. The old `view="jukebox"` and `view="tower"` links open the pile.
 
 ## Feeling lucky
 

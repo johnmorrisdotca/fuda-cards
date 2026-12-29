@@ -118,7 +118,7 @@ export type CollectionCardInput = Omit<CollectionCard, "id"> & { id?: string };
  */
 export const isCard = (card: Pick<CollectionCard, "kind">): boolean => card.kind !== "object";
 /**
- * The ten displays, in the order the buttons show them, each with the label on its button. `jukebox` and `tower` were two more names for the deck's pile of cards (no real counterpart for cards, and the same drawing), so they are no longer offered; see {@link collectionViewAliases}.
+ * The ten displays, in the order the buttons show them, each with the label on its button. The deck has a choice of pile, jukebox or flip tower. The older names `jukebox` and `tower` still open the pile. See {@link collectionViewAliases}.
  *
  * @example
  * ```ts

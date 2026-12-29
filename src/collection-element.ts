@@ -12,11 +12,12 @@ import {
 } from "./collection.js";
 import { readAddress, writeAddress } from "./collection-address.js";
 import { binderPageCount, renderBinder, syncBinderChoices } from "./collection-binder-view.js";
+import { caseLayout, casePageCount, renderCase } from "./collection-case.js";
 import { buildControls } from "./collection-controls.js";
 import { applyFan, playFlip, renderDeck } from "./collection-deck.js";
 import { renderDetail } from "./collection-dialog.js";
 import { playMove, snapshotRects } from "./collection-motion.js";
-import { gliding, pages, pileViews, scrolling } from "./collection-views.js";
+import { carouselCards, gliding, pages, pileViews, scrolling } from "./collection-views.js";
 import type { LiveCards, LiveItem } from "./live-3d.js";
 import { type FanPlace, normalizeLanding, timing } from "./pile.js";
 import type { ZoomView } from "./zoom.js";
@@ -66,6 +67,8 @@ export class FudaCollection extends HTMLElement {
   /** @internal */
   selected: CollectionCard | null = null;
   /** @internal */
+  detailOff?: () => void;
+  /** @internal */
   back = false;
   /** @internal */
   drawFilter = "";
@@ -73,6 +76,10 @@ export class FudaCollection extends HTMLElement {
   zoom: ZoomView | null = null;
   /** @internal */
   tiles?: ChoiceHandle;
+  /** @internal */
+  layouts?: ChoiceHandle;
+  /** @internal */
+  caseGrid?: { cols: number; rows: number };
   /** @internal */
   landing?: ChoiceHandle;
   /** @internal */
@@ -153,11 +160,16 @@ export class FudaCollection extends HTMLElement {
   }
   disconnectedCallback() {
     clearTimeout(this.addressTimer);
+    this.detailOff?.();
+    this.detailOff = undefined;
+    this.root.querySelector("dialog")?.close();
     for (const off of this.liveOff) off();
     this.liveOff = [];
   }
   attributeChangedCallback(name: string) {
     this.pageSize = Math.min(100, Math.max(1, Math.floor(Number(this.getAttribute("page-size")) || 9)));
+    if (name === "page-size" || name === "columns") this.caseGrid = undefined;
+    if (name === "view") this.layouts?.set("deck");
     if (name === "fan" && this.setFan()) return;
     if (name === "animate" || name === "speed") {
       this.timeVars();
@@ -176,6 +188,12 @@ export class FudaCollection extends HTMLElement {
     v = collectionViewAliases[v] ?? v;
     return collectionViews.some((x) => x.id === v) ? (v as CollectionView) : "deck";
   }
+  /** @internal */
+  get layout(): CollectionView {
+    const choice = this.layouts?.get();
+    if (this.currentView === "deck" && (choice === "jukebox" || choice === "tower")) return choice;
+    return this.currentView;
+  }
   /** How a card taken off lands: still facing up, or turned over sideways. The 0.6.0 value `upside-down` is still accepted and means turned over. */
   /** @internal */
   get land(): "face-up" | "face-down" {
@@ -186,12 +204,8 @@ export class FudaCollection extends HTMLElement {
     return this.getAttribute("fan") === "open";
   }
   /** @internal */
-  get stacked() {
-    return ![...pages, ...scrolling].includes(this.currentView);
-  }
-  /** @internal */
   get piled() {
-    return pileViews.includes(this.currentView);
+    return pileViews.includes(this.layout);
   }
   /** Only a card turns: a collection of objects (no card in it) never turns, and in a mixed one the objects stay square to the reader while the cards turn. */
   /** @internal */
@@ -209,7 +223,7 @@ export class FudaCollection extends HTMLElement {
   /** @internal */
   move(n: number) {
     if (!this.data.length) return;
-    const view = this.currentView;
+    const view = this.layout;
     if (view === "binder") {
       const per = this.binderLay().per;
       const spreads = spreadCount(sideCount(this.data.length, per));
@@ -218,11 +232,22 @@ export class FudaCollection extends HTMLElement {
       this.turn = { from, to };
       this.index = this.spreadFirst(to);
     } else if (pages.includes(view)) {
-      this.index = movePage(this.index, this.data.length, this.pageSize, n);
+      this.index = movePage(this.index, this.data.length, caseLayout(this).per, n);
     } else {
       const next = (this.index + n + this.data.length) % this.data.length;
       this.flip = this.piled && Math.abs(n) === 1 && next === this.index + n ? (n > 0 ? "off" : "back") : null;
       this.index = next;
+    }
+    if (this.zoom && scrolling.includes(view)) {
+      const card = this.q(`.card[data-i="${this.index}"]`);
+      if (card) {
+        this.q(".card[aria-current]")?.removeAttribute("aria-current");
+        card.setAttribute("aria-current", "true");
+        this.q(".count").textContent = `${this.index + 1} / ${this.data.length}`;
+        const t = this.timeVars();
+        this.zoom.reveal(card, t.on ? t.ms : 0);
+      }
+      return;
     }
     this.render(false, { kind: "move", dir: n > 0 ? 1 : -1 });
   }
@@ -240,14 +265,16 @@ export class FudaCollection extends HTMLElement {
   image(c: CollectionCard, at: number): HTMLButtonElement {
     const button = document.createElement("button");
     button.className = "card";
+    if (!isCard(c)) button.classList.add("flat");
     button.dataset.i = String(at);
-    button.setAttribute("aria-label", `Inspect ${c.name}`);
+    const ja = (this.lang || document.documentElement.lang).startsWith("ja");
+    button.setAttribute("aria-label", ja ? `${c.name}を見る` : `Inspect ${c.name}`);
     const img = document.createElement("img");
     img.src = c.image;
     img.alt = c.name;
     img.loading = "lazy";
     img.onerror = () => {
-      img.replaceWith(document.createTextNode(`Image unavailable: ${c.name}`));
+      img.replaceWith(document.createTextNode(ja ? `画像がありません：${c.name}` : `Image unavailable: ${c.name}`));
     };
     button.append(img);
     button.onclick = () => this.open(c);
@@ -304,28 +331,37 @@ export class FudaCollection extends HTMLElement {
   render(reset = false, how?: { kind: "move" | "view"; dir: number }) {
     if (!this.isConnected) return;
     buildControls(this);
-    const view = this.currentView;
+    const view = this.layout;
     const stage = this.q(".stage");
     const v = this.q(".v");
     const t = this.timeVars();
     const playing = t.on && how && this.data.length > 0;
     const before = playing ? snapshotRects(v) : new Map<string, DOMRect>();
     const left =
-      playing && how!.kind === "move" && gliding.includes(view)
+      playing && how!.kind === "move" && (gliding.includes(view) || view === "tower")
         ? Array.from(v.querySelectorAll<HTMLElement>(".card:not(.ghost)"))
         : [];
     syncBinderChoices(this, view);
-    this.tiles!.set(view);
+    this.tiles!.set(this.currentView);
+    this.layouts!.hidden = this.currentView !== "deck";
+    this.q(".case-options").hidden = view !== "case";
     this.landing!.set(this.land);
     this.fanChoice!.set(this.fanOpen ? "open" : "closed");
     this.syncChoices();
     this.landing!.hidden = !this.piled || !this.hasCards;
     this.fanChoice!.hidden = !(this.piled || view === "fan");
+    const grid = view === "case" ? caseLayout(this) : null;
+    if (grid) {
+      this.q<HTMLSelectElement>(".case-options .cols").value = String(grid.cols);
+      this.q<HTMLSelectElement>(".case-options .rows").value = String(grid.rows);
+      this.q<HTMLSelectElement>(".case-options .angle").disabled = !this.hasCards;
+    }
+    const ja = (this.lang || document.documentElement.lang).startsWith("ja");
     this.q(".count").textContent = this.data.length
       ? view === "binder"
         ? binderPageCount(this)
-        : pages.includes(view)
-          ? `Page ${Math.floor(this.index / this.pageSize) + 1} / ${Math.ceil(this.data.length / this.pageSize)}`
+        : grid
+          ? casePageCount(this, grid.per)
           : `${this.index + 1} / ${this.data.length}`
       : "No cards";
     for (const selector of [".prev", ".next"]) this.q<HTMLButtonElement>(selector).disabled = !this.data.length;
@@ -337,28 +373,49 @@ export class FudaCollection extends HTMLElement {
     stage.className = `stage ${view}`;
     v.className = "v";
     v.replaceChildren();
-    v.style.removeProperty("--columns");
     for (const k of ["--fl", "--fr", "--ft", "--fb"]) v.style.removeProperty(k);
     this.zoom!.minOpen = scrolling.includes(view) ? 0.5 : 0;
     this.zoom!.setTurnable(this.turnable && this.data.length > 0, this.data.length > 0 && !this.hasCards);
     this.zoom!.items = this.piled || view === "fan" ? ".extent" : view === "binder" ? ".book" : ".card,.slot";
+    if (view === "case") this.zoom!.items = ".cabinet,.card";
+    if (view === "tower" || view === "jukebox" || view === "spotlight") this.zoom!.items = ".stand,.card";
     if (!this.data.length) {
       v.innerHTML = '<p class="empty">No cards in this collection.</p>';
     } else if (this.piled) renderDeck(this, v);
     else if (view === "fan") renderDeck(this, v, true);
     else if (view === "binder") renderBinder(this, v, t);
-    else if (pages.includes(view)) {
-      v.classList.add("grid", view);
-      const columns = Math.min(10, Math.max(1, Math.floor(Number(this.getAttribute("columns")) || 3)));
-      v.style.setProperty("--columns", String(columns));
-      const start = Math.floor(this.index / this.pageSize) * this.pageSize;
-      this.data.slice(start, start + this.pageSize).forEach((c, k) => {
-        v.append(this.image(c, start + k));
-      });
+    else if (grid) renderCase(this, v, grid);
+    else if (view === "tower" || view === "jukebox" || view === "spotlight") {
+      v.classList.add(view);
+      const stand = document.createElement("div");
+      stand.className = "stand";
+      const radius = view === "tower" ? 0 : view === "jukebox" ? 1 : 2;
+      for (const { offset, at } of carouselCards(this.index, this.data.length, radius)) {
+        const card = this.image(this.data[at], at);
+        card.dataset.offset = String(offset);
+        if (offset === 0) card.setAttribute("aria-current", "true");
+        else {
+          card.setAttribute("aria-label", ja ? `${this.data[at].name}を中央に移す` : `Centre ${this.data[at].name}`);
+          card.onclick = () => {
+            this.move(offset);
+            this.q(".card[aria-current]").focus({ preventScroll: true });
+          };
+        }
+        stand.append(card);
+      }
+      v.append(stand);
     } else if (view === "wall" || view === "story") {
       v.classList.add(view);
       this.data.forEach((c, k) => {
-        v.append(this.image(c, k));
+        const card = this.image(c, k);
+        if (view === "story") {
+          const caption = document.createElement("span");
+          caption.className = "caption";
+          caption.textContent = c.name;
+          card.append(caption);
+        }
+        if (k === this.index) card.setAttribute("aria-current", "true");
+        v.append(card);
       });
     } else if (view === "atlas") {
       v.classList.add("atlas");
@@ -375,9 +432,7 @@ export class FudaCollection extends HTMLElement {
         const at = (this.index + d) % this.data.length;
         const c = this.data[at];
         const el = this.image(c, at);
-        const offset = view === "rolodex" ? d * 42 : view === "spotlight" ? d * 70 : d * 14;
-        const rotation = view === "rolodex" ? d * 12 : d * 5;
-        el.style.transform = `translateX(calc(-50% + ${offset}px)) rotate(${rotation}deg) scale(${1 - d * 0.08})`;
+        el.style.transform = `translateX(calc(-50% + ${d * 42}px)) rotate(${d * 12}deg) scale(${1 - d * 0.08})`;
         el.style.opacity = String(1 - d * 0.2);
         v.append(el);
       }

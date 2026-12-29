@@ -7,8 +7,8 @@ description: What a Fuda card and collection do for keyboards, touch, screen rea
 
 ## What is built in
 
-- **Keyboard.** The display buttons of a collection are a radio group: one tab stop, the arrow keys move the choice. A card in a display is a button with the accessible name "Inspect" and its name, and Enter or Space opens it. The view takes `+`, `-` and `0` for zoom and Fit while it is focused. The Animate button of a card is a real button with `aria-pressed`.
-- **Touch.** Every control is at least 48 px square. A drag or a pinch on the view works even when it starts on a card; a tap that did not move is passed on to the card as a click.
+- **Keyboard.** The display buttons of a collection are a radio group with one tab stop. The arrow keys move the choice. Enter or Space opens a card. In the jukebox and spotlight, a neighbour's button says "Centre" and its name. Press it to bring the card to the centre, then press again to inspect it. The view takes `+`, `-` and `0` for zoom and Fit while it is focused. The Animate button of a card is a real button with `aria-pressed`.
+- **Touch.** A drag or a pinch on the view works even when it starts on a card. Tap a card to select it. Zoom in for larger targets on a crowded shelf.
 - **Reduced motion.** With `prefers-reduced-motion: reduce`: the card's rotation, its flip transition, the art's pan, autoplay and a live 3D card are all off; flights and fans move without animating; every move still ends in the same place as with motion. This is not something you opt into.
 - **No hidden surprises.** A card never autoplays by itself, and Auto-turn does not start when the reader asks for reduced motion.
 - **A picture's description is yours.** The art in a card is whatever you slot into it. Give each `<img>` an `alt`; for items in a collection, `name` is what a screen reader hears.

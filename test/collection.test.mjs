@@ -7,6 +7,28 @@ import {
   parseCollection,
   randomDrawIndex,
 } from "../src/collection.ts";
+import { carouselCards } from "../src/collection-views.ts";
+
+test("the carousel wraps around its centre without duplicating short collections", () => {
+  assert.deepEqual(carouselCards(0, 0, 2), []);
+  assert.deepEqual(carouselCards(0, 1, 2), [{ offset: 0, at: 0 }]);
+  assert.deepEqual(carouselCards(1, 2, 1), [
+    { offset: 0, at: 1 },
+    { offset: 1, at: 0 },
+  ]);
+  assert.deepEqual(carouselCards(0, 6, 2), [
+    { offset: -2, at: 4 },
+    { offset: -1, at: 5 },
+    { offset: 0, at: 0 },
+    { offset: 1, at: 1 },
+    { offset: 2, at: 2 },
+  ]);
+  assert.deepEqual(
+    carouselCards(5, 6, 1).map(({ at }) => at),
+    [4, 5, 0],
+  );
+  assert.deepEqual(carouselCards(5, 6, 0), [{ offset: 0, at: 5 }]);
+});
 
 test("each display has a distinct stable id, and the two dropped names still open a display", () => {
   assert.equal(collectionViews.length, 10);

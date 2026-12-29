@@ -285,9 +285,9 @@ The list, with the default of each, is in [Accessibility and theming](https://gi
 
 ## Accessibility / アクセシビリティ
 
-The display choices are a radio group with arrow keys; a card in a display is a button named "Inspect" and its name, opened with Enter or Space; every control is at least 48 px; the zoom keys are `+`, `-` and `0`; and with reduced motion the rotation, flip transition, pan, autoplay and live 3D are off while every move still ends in the same place. You supply the `alt` of your pictures. Tested in headless Chromium at a desk and a phone size; see the limits below.
+The display choices are a radio group with arrow keys. Use Enter or Space to inspect a card or centre a neighbour in a carousel. The zoom keys are `+`, `-` and `0`. With reduced motion, rotation, flip transitions, animated pans, autoplay and live 3D are off. You supply the `alt` of your pictures. Tested in headless Chromium at a desk and a phone size. See the limits below.
 
-表示の選択はラジオグループになっており、矢印キーで切り替えられます。表示の中のカードは、「Inspect」とカード名を組み合わせた名前のボタンで、EnterかSpaceで開きます。各操作ボタンは48 px以上で、ズームのキーは`+`、`-`、`0`です。動きの軽減が有効なときは、回転、裏返すときのアニメーション、パン、自動再生、ライブ3Dがオフになりますが、どの操作も同じ位置で終わります。画像の`alt`は利用する側で用意してください。デスクトップとスマートフォンの大きさで、ヘッドレスChromiumで確認しました。下の制限も参照してください。
+表示の選択はラジオグループになっており、矢印キーで切り替えられます。EnterかSpaceでカードの詳細を開いたり、カルーセルの隣のカードを中央に移したりできます。ズームのキーは`+`、`-`、`0`です。動きの軽減が有効なときは、回転、裏返すときのアニメーション、パンのアニメーション、自動再生、ライブ3Dがオフになります。画像の`alt`は利用する側で用意してください。デスクトップとスマートフォンの大きさで、ヘッドレスChromiumで確認しました。下の制限も参照してください。
 
 ## Limits / 制限
 
@@ -327,9 +327,9 @@ The elements' own words (button names, labels) are English today. The documentat
 
 ## Roadmap / ロードマップ
 
-Open work includes API and scanned-card importers, collection filters, live Hako devices, researched period designs, configurable case geometry, large-collection virtualisation and testing in more browsers and on real phones. The live 3D demo already shows Uchusen Rockets in framed cards and in a binder. [Feature roadmap](docs/feature-roadmap.md)
+Open work includes API and scanned-card importers, collection filters, live Hako devices, researched period designs, large-collection virtualisation and testing in more browsers and on real phones. The live 3D demo already shows Uchusen Rockets in framed cards and in a binder. [Feature roadmap](docs/feature-roadmap.md)
 
-APIやスキャンしたカードの取り込み、コレクションの絞り込み、Hako Devicesのライブ表示、資料を調べて当時のデザインを再現すること、展示ケースの形を設定できるようにすること、大きなコレクションの仮想化、より多くのブラウザーや実機のスマートフォンでのテストなどが残っています。ライブ3Dのデモでは、すでにUchusen Rocketsをカード枠に収めて表示し、バインダーにも並べています。[機能ロードマップ](docs/feature-roadmap.md)
+APIやスキャンしたカードの取り込み、コレクションの絞り込み、Hako Devicesのライブ表示、資料を調べて当時のデザインを再現すること、大きなコレクションの仮想化、より多くのブラウザーや実機のスマートフォンでのテストなどが残っています。ライブ3Dのデモでは、すでにUchusen Rocketsをカード枠に収めて表示し、バインダーにも並べています。[機能ロードマップ](docs/feature-roadmap.md)
 
 ## Architecture / アーキテクチャ
 

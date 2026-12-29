@@ -65,17 +65,21 @@ try { parseCollection([{ name: 'No picture' }]); } catch (error) { console.log((
 | `deck` | Overlapping Deck | a pile, with a pile beside it |
 | `rolodex` | Rolodex | a carousel |
 | `binder` | Binder Pages | sheets of pockets |
-| `case` | Convention Display Case | cards on a ledge |
+| `case` | Convention Display Case | cards on stepped shelves |
 | `random` | Random Draw | a pile; the draw button takes a name filter |
-| `story` | Vertical Story Scroll | a column |
-| `wall` | Sliding Gallery Wall | a row on a wall |
-| `spotlight` | Spotlight Carousel | one card lit, its neighbours around it |
+| `story` | Vertical Story Scroll | a column of captioned cards |
+| `wall` | Sliding Gallery Wall | framed cards in a row |
+| `spotlight` | Spotlight Carousel | a lit card on a round stage with up to four neighbours |
 | `atlas` | Card Table | all the cards on a plane |
 | `fan` | Fan of Cards | a hand |
 
 ![The rolodex display on a phone: three cards leaning like a hand](../images/rolodex-phone-light.webp)
 
-`jukebox` and `tower` were dropped in 0.8.0; they still open the deck (`collectionViewAliases`). The binder and case take `page-size` (1 to 100 cards) and `columns` (1 to 10; at most two on a small screen). The reader chooses the display with a row of buttons across the top: a radio group with one tab stop and the arrow keys.
+Choose a display with the buttons across the top. Use the arrow keys to move between them. Under **Deck layout**, choose Jukebox to bring a neighbour to the centre or Flip tower to turn one card at a time. The old `jukebox` and `tower` links open the deck's pile (`collectionViewAliases`).
+
+The binder and case take `page-size` (1 to 100 cards) and `columns` (1 to 10). The case adds columns as needed to fit ten shelves. Choose rows and columns below the stage to set the capacity for this session. Adjust the tilt, spacing, row height, overlap, lid, frame, lighting and holders there too.
+
+Use Up and Down in the story and tower. Use Left and Right on the wall and in the carousels. Select the centre card in a carousel to inspect it. Close the detail to resume browsing.
 
 ## The address and theme
 

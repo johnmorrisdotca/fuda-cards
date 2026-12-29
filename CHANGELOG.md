@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Added
+
+- 展示ケースに奥行きのある棚を追加。最大10列×10段で、傾き、間隔、重なり、素材、照明を選べます。 / The display case has stepped shelves for up to 10 columns by 10 rows. Adjust the tilt, spacing, overlap, materials and lighting.
+- デッキでジュークボックスとカードめくりを選べます。ジュークボックスでは隣のカードを選ぶと中央に移ります。 / Choose Jukebox or Flip tower in the deck. Select a neighbour in the jukebox to bring it to the centre.
+- 縦スクロールにカード名、ギャラリーに額、スポットライトに円形の台を追加。 / Story scroll shows card titles, the gallery wall frames each card and the spotlight carousel has a round stage.
+
+### Fixed
+
+- 動きをオフにしても、縦スクロールとギャラリーで前後のカードに移動できます。 / Previous and Next bring the selected card into view in the story and gallery with animation off.
+
 ## 0.13.2 - 2026-12-28
 
 ### Changed

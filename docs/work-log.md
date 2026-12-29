@@ -366,3 +366,9 @@
 - The Mac package gate and docs check passed, and Vitest measured the same coverage in the Linux x64 Playwright image. The Biome exception for the React JSX augmentation lives in the config so that all 15 example files still match the English and Japanese guides verbatim.
 - The first Linux x64 Chromium element pass recorded 82 passes and one CI-only WebKit skip. The back-face pixel comparison differed at desktop yaw 260, and the combined slow-network capture reached the five-minute browser limit. The pair now waits for artwork and fonts and shares an identical crop. The back-face test passed a focused Linux ARM64 run. Each slow-network viewport now gets a separate browser with the same lifetime limit and page coverage.
 - Verified all 85 local Chromium element cases on port 8070 across the x64 suite and ARM64 rechecks. The back-face comparison passed, and both slow-network viewports passed all 14 scenes without exposing pixels outside the cards. All 18 live 3D freeze cases passed on both architectures. The x64 demo run on port 8071 passed all 24 applicable Chromium cases, including three screenshot comparisons and the axe scans. WebKit remains a CI check.
+
+## 2026-12-28 — Collection displays
+
+- MODULES-28 adds stepped shelves, ten case settings and live inspection with the shared card viewer. The page size still limits the last row when the host supplies a partial grid.
+- MODULES-29 and MODULES-31 add Jukebox and Flip tower under Deck layout. Existing links open the pile. Story and wall navigation now reveal the chosen card with motion off. Spotlight has a round stage and up to four neighbours.
+- Added checks for paging, short collections, keyboard and touch selection, motion settings and live inspection. Execution and visual review are pending. Regenerate the API guide from its source comment before checking the docs.

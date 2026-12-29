@@ -25,13 +25,14 @@ Each needs genuine distinct presentation, responsive layout, selection and keybo
 - [~] Ten display tiles support arrow keys, light and dark themes, and address persistence. The Jukebox and Flip Tower names remain accepted as deck aliases.
 - [~] Binder. Ring and zip covers, clear or black pocket sheets, page sizes and animated page turns are implemented. The binder has software Chromium end-to-end coverage. Real devices and additional browsers remain to be checked.
 - [~] Rolodex: rotating file of index cards.
-- [~] Convention case: angled tiered rows, configurable spacing and overlap, 3D case and full-screen inspection.
-- [x] Jukebox. Removed as a separate display in 0.8.0. `view="jukebox"` opens the deck.
+- [~] Convention case: stepped shelves, up to 10 × 10 cards, adjustable tilt, spacing, overlap, height, frame, lid, lighting and holders. Inspection uses the selected card's live model when supplied.
+- [~] Jukebox: choose it in the deck and select a neighbour to move it to the centre. Select the centre card to inspect it.
 - [~] Random draw: filter by name and sample matching cards; empty and single-match logic tested. Browser interaction verification remains.
-- [~] Vertical story scroll.
-- [~] Sliding gallery wall.
-- [x] Flip tower: dropped in 0.8.0 (no real counterpart; `view="tower"` opens the deck).
-- [~] Spotlight carousel.
+- [~] Vertical story scroll: captioned cards with up and down navigation.
+- [~] Sliding gallery wall: framed cards with left and right navigation.
+- [~] Flip tower: choose it in the deck to turn one card at a time around its top edge.
+- [~] Spotlight carousel: a lit round stage with up to two neighbours on each side.
+- [~] Browser checks for the new layouts, case inspection and motion settings are pending.
 - [~] Card Table (`view="atlas"`) pans and zooms over a finite plane of cards. Large-collection virtualisation remains open.
 - [~] Zoom, Fit and pan are available across the ten collection displays, the standalone Rolodex and the Pokémon binder. Pile displays also rotate when they contain cards. Software Chromium coverage includes desktop and phone-sized viewports.
 - [ ] Preserve position and independent controls across selection, flipping, and 3D interaction.

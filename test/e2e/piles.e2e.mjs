@@ -1,4 +1,4 @@
-// Browser test: run with `pnpm test:e2e`. Every pile of cards (the collection's Overlapping Deck, Random Draw, Jukebox and Flip Tower, the Fan of Cards,
+// Browser test: run with `pnpm test:e2e`. Every pile of cards (the collection's Overlapping Deck, Random Draw, the Fan of Cards,
 // and `<fuda-card stack>`) turns, fans open and closes back exactly, and has a card taken off it; and everything that moves ends in the same place
 // with Animate on or off.
 
@@ -201,6 +201,18 @@ test("Animate on and off end in exactly the same place, nothing is left running,
       ["one Next", "deck", press("Next →")],
       ["a quick double Next", "deck", press("Next →", 2)],
       ["Next in the rolodex", "rolodex", press("Next →")],
+      ["Next in the story", "story", press("Next →")],
+      ["Next on the wall", "wall", press("Next →")],
+      ["Next in the case", "case", press("Next →")],
+      ...["jukebox", "tower"].map((layout) => [
+        `Next in the ${layout}`,
+        "deck",
+        async (p) => {
+          await p.locator("fuda-collection").locator(`[data-value="${layout}"]`).click();
+          await settle(p);
+          await press("Next →")(p);
+        },
+      ]),
       ["a quick double Next in the spotlight", "spotlight", press("Next →", 2)],
       [
         "Next in the open fan of cards",
