@@ -284,6 +284,28 @@ kazoku-view-controls { display: block; }
   padding: 30px;
 }
 .plane .card { height: 195px; }
+.plane.windowed {
+  display: block;
+  padding: 0;
+  left: 30px;
+  top: 30px;
+}
+.windowed .card {
+  position: absolute;
+  width: 140px;
+}
+.overview {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: var(--fc-muted);
+  mask: linear-gradient(to right,black 140px,transparent 140px) 0 0 / 158px 100%,
+        linear-gradient(black 195px,transparent 195px) 0 0 / 100% 213px;
+  mask-composite: intersect;
+  cursor: pointer;
+}
+.overview:focus-visible { background: var(--fc-focus); }
 .stage.spotlight { background: radial-gradient(ellipse at center,#e5ce99,#454054 40%,#171822 78%); }
 .stand {
   position: relative;
@@ -450,10 +472,20 @@ dialog {
   text-align: center;
   max-width: 95vw;
   max-height: 95vh;
+  overflow-wrap: anywhere;
 }
 dialog::backdrop { background: #000c; }
 .scene { position: relative; width: min(80vw,500px); margin: 0 auto; }
 .scene .detail { width: 100%; }
+dialog dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0,1fr);
+  gap: .4rem 1rem;
+  text-align: start;
+  max-width: 80vw;
+}
+dialog dt { font-weight: bold; }
+dialog dd { margin: 0; white-space: pre-wrap; }
 .detail {
   display: block;
   height: min(70vh,600px);

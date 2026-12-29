@@ -9,6 +9,8 @@
 - 展示ケースにひな壇状の棚を追加しました。最大10列×10段まで並べられ、傾き、すき間、重なり、素材、照明を調整できます。 / The display case has stepped shelves for up to 10 columns by 10 rows. Adjust the tilt, spacing, overlap, materials and lighting.
 - デッキでジュークボックスとカードめくりを選べます。ジュークボックスでは隣のカードを選ぶと中央に移ります。 / Choose Jukebox or Flip tower in the deck. Select a neighbour in the jukebox to bring it to the centre.
 - 縦スクロールにカード名、ギャラリーに額、スポットライトに円形の台を追加しました。 / Story scroll shows card titles, the gallery wall frames each card and the spotlight carousel has a round stage.
+- カードテーブルでは、161枚以上のときに画面の近くの画像だけを表示します。全体表示では、各カードの位置を確認できます。 / For 161 or more items, the Card Table draws pictures only near the screen. Fit shows where each card is.
+- 詳細画面に収集情報を表示します。読み込み時にIDと画像のURLを検査し、問題のある項目を示します。 / Inspection shows collector details. Imports check IDs and image URLs and identify the item with a problem.
 
 ### Fixed
 

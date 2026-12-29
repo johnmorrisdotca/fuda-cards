@@ -383,3 +383,12 @@
 - Added checks for paging, short collections, keyboard and touch selection, motion settings and live inspection. Execution and visual review are pending. Regenerate the API guide from its source comment before checking the docs.
 - The story and wall now use the measured strip to set pan limits and keep the selected card in view on redraw. The case refreshes open details when live content changes. Modified arrows pass through to the browser.
 - Scoped the display picker checks and added checks for redraws, shortcuts, live cleanup and the tower turn. The review covered the source and tests. Browser and package checks remain pending.
+
+## 2026-12-29 — Card Table and collection input (MODULES-32, MODULES-36)
+
+- The assigned branch started with a finite Card Table and optional collector details. The table drew every image, and the inspection dialog showed only the name and picture.
+- Added a bounded window of pictures, a whole-table overview and cleanup for live views. Inspection now shows collector details and keeps objects face up. Imports check ids, image URLs and metadata before replacing the list.
+- Added tests for a 10,003-item table, custom pictures, rejected imports and inspection in both languages. Run the checks and browser tests on the test machine. This stage was limited to reading and editing.
+- Custom designs use the existing image and live scene fields. Per-item frame settings need a format decision.
+- Fit now keeps keyboard focus on the overview. Taps between slots leave inspection closed. The table removes old pictures before adding new ones. Imports check explicit URLs on their own and treat an empty back as omitted.
+- Added checks for the peak picture count, the middle of a glide, keyboard focus, gaps and image URLs. The browser and import checks await a run.

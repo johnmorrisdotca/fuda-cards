@@ -4,7 +4,7 @@
 
 import { strict as assert } from "node:assert";
 import { test } from "@playwright/test";
-import { choose, elementPort, launch, offline, serve } from "./support.mjs";
+import { cardSvg, choose, elementPort, launch, offline, serve } from "./support.mjs";
 
 const PORT = elementPort;
 const origin = `http://127.0.0.1:${PORT}`;
@@ -146,6 +146,65 @@ test("Riley's consoles cannot be turned: not by the address, not by the controls
     );
     assert.equal(await turned(p), false, "still not turned");
     assert.deepEqual(problems, [], "the page raised no errors");
+    await context.close();
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
+
+test("a JSON import shows custom pictures and details and keeps the list on a bad replacement", async () => {
+  const browser = await launch();
+  const server = serve(PORT);
+  try {
+    const { context, page: p, problems } = await open(browser, "view=atlas&animate=off");
+    const viewer = p.locator("fuda-collection");
+    const picture = (name) => `data:image/svg+xml,${encodeURIComponent(cardSvg(name))}`;
+    const card = {
+      name: "Print",
+      image: picture("Front"),
+      backImage: picture("Back"),
+      metadata: { year: 0, number: "007", grade: " ", notes: "<b>Gift</b>\nFrom home" },
+    };
+    const pin = { name: "Pin", kind: "object", image: picture("Pin"), backImage: card.backImage };
+    const load = (cards) =>
+      p.locator("#file").setInputFiles({
+        name: "collection.json",
+        mimeType: "application/json",
+        buffer: Buffer.from(JSON.stringify({ cards })),
+      });
+    await load([card, pin]);
+    await p.waitForFunction(() => document.querySelector("#status").textContent.includes("Loaded 2 cards"));
+    await viewer.locator('[data-i="0"]').click();
+    const dialog = viewer.locator("dialog");
+    assert.deepEqual(await dialog.locator("dt").allTextContents(), ["Year", "Number", "Notes"]);
+    assert.deepEqual(await dialog.locator("dd").allTextContents(), ["0", "007", card.metadata.notes]);
+    assert.equal(await dialog.locator("dd b").count(), 0);
+    await dialog.getByRole("button", { name: "Show back" }).click();
+    assert.equal(await dialog.locator("img").getAttribute("src"), card.backImage);
+    assert.equal(await dialog.locator("dd").last().textContent(), card.metadata.notes);
+    await dialog.getByRole("button", { name: "Close" }).click();
+    await viewer.locator('[data-i="1"]').click();
+    assert.equal(await dialog.locator("img").getAttribute("alt"), pin.name);
+    assert.equal(await dialog.locator("button").count(), 1);
+    assert.equal(await dialog.locator("dl").count(), 0);
+    await dialog.getByRole("button", { name: "Close" }).click();
+    await load([pin, { ...card, metadata: { quantity: 0 } }]);
+    await p.waitForFunction(() => document.querySelector("#status").textContent.includes("Card 2 metadata.quantity"));
+    assert.deepEqual(await viewer.evaluate((c) => c.cards), [
+      { ...card, id: "0" },
+      { ...pin, id: "1" },
+    ]);
+    await viewer.evaluate((c) => {
+      c.lang = "ja";
+    });
+    await viewer.locator('[data-i="0"]').click();
+    assert.deepEqual(await dialog.locator("dt").allTextContents(), ["年", "番号", "メモ"]);
+    await viewer.evaluate((c) => {
+      c.cards = [];
+    });
+    assert.equal(await dialog.isVisible(), false);
+    assert.deepEqual(problems, []);
     await context.close();
   } finally {
     await browser.close();

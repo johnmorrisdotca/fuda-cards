@@ -38,10 +38,11 @@ export interface ZoomView {
   setTurnable(on: boolean, never?: boolean): void;
   /** The selector of the items that must be visible at Fit. It can change with the display. */
   items: string;
+  onDraw?: () => void;
   /** Run a change that moves the view (a refit, a pan) so that the view glides to its new place over `ms` instead of jumping; 0 jumps. */
   animated(change: () => void, ms: number): void;
   /** Move the view so the item is in the middle of the stage, gliding over `ms` (0 jumps). Does nothing when the item is not in the view. */
-  reveal(item: Element, ms: number): void;
+  reveal(item: Element | { x: number; y: number }, ms: number): void;
   /** True while the view is turned in 3D. */
   turned(): boolean;
 }
@@ -85,9 +86,11 @@ export function zoomView(stage: HTMLElement, view: HTMLElement, options: ZoomOpt
   };
 
   let glide: Animation | undefined;
+  let frame = 0;
   /** A glide that is still running would be measured as if it were the layout, so a new measure ends it first. */
   function settleGlide() {
     if (glide) {
+      cancelAnimationFrame(frame);
       glide.cancel();
       glide = undefined;
     }
@@ -135,6 +138,7 @@ export function zoomView(stage: HTMLElement, view: HTMLElement, options: ZoomOpt
     view.style.setProperty("--fuda-yaw", turnable ? String(state.yaw ?? 0) : "0");
     view.style.setProperty("--fuda-tilt", turnable ? String(state.tilt ?? 0) : "0");
     view.style.transform = `translate(${box.w / 2 - box.cx + state.panX}px,${box.h / 2 - box.cy + state.panY}px) scale(${scale})${turn}`;
+    self.onDraw?.();
   }
 
   function setTurnable(on: boolean, never = false) {
@@ -157,23 +161,35 @@ export function zoomView(stage: HTMLElement, view: HTMLElement, options: ZoomOpt
     if (ms > 0 && from && from !== "none" && to && from !== to) {
       settleGlide();
       glide = view.animate([{ transform: from }, { transform: to }], { duration: ms, easing: EASE });
+      if (self.onDraw) {
+        const follow = () => {
+          self.onDraw?.();
+          if (glide?.playState === "running" && self.onDraw) frame = requestAnimationFrame(follow);
+        };
+        follow();
+      }
     }
   }
 
-  function centreItem(item: Element) {
-    const previous = view.style.transform;
-    view.style.transform = "none";
-    const origin = stage.getBoundingClientRect();
-    const r = item.getBoundingClientRect();
-    view.style.transform = previous;
-    if (!r.width) return;
+  function centreItem(item: Element | { x: number; y: number }) {
+    let point: { x: number; y: number };
+    if (item instanceof Element) {
+      const previous = view.style.transform;
+      view.style.transform = "none";
+      const origin = stage.getBoundingClientRect();
+      const r = item.getBoundingClientRect();
+      view.style.transform = previous;
+      if (!r.width) return;
+      point = {
+        x: r.left + r.width / 2 - origin.left - stage.clientLeft,
+        y: r.top + r.height / 2 - origin.top - stage.clientTop,
+      };
+    } else point = item;
     const s = fit * controls.state.zoom;
-    const px = r.left + r.width / 2 - origin.left - stage.clientLeft;
-    const py = r.top + r.height / 2 - origin.top - stage.clientTop;
-    controls.set({ panX: -s * (px - box.cx), panY: -s * (py - box.cy) });
+    controls.set({ panX: -s * (point.x - box.cx), panY: -s * (point.y - box.cy) });
   }
 
-  function reveal(item: Element, ms: number) {
+  function reveal(item: Element | { x: number; y: number }, ms: number) {
     animated(() => {
       measure();
       centreItem(item);
@@ -206,7 +222,10 @@ export function zoomView(stage: HTMLElement, view: HTMLElement, options: ZoomOpt
     draw(controls.state);
   }
 
-  controls.addEventListener("kazoku-viewchange", (e) => draw((e as CustomEvent<ViewState>).detail));
+  controls.addEventListener("kazoku-viewchange", (e) => {
+    if (self.onDraw) settleGlide();
+    draw((e as CustomEvent<ViewState>).detail);
+  });
   new ResizeObserver(() => refresh()).observe(stage);
   let queued = 0;
   view.addEventListener("transitionend", () => {

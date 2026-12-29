@@ -25,11 +25,11 @@ description: fuda-collectionでコレクション全体を10種類の表示で�
 </script>
 ```
 
-`CollectionCardInput`の配列、または`cards`配列を持つオブジェクトを代入します。各項目には`name`と`image`のURLが必要です。IDは重複できず、`id`を省略すると0から数えた位置が使われます。プロパティを読み取ると、IDが付いた正規化済みの`CollectionCard`の配列が返ります。`backImage`を省略すると、デッキでは紺色の裏面を使います。裏面画像を指定すると、詳細画面で裏面を表示できます。
+`CollectionCardInput`の配列、または`cards`配列を持つオブジェクトを代入します。各項目には`name`と`image`のURLが必要です。独自のデザインには、枠を含む画像全体を指定します。IDには空白だけの文字列や重複する文字列は使えません。`id`を省略すると0から数えた位置が使われます。プロパティを読み取ると、IDが付いた正規化済みの`CollectionCard`の配列が返ります。`backImage`を省略すると、デッキでは紺色の裏面を使います。カードに裏面画像を指定すると、詳細画面で裏面を表示できます。
 
 ## 先に一覧を検査する
 
-`parseCollection`は、要素が実行する検査と同じもので、ファイルを渡す前に自分で実行できるように公開されています。正規化した一覧を返すか、問題の項目を示す`Error`を投げます。
+`parseCollection`は、要素が実行する検査と同じもので、ファイルを渡す前に自分で実行できるように公開されています。画像の相対URLと絶対URLの書式を調べ、正規化した一覧を返すか、問題の項目を示す`Error`を投げます。代入に失敗した場合は、元の一覧が残ります。
 
 ```ts
 import { collectionKinds, collectionViews, isCard, parseCollection, randomDrawIndex } from '@johnmorrisdotca/fuda-cards/collection';
@@ -56,7 +56,7 @@ try { parseCollection([{ name: 'No picture' }]); } catch (error) { console.log((
 
 ## メタデータ
 
-`metadata`は任意で、`set`、`number`、`edition`、`condition`、`grade`、`notes`（文字列）と、`year`、`quantity`（整数。`quantity`は1以上）を持てます。価格や評価があるとは仮定しません。
+`metadata`は任意で、`set`、`number`、`edition`、`condition`、`grade`、`notes`（文字列）と、`year`、`quantity`（整数。`year`は0以上、`quantity`は1以上）を持てます。詳細画面には、入力した項目のうち空欄を除いた情報が表示されます。
 
 ## 10種類の表示
 
@@ -72,6 +72,8 @@ try { parseCollection([{ name: 'No picture' }]); } catch (error) { console.log((
 | `spotlight` | スポットライト・カルーセル | 円形の台に照らされた1枚と最大4枚のカード |
 | `atlas` | カードテーブル | すべてのカードを1つの平面に並べる |
 | `fan` | カードの扇 | 手札 |
+
+161枚以上のとき、カードテーブルは画面の近くの画像だけを描きます。全体表示では、すべての位置が見えます。位置をタップして詳細を開くか、前へ・次へで項目を選び、全体表示でEnterを押します。画像を見るには拡大します。
 
 ![スマートフォンのロロデックス表示。3枚のカードが手札のように傾いている](../../images/rolodex-phone-light.webp)
 
