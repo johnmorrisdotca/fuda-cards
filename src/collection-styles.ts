@@ -174,8 +174,10 @@ kazoku-view-controls { display: block; }
   justify-content: center;
   gap: var(--gap);
   transform-style: preserve-3d;
+  pointer-events: none;
 }
 .tier .card {
+  pointer-events: auto;
   flex: 0 0 120px;
   height: calc(var(--height) - 12px);
   transform-origin: bottom;
