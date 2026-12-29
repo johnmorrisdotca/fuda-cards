@@ -15,7 +15,10 @@ const node = (extra = {}) => {
     tabIndex: 0,
     offsetWidth: 100,
     style: { setProperty: (key, value) => self.attributes.set(key, value) },
-    classList: { add: (...names) => names.forEach((name) => self.classes.add(name)), contains: (name) => self.classes.has(name) },
+    classList: {
+      add: (...names) => {
+        for (const name of names) self.classes.add(name);
+      }, contains: (name) => self.classes.has(name) },
     append: (...items) => self.children.push(...items),
     add: (option) => {
       self.children.push(option);
