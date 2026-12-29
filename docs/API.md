@@ -1,6 +1,6 @@
 # @johnmorrisdotca/fuda-cards API reference
 
-Every export of @johnmorrisdotca/fuda-cards 0.14.0, one section for each entry point, written by `pnpm docs:api` from the built declarations. Do not edit it by hand: `pnpm docs:check` fails when it is out of date. The guides are in [docs/guides](guides/getting-started.md).
+Every export of @johnmorrisdotca/fuda-cards 0.15.0, one section for each entry point, written by `pnpm docs:api` from the built declarations. Do not edit it by hand: `pnpm docs:check` fails when it is out of date. The guides are in [docs/guides](guides/getting-started.md).
 
 ## `@johnmorrisdotca/fuda-cards`
 
@@ -95,7 +95,7 @@ const stackPresets: readonly StackPreset[];
 *constant*. The version of this package, the same as `package.json`'s (a test holds the two together).
 
 ```ts
-const VERSION = "0.14.0";
+const VERSION = "0.15.0";
 ```
 
 ### wearLayout
@@ -596,7 +596,7 @@ const collectionViewAliases: Readonly<Record<string, CollectionView>>;
 
 ### collectionViews
 
-*constant*. The ten displays, in the order the buttons show them, each with the label on its button. `jukebox` and `tower` were two more names for the deck's pile of cards (no real counterpart for cards, and the same drawing), so they are no longer offered; see {@link collectionViewAliases}.
+*constant*. The ten displays, in the order the buttons show them, each with the label on its button. The deck has a choice of pile, jukebox or flip tower. The older names `jukebox` and `tower` still open the pile. See {@link collectionViewAliases}.
 
 ```ts
 const collectionViews: ReadonlyArray<{
