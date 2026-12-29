@@ -771,7 +771,6 @@ class FudaCollection extends HTMLElement {
     /** Live 3D: the card in focus turns in 3D on the page's one WebGL context, and every other card stays its picture. Nothing 3D loads until a card is focused. */
     set live(value: CollectionLive | null);
     get live(): CollectionLive | null;
-    /** The cards are drawn again on every move, so their live views are made again too: the pictures stay in the shared cache. */
     private attachLive;
     /** The card on top of the deck, or the first card of the page or fan (counting from 0). */
     get position(): number;
