@@ -58,7 +58,8 @@ function arrange() {
   for (const [i, place] of packLayout(cards.length, layout).entries()) {
     const style = cards[i].style;
     style.setProperty("--x", `${place.x * 100}%`);
-    style.setProperty("--y", `${place.y * 100}%`);
+    // A vertical percentage uses the card's height, but both offsets are in card widths.
+    style.setProperty("--y", `calc(${place.y} * var(--card))`);
     style.setProperty("--angle", `${place.rotate}deg`);
   }
 }

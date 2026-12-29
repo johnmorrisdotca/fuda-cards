@@ -373,3 +373,4 @@
 - The demo uses the existing stack spacing and shared 3D view. Each sample card has a still image. Only the selected card can go live. Reduced motion shows all the cards at once and keeps them still.
 - Each pack links to its count source. The booster includes the Energy card described in the materials guide. Check the two baseball references against the original listings before release.
 - Added tests for counts, layout, order, replay, motion settings and focus changes. This stage was offline. The build and tests remain for the next check.
+- Corrected the stack spacing to use card width and moved the test click onto the exposed part of card 01. Added a check for the height of the rendered stack. The full diff passed the whitespace check. The browser tests still need a run.

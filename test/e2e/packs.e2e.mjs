@@ -120,6 +120,27 @@ test("reduced motion shows the whole pack at once and keeps the cards still, eve
   }
 });
 
+test("the top card rises by the thickness of the cards underneath at the rendered width", async () => {
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  try {
+    await page.goto(`${url}?pack=wax&layout=stack`);
+    await page.waitForSelector('#table[data-state="open"]');
+    const { rise, expected } = await page.locator("#table").evaluate((table) => {
+      const cards = table.querySelectorAll("fuda-card");
+      const card = cards.item(cards.length - 1);
+      const box = card.getBoundingClientRect();
+      const centre = box.top - table.getBoundingClientRect().top + box.height / 2;
+      return {
+        rise: card.offsetTop - centre,
+        expected: ((cards.length - 1) * card.cardThicknessMm * box.width) / 63,
+      };
+    });
+    assert.ok(Math.abs(rise - expected) < 0.6, `The top card rose ${rise}px instead of ${expected}px`);
+  } finally {
+    await page.close();
+  }
+});
+
 test("keyboard and pointer focus move the single live view and replay releases it", async () => {
   const page = await browser.newPage();
   try {
@@ -136,7 +157,7 @@ test("keyboard and pointer focus move the single live view and replay releases i
     assert.equal(await page.locator('fuda-card[number="11"] img').count(), 1);
     assert.equal(await page.locator('fuda-card[number="11"] .fuda-live').count(), 0);
     await page.click('[data-layout="fan"]');
-    await page.locator('fuda-card[number="01"]').click({ position: { x: 20, y: 20 } });
+    await page.locator('fuda-card[number="01"]').click({ position: { x: 40, y: 20 } });
     assert.equal(await active.getAttribute("number"), "01");
     await active.locator("canvas").waitFor({ timeout: 20000 });
     assert.equal(await page.locator("fuda-card canvas").count(), 1);
