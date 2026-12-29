@@ -34,7 +34,7 @@ export function buildControls(host: CollectionHost) {
     label: ja ? "デッキの表示" : "Deck layout",
     value: "deck",
     options: [
-      { value: "deck", label: ja ? "山" : "Pile", icon: icon("deck") },
+      { value: "deck", label: ja ? "山札" : "Pile", icon: icon("deck") },
       { value: "jukebox", label: ja ? "ジュークボックス" : "Jukebox", icon: icon("jukebox") },
       { value: "tower", label: ja ? "カードめくり" : "Flip tower", icon: icon("tower") },
     ],

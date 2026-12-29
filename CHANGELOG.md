@@ -6,16 +6,16 @@
 
 ### Added
 
-- 展示ケースに奥行きのある棚を追加しました。最大10列×10段で、傾き、間隔、重なり、素材、照明を選べます。 / The display case has stepped shelves for up to 10 columns by 10 rows. Adjust the tilt, spacing, overlap, materials and lighting.
+- 展示ケースにひな壇状の棚を追加しました。最大10列×10段まで並べられ、傾き、すき間、重なり、素材、照明を調整できます。 / The display case has stepped shelves for up to 10 columns by 10 rows. Adjust the tilt, spacing, overlap, materials and lighting.
 - デッキでジュークボックスとカードめくりを選べます。ジュークボックスでは隣のカードを選ぶと中央に移ります。 / Choose Jukebox or Flip tower in the deck. Select a neighbour in the jukebox to bring it to the centre.
 - 縦スクロールにカード名、ギャラリーに額、スポットライトに円形の台を追加しました。 / Story scroll shows card titles, the gallery wall frames each card and the spotlight carousel has a round stage.
 
 ### Fixed
 
-- Studio と埋め込みのデモは、明るい色の絵（Falcon Heavy）で始まります。 / The Studio and embed demos start with a light-coloured picture of a Falcon Heavy.
-- 動きをオフにしても、縦スクロールとギャラリーで前後のカードに移動できます。 / Previous and Next bring the selected card into view in the story and gallery with animation off.
-- 縦スクロールとギャラリーでは、長い列の最後まで移動でき、カードを読み直しても選んだカードが見えます。 / Story and wall navigation reach the last card in a long strip and keep the selected card in view when the cards reload.
-- 展示ケースで3D表示を外すと、開いているカードに静止画が戻ります。 / Removing live 3D restores the still image in an open case detail.
+- Studio と埋め込みのデモは、最初に明るい色のファルコンヘビーの画像を表示するようになりました。 / The Studio and embed demos start with a light-coloured picture of a Falcon Heavy.
+- 動きをオフにしていても、縦スクロールとギャラリーで「Previous」「Next」を押すと、選んだカードが表示されるようになりました。 / Previous and Next bring the selected card into view in the story and gallery with animation off.
+- 縦スクロールとギャラリーでは、長い列でも最後のカードまで移動できるようになりました。カードを読み込み直しても、選んだカードは見えたままです。 / Story and wall navigation reach the last card in a long strip and keep the selected card in view when the cards reload.
+- 展示ケースでカードの詳細を開いたままライブ3Dを外すと、静止画の表示に戻ります。 / Removing live 3D restores the still image in an open case detail.
 
 ## [0.14.0] - 2026-12-28
 

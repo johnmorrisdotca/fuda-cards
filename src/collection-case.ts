@@ -30,8 +30,8 @@ export function caseControls(host: CollectionHost) {
     panel.append(label);
     return input;
   };
-  const cols = select("cols", ja ? "列" : "Columns", sizes);
-  const rows = select("rows", ja ? "段" : "Rows", sizes);
+  const cols = select("cols", ja ? "列数" : "Columns", sizes);
+  const rows = select("rows", ja ? "段数" : "Rows", sizes);
   select("angle", ja ? "傾き" : "Tilt", ["0", "12", "24"], ["0°", "12°", "24°"]).value = "12";
   select("gap", ja ? "すき間" : "Spacing", ["8", "18", "32"]).value = "18";
   select("rise", ja ? "段の高さ" : "Row height", ["160", "180", "200"]).value = "180";
@@ -39,7 +39,7 @@ export function caseControls(host: CollectionHost) {
   select("lid", ja ? "ふた" : "Lid", ["glass", "acrylic"], ja ? ["ガラス", "アクリル"] : ["Glass", "Acrylic"]);
   select("frame", ja ? "枠" : "Frame", ["wood", "metal"], ja ? ["木", "金属"] : ["Wood", "Metal"]);
   select("light", ja ? "照明" : "Light", ["warm", "cool"], ja ? ["暖色", "寒色"] : ["Warm", "Cool"]);
-  select("holder", ja ? "ケース" : "Holders", ["plain", "slab"], ja ? ["なし", "あり"] : ["Off", "On"]);
+  select("holder", ja ? "カードケース" : "Holders", ["plain", "slab"], ja ? ["なし", "あり"] : ["Off", "On"]);
   panel.onchange = (event) => {
     if (event.target === cols || event.target === rows) {
       host.caseGrid = { cols: Number(cols.value), rows: Number(rows.value) };
