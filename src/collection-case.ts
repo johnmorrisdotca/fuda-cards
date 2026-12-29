@@ -23,7 +23,9 @@ export function caseControls(host: CollectionHost) {
     label.textContent = name;
     const input = document.createElement("select");
     input.className = key;
-    values.forEach((value, i) => input.add(new Option(labels[i], value)));
+    values.forEach((value, i) => {
+      input.add(new Option(labels[i], value));
+    });
     label.append(input);
     panel.append(label);
     return input;

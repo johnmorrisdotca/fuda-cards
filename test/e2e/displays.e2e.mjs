@@ -77,10 +77,12 @@ test("case, carousels and scrolling displays keep the reader's place on a desk a
       assert.equal(await position(), 100);
       assert.equal(await view.evaluate((v) => v.style.transform), transform);
       for (const modifier of ["altKey", "ctrlKey", "metaKey"]) {
-        const allowed = await last.evaluate((card, key) =>
-          card.dispatchEvent(
-            new KeyboardEvent("keydown", { key: "ArrowLeft", [key]: true, bubbles: true, cancelable: true }),
-          ),
+        const allowed = await last.evaluate(
+          (card, held) =>
+            card.dispatchEvent(
+              new KeyboardEvent("keydown", { key: "ArrowLeft", [held]: true, bubbles: true, cancelable: true }),
+            ),
+          modifier,
         );
         assert.equal(allowed, true);
         assert.equal(await position(), 100);
