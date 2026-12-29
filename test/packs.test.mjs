@@ -8,7 +8,11 @@ test("each wrapper has a dated example and a source for the number of cards insi
   const notice = await readFile(new URL("../NOTICE.md", import.meta.url), "utf8");
   assert.deepEqual(
     packs.map(({ id, count }) => [id, count]),
-    [["wax", 17], ["film", 15], ["foil", 11]],
+    [
+      ["wax", 17],
+      ["film", 15],
+      ["foil", 11],
+    ],
   );
   for (const pack of packs) {
     assert.match(pack.en, /\d{4}/);

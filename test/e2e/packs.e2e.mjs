@@ -86,7 +86,11 @@ test("reduced motion shows the whole pack at once and keeps the cards still, eve
       await page.waitForSelector('#table[data-state="open"]');
       assert.equal(await page.locator("#reveal").textContent(), "もう一度開く");
       assert.match(await page.locator("#status").textContent(), /スターシップ/);
-      for (const [id, count] of [["wax", 17], ["film", 15], ["foil", 11]]) {
+      for (const [id, count] of [
+        ["wax", 17],
+        ["film", 15],
+        ["foil", 11],
+      ]) {
         await page.selectOption("#pack", id);
         assert.equal(await page.locator("#table").getAttribute("data-wrapper"), id);
         assert.equal(await page.locator("#table").getAttribute("aria-busy"), "false");
