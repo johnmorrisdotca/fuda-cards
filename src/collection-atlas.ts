@@ -21,7 +21,9 @@ export function renderAtlas(host: CollectionHost, view: HTMLElement, updateLive:
   view.append(plane);
   const count = host.data.length;
   if (count <= limit) {
-    host.data.forEach((card, i) => plane.append(host.image(card, i)));
+    host.data.forEach((card, i) => {
+      plane.append(host.image(card, i));
+    });
     return;
   }
 

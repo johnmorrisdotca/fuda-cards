@@ -249,7 +249,10 @@ test("a Card Table keeps its picture limit during a jump and ignores gaps at Fit
       root.querySelector(".prev").click();
       let count = plane.querySelectorAll(".card").length;
       let max = count;
-      const observer = new MutationObserver(() => {});
+      // The records are read with takeRecords below.
+      const observer = new MutationObserver(() => {
+        // Nothing to do as they arrive.
+      });
       observer.observe(plane, { childList: true });
       root.querySelector(".next").click();
       for (const change of observer.takeRecords()) {

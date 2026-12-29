@@ -58,8 +58,7 @@ test("rejects malformed cards and duplicate ids", () => {
 });
 test("checks each supplied id, image and collector field before accepting a list", () => {
   const card = { name: "Hand drawn", image: "./art/blue sky.png" };
-  for (const id of [null, 7, "", "  "])
-    assert.throws(() => parseCollection([card, { ...card, id }]), /Card 2 id/);
+  for (const id of [null, 7, "", "  "]) assert.throws(() => parseCollection([card, { ...card, id }]), /Card 2 id/);
   assert.throws(() => parseCollection([{ ...card, id: "1" }, card]), /Duplicate card id: 1.*card 2/);
   assert.throws(() => parseCollection([Object.assign([], card)]), /Card 1 must be an object/);
   for (const key of ["image", "backImage"])
