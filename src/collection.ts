@@ -187,9 +187,12 @@ export function parseCollection(input: unknown): CollectionCard[] {
     ids.add(id);
     for (const key of ["image", "backImage"] as const) {
       const url = c[key];
-      if (url === undefined) continue;
-      if (typeof url !== "string" || !url.trim() || !URL.canParse(url, "https://example.invalid/"))
-        throw new Error(`Card ${i + 1} ${key} must be a URL.`);
+      if (url === undefined || (key === "backImage" && url === "")) continue;
+      if (typeof url === "string" && url.trim()) {
+        const absolute = /^[a-z][a-z\d+.-]*:/i.test(url.trim().replace(/[\t\n\r]/g, ""));
+        if (URL.canParse(url, absolute ? undefined : "https://example.invalid/")) continue;
+      }
+      throw new Error(`Card ${i + 1} ${key} must be a URL.`);
     }
     if (c.kind !== undefined && !collectionKinds.includes(c.kind as CollectionKind))
       throw new Error(`Card ${i + 1} kind must be "card" or "object".`);

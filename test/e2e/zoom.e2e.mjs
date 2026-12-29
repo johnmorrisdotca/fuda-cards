@@ -229,6 +229,60 @@ test("every collection view zooms, fits, moves and keeps its clicks", async () =
   }
 });
 
+test("a Card Table keeps its picture limit during a jump and ignores gaps at Fit", async () => {
+  const browser = await launch();
+  const server = serve(PORT);
+  try {
+    const { p, problems } = await open(browser, { width: 1280, height: 1600 }, "/demo/collections.html", {
+      reducedMotion: "reduce",
+    });
+    const viewer = p.locator("fuda-collection");
+    const peak = await viewer.evaluate((c) => {
+      const root = c.shadowRoot;
+      const stage = root.querySelector(".stage");
+      stage.style.width = "1100px";
+      stage.style.height = "950px";
+      c.setAttribute("view", "atlas");
+      const image = c.cards[0].image;
+      c.cards = Array.from({ length: 10000 }, (_, i) => ({ name: `Card ${i + 1}`, image }));
+      const plane = root.querySelector(".plane");
+      root.querySelector(".prev").click();
+      let count = plane.querySelectorAll(".card").length;
+      let max = count;
+      const observer = new MutationObserver(() => {});
+      observer.observe(plane, { childList: true });
+      root.querySelector(".next").click();
+      for (const change of observer.takeRecords()) {
+        count += change.addedNodes.length - change.removedNodes.length;
+        max = Math.max(max, count);
+      }
+      observer.disconnect();
+      c.cards = c.cards.slice(0, 169);
+      return max;
+    });
+    assert.ok(peak >= 150 && peak <= 160, `peak picture count: ${peak}`);
+    await pressFit(p);
+    const overview = viewer.locator(".overview");
+    await overview.scrollIntoViewIfNeeded();
+    const gaps = await overview.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      return [
+        { x: box.left + (149 * box.width) / el.offsetWidth, y: box.top + (97 * box.height) / el.offsetHeight },
+        { x: box.left + (70 * box.width) / el.offsetWidth, y: box.top + (204 * box.height) / el.offsetHeight },
+      ];
+    });
+    for (const gap of gaps) {
+      await p.mouse.click(gap.x, gap.y);
+      assert.equal(await component.clicked(p), false, "a gap must not open a card");
+    }
+    assert.deepEqual(problems, []);
+    await p.close();
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
+
 test("a large Card Table keeps a small window of pictures and fits the whole table", async () => {
   const browser = await launch();
   const server = serve(PORT);
@@ -238,6 +292,8 @@ test("a large Card Table keeps a small window of pictures and fits the whole tab
       const viewer = p.locator("fuda-collection");
       const cards = viewer.locator(".plane .card");
       await viewer.evaluate((c) => {
+        // At Fit the phone's default stage makes each slot narrower than one pixel.
+        c.style.setProperty("--fuda-stage-height", "250px");
         c.setAttribute("view", "atlas");
         const image = c.cards[0].image;
         c.cards = Array.from({ length: 10003 }, (_, i) => ({ name: `Card ${i + 1}`, image }));
@@ -309,7 +365,7 @@ test("a large Card Table keeps a small window of pictures and fits the whole tab
       await overview.scrollIntoViewIfNeeded();
       const box = await overview.boundingBox();
       // The centre of slot 5000 in a 101-column table with 100 rows.
-      await p.mouse.click(box.x + box.width / 2, box.y + (box.height * 49.5) / 100);
+      await p.mouse.click(Math.round(box.x + box.width / 2), Math.round(box.y + (box.height * 49.5) / 100));
       assert.equal(await viewer.locator("dialog p").textContent(), "Card 5000");
       await component.dismiss(p);
       await overview.press("Enter");
@@ -320,13 +376,38 @@ test("a large Card Table keeps a small window of pictures and fits the whole tab
         bar.set({ zoom: bar.controller.startZoom });
       });
       await p.emulateMedia({ reducedMotion: "no-preference" });
-      await component.advance(p);
+      const coverage = await viewer.evaluate(async (c) => {
+        const root = c.shadowRoot;
+        root.querySelector(".next").click();
+        const [glide] = root.querySelector(".v").getAnimations();
+        glide.playbackRate = 0;
+        glide.currentTime = glide.effect.getComputedTiming().duration / 2;
+        await new Promise(requestAnimationFrame);
+        const stage = root.querySelector(".stage").getBoundingClientRect();
+        let area = 0;
+        for (const card of root.querySelectorAll(".plane .card")) {
+          const box = card.getBoundingClientRect();
+          const width = Math.min(stage.right, box.right) - Math.max(stage.left, box.left);
+          const height = Math.min(stage.bottom, box.bottom) - Math.max(stage.top, box.top);
+          if (width > 0 && height > 0) area += width * height;
+        }
+        glide.playbackRate = 1;
+        glide.finish();
+        return area / (stage.width * stage.height);
+      });
+      assert.ok(coverage > 0.5, `${device}: pictures cover ${coverage} of the stage mid-glide`);
       await p.waitForFunction(() => {
         const root = document.querySelector("fuda-collection").shadowRoot;
         return root.querySelector('.plane [data-i="0"]') && !root.querySelector(".v").getAnimations().length;
       });
       await checkWindow();
       assert.equal(await cards.first().getAttribute("data-i"), "0");
+      await cards.first().focus();
+      await p.keyboard.press("0");
+      assert.equal(await viewer.evaluate((c) => c.shadowRoot.activeElement?.className), "overview");
+      await p.keyboard.press("Enter");
+      assert.equal(await viewer.locator("dialog p").textContent(), "Card 1");
+      await component.dismiss(p);
       await viewer.evaluate((c) => {
         c.cards = [];
       });

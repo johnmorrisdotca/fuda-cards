@@ -382,3 +382,5 @@
 - Added a bounded window of pictures, a whole-table overview and cleanup for live views. Inspection now shows collector details and keeps objects face up. Imports check ids, image URLs and metadata before replacing the list.
 - Added tests for a 10,003-item table, custom pictures, rejected imports and inspection in both languages. Run the checks and browser tests on the test machine. This stage was limited to reading and editing.
 - Custom designs use the existing image and live scene fields. Per-item frame settings need a format decision.
+- Fit now keeps keyboard focus on the overview. Taps between slots leave inspection closed. The table removes old pictures before adding new ones. Imports check explicit URLs on their own and treat an empty back as omitted.
+- Added checks for the peak picture count, the middle of a glide, keyboard focus, gaps and image URLs. The browser and import checks await a run.

@@ -41,7 +41,9 @@ test("checks each supplied id, image and collector field before accepting a list
   assert.throws(() => parseCollection([{ ...card, id: "1" }, card]), /Duplicate card id: 1.*card 2/);
   assert.throws(() => parseCollection([Object.assign([], card)]), /Card 1 must be an object/);
   for (const key of ["image", "backImage"])
-    assert.throws(() => parseCollection([card, { ...card, [key]: "https://[" }]), new RegExp(`Card 2 ${key}`));
+    for (const url of ["https://[", "https:", " HTTP: "])
+      assert.throws(() => parseCollection([card, { ...card, [key]: url }]), new RegExp(`Card 2 ${key}`));
+  assert.deepEqual(parseCollection([{ ...card, backImage: "" }]), [{ ...card, id: "0" }]);
   assert.throws(() => parseCollection([{ ...card, backImage: " " }]), /backImage/);
   for (const metadata of [null, [], new Date(), { year: -1 }, { quantity: Infinity }, { notes: false }])
     assert.throws(() => parseCollection([card, { ...card, metadata }]), /Card 2 metadata/);

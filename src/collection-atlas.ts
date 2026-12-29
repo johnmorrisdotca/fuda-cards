@@ -45,7 +45,7 @@ export function renderAtlas(host: CollectionHost, view: HTMLElement, updateLive:
     const rect = plane.getBoundingClientRect();
     const x = ((event.clientX - rect.left) * plane.offsetWidth) / rect.width;
     const y = ((event.clientY - rect.top) * plane.offsetHeight) / rect.height;
-    pressed = Math.floor(y / stepY) * cols + Math.floor(x / stepX);
+    pressed = x % stepX >= width || y % stepY >= height ? -1 : Math.floor(y / stepY) * cols + Math.floor(x / stepX);
   };
   overview.onclick = () => {
     const card = host.data[pressed ?? host.index];
@@ -74,24 +74,29 @@ export function renderAtlas(host: CollectionHost, view: HTMLElement, updateLive:
     if ((right - left) * (end - top) > limit) {
       overview.setAttribute("aria-label", `Inspect ${host.data[host.index].name}`);
       if (!overview.parentElement) {
+        const focused = plane.contains(host.root.activeElement);
         plane.replaceChildren(overview);
+        if (focused) overview.focus({ preventScroll: true });
         updateLive();
       }
       return;
     }
     overview.remove();
-    let next = plane.firstElementChild as HTMLElement | null;
     let changed = false;
+    // Clear the old corner first so even a jump between disjoint windows stays under the limit.
+    for (const card of plane.querySelectorAll<HTMLElement>(".card")) {
+      const i = Number(card.dataset.i);
+      const row = Math.floor(i / cols);
+      const col = i % cols;
+      if (row >= top && row < end && col >= left && col < right) continue;
+      card.remove();
+      changed = true;
+    }
+    let next = plane.firstElementChild as HTMLElement | null;
     for (let row = top; row < end; row++) {
       for (let col = left; col < right; col++) {
         const i = row * cols + col;
         if (i >= count) break;
-        while (next && Number(next.dataset.i) < i) {
-          const old = next;
-          next = next.nextElementSibling as HTMLElement | null;
-          old.remove();
-          changed = true;
-        }
         if (next && Number(next.dataset.i) === i) {
           next = next.nextElementSibling as HTMLElement | null;
           continue;
@@ -102,12 +107,6 @@ export function renderAtlas(host: CollectionHost, view: HTMLElement, updateLive:
         plane.insertBefore(card, next);
         changed = true;
       }
-    }
-    while (next) {
-      const old = next;
-      next = next.nextElementSibling as HTMLElement | null;
-      old.remove();
-      changed = true;
     }
     if (changed) updateLive();
   };
