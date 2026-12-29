@@ -98,7 +98,7 @@ function drawPreview() {
   if (maker === "card") {
     const art = document.createElement("img");
     art.alt = "";
-    art.src = picture(2);
+    art.src = "assets/falcon-heavy-preview.jpg";
     element.append(art);
   } else element.cards = SAMPLE;
   stage.replaceChildren(element);
