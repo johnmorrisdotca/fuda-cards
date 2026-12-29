@@ -1,5 +1,6 @@
 import { BINDER_CSS } from "./binder.js";
 import { CHOICE_CSS, CHOICE_VARS } from "./choice.js";
+import { DIALOG_CSS } from "./collection-dialog-styles.js";
 
 // The collection's stylesheet, one rule to a line (or one declaration to a line), in the order it cascades: the shell and its
 // buttons, the row of display choices, the stage and the flat displays, the deck's piles and fan, then the dialog and the small screens.
@@ -462,56 +463,6 @@ const DECK_CSS = `
 .card.flat .turn { transform: rotateY(calc(var(--fuda-yaw,0) * -1deg)) rotateX(calc(var(--fuda-tilt,0) * -1deg)); }
 .ghost { pointer-events: none; }
 `;
-/** The card detail dialog, the empty state and the small-screen and reduced-motion rules. */
-const DIALOG_CSS = `
-dialog {
-  color: var(--fc-text);
-  background: var(--fc-dialog);
-  border: 1px solid var(--fc-btn-border);
-  border-radius: 1rem;
-  text-align: center;
-  max-width: 95vw;
-  max-height: 95vh;
-  overflow-wrap: anywhere;
-}
-dialog::backdrop { background: #000c; }
-.scene { position: relative; width: min(80vw,500px); margin: 0 auto; }
-.scene .detail { width: 100%; }
-dialog dl {
-  display: grid;
-  grid-template-columns: max-content minmax(0,1fr);
-  gap: .4rem 1rem;
-  text-align: start;
-  max-width: 80vw;
-}
-dialog dt { font-weight: bold; }
-dialog dd { margin: 0; white-space: pre-wrap; }
-.detail {
-  display: block;
-  height: min(70vh,600px);
-  max-width: 80vw;
-  object-fit: contain;
-  margin: 1rem auto;
-}
-.empty {
-  text-align: center;
-  padding: 3rem;
-}
-@media (max-width:600px) {
-  .stage { height: var(--fuda-stage-height,clamp(220px,calc(100svh - 570px),620px)); }
-}
-@media (max-width:500px) {
-  .opts { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .opts .speed { grid-column: 1/-1; }
-  .v.deck { --gap: 28px; }
-  .shell { padding: .7rem; }
-  .v.deck { --w: 150px; }
-}
-@media (prefers-reduced-motion:reduce) {
-  * { transition: none!important; }
-}
-`;
-
 /** The stylesheet of \`<fuda-collection>\`'s shadow root. */
 export const COLLECTION_CSS = [SHELL_CSS, CHOICE_CSS, BINDER_CSS, PICKER_CSS, DISPLAYS_CSS, DECK_CSS, DIALOG_CSS].join(
   "\n",
