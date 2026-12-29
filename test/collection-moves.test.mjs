@@ -18,7 +18,9 @@ const node = (extra = {}) => {
     classList: {
       add: (...names) => {
         for (const name of names) self.classes.add(name);
-      }, contains: (name) => self.classes.has(name) },
+      },
+      contains: (name) => self.classes.has(name),
+    },
     append: (...items) => self.children.push(...items),
     add: (option) => {
       self.children.push(option);
@@ -84,7 +86,16 @@ test("the case controls choose a grid and keep the first card of its page", () =
 });
 
 test("the case draws one shelf a row and only the cards of the page", () => {
-  const values = { gap: "18", rise: "180", overlap: "0", angle: "12", lid: "glass", frame: "wood", light: "warm", holder: "plain" };
+  const values = {
+    gap: "18",
+    rise: "180",
+    overlap: "0",
+    angle: "12",
+    lid: "glass",
+    frame: "wood",
+    light: "warm",
+    holder: "plain",
+  };
   const host = {
     index: 4,
     data: Array(7).fill({}),
@@ -103,7 +114,8 @@ test("the case draws one shelf a row and only the cards of the page", () => {
   assert.ok(view.classes.has("case"));
 });
 
-const card = (i, left) => node({ dataset: { i }, getBoundingClientRect: () => ({ left, top: 0, width: 100, height: 140 }) });
+const card = (i, left) =>
+  node({ dataset: { i }, getBoundingClientRect: () => ({ left, top: 0, width: 100, height: 140 }) });
 
 test("a move glides what stays, brings in what comes and lets what goes leave", async () => {
   const stays = card("1", 0);
