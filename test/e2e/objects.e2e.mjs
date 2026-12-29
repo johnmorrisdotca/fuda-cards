@@ -199,7 +199,7 @@ test("a JSON import shows custom pictures and details and keeps the list on a ba
       c.lang = "ja";
     });
     await viewer.locator('[data-i="0"]').click();
-    assert.deepEqual(await dialog.locator("dt").allTextContents(), ["年", "番号", "メモ"]);
+    assert.deepEqual(await dialog.locator("dt").allTextContents(), ["発売年", "番号", "メモ"]);
     await viewer.evaluate((c) => {
       c.cards = [];
     });

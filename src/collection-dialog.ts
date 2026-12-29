@@ -3,11 +3,11 @@ import type { CollectionHost } from "./collection-host.js";
 
 const labels = {
   set: ["Set", "セット"],
-  year: ["Year", "年"],
+  year: ["Year", "発売年"],
   number: ["Number", "番号"],
   edition: ["Edition", "版"],
   condition: ["Condition", "状態"],
-  grade: ["Grade", "評価"],
+  grade: ["Grade", "グレード"],
   quantity: ["Quantity", "数量"],
   notes: ["Notes", "メモ"],
 } as const;

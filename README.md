@@ -304,7 +304,7 @@ The display choices are a radio group with arrow keys. Use Enter or Space to ins
 - **Images are yours.** Fuda hosts none; a missing image or failed request is reported in the demo's page.
   <br>**画像は利用者のものです。** Fudaは画像を配信しません。画像が見つからない場合や取得に失敗した場合は、デモのページに表示します。
 - Scanned-card import, collection-wide filters, editing, large-collection support in the wall and story views and assistive-technology testing are on the roadmap. [Feature roadmap](docs/feature-roadmap.md)
-  <br>スキャンしたカードの取り込み、コレクション全体の絞り込み、編集、壁とストーリー表示での大きなコレクションへの対応、支援技術でのテストを予定しています。[機能ロードマップ](docs/feature-roadmap.md)
+  <br>スキャンしたカードの取り込み、コレクション全体の絞り込み、編集、ギャラリーと縦スクロールの表示での大きなコレクションへの対応、支援技術でのテストを予定しています。[機能ロードマップ](docs/feature-roadmap.md)
 
 ## Browser and runtime support / 対応ブラウザーと実行環境
 
