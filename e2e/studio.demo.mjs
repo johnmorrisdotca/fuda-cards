@@ -54,10 +54,16 @@ const mainDemos = [
     path: "/demo/collections-component.html?view=binder&theme=light",
     ready: (page) => expect(page.locator("fuda-collection .book")).toBeVisible(),
   },
+  {
+    name: "packs",
+    path: "/demo/packs.html?theme=light",
+    ready: (page) => expect(page.locator('#table[data-state="open"] fuda-card[aria-current] .art.ready')).toBeVisible(),
+  },
 ];
 
 for (const { name, path, ready } of mainDemos) {
   test(`${name} meets automated WCAG A and AA checks`, async ({ page }) => {
+    if (name === "packs") await page.emulateMedia({ reducedMotion: "reduce" });
     await offline(page);
     const errors = await open(page, path);
     await ready(page);
@@ -78,6 +84,7 @@ for (const { name, path, ready } of mainDemos) {
     expect(errors).toEqual([]);
   });
 
+  if (name === "packs") continue;
   test(`${name} matches its screenshot`, async ({ page }, testInfo) => {
     test.skip(
       testInfo.project.name !== "chromium-desk" || process.platform !== "linux" || process.arch !== "x64",

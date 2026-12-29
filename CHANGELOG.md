@@ -13,6 +13,10 @@
 - 動きをオフにしても、縦スクロールとギャラリーで前後のカードに移動できます。 / Previous and Next bring the selected card into view in the story and gallery with animation off.
 - 縦スクロールとギャラリーでは、長い列の最後まで移動でき、カードを読み直しても選んだカードが見えます。 / Story and wall navigation reach the last card in a long strip and keep the selected card in view when the cards reload.
 - 展示ケースで3D表示を外すと、開いているカードに静止画が戻ります。 / Removing live 3D restores the still image in an open case detail.
+## [0.14.0] - 2026-12-28
+
+- カードのパックのデモでは、パックが自動で開き、カードが1枚ずつ配られて、山や扇の形に並びます。動きを減らす設定では、すべてのカードがすぐに表示されます。 / The card pack demo opens each pack automatically and deals the cards one by one into a stack or fan. With reduced motion, all cards appear at once.
+- 動きを減らす設定で、カードの絵がふわっと現れないようにしました。 / With reduced motion, card art and the Animate button no longer fade.
 
 ## 0.13.2 - 2026-12-28
 

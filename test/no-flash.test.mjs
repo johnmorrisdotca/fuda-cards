@@ -17,6 +17,7 @@ test("every demo page that uses a fuda element carries the line in its head befo
     "demo/collections.html",
     "demo/collections-component.html",
     "demo/live-3d.html",
+    "demo/packs.html",
     "demo/embed.html",
     "demo/collection-embed.html",
   ];
@@ -38,4 +39,8 @@ test("the element keeps the art invisible until the card is laid out and its ima
   assert.match(css, /\.art ::slotted\(\*\) \{[^}]*opacity: 0/);
   assert.match(css, /\.art\.ready ::slotted\(\*\) \{ opacity: 1; \}/);
   assert.match(css, /prefers-reduced-motion: reduce\) \{[^@]*\.art ::slotted\(\*\) \{ transition: none; \}/);
+  assert.ok(
+    css.indexOf("transition: opacity 0.35s") < css.indexOf(".art ::slotted(*) { transition: none; }"),
+    "reduced motion must come after",
+  );
 });

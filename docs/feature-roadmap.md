@@ -14,6 +14,7 @@ Status key: [x] implemented at prototype level; [~] partial, requires further wo
 - [~] Focused image preview, configurable pan direction, duration, looping, auto-start, tap-to-animate and `autoplay="focus"` (the card in focus only; icon-only 48 px button; 0.3.0), reduced motion. Verify browser behavior and handle non-image content.
 - [~] Live 3D in cards, one card at a time on one context (MODULES-55): `live-3d` module, budgets enforced, `demo/live-3d.html` (headless Chromium in software only; no real GPU, phone or Safari yet).
 - [~] The live 3D demo puts Uchusen Rockets in framed cards and a binder. The Hako Devices demo entries still use still drawings. Interactive device integration and real-device testing remain open.
+- [~] Card packs (MODULES-54). The demo opens three generic wrappers and deals sample cards into a stack or fan. One card can show live 3D. Reduced motion shows the full pack at once. Browser checks and confirmation of the two baseball references are pending.
 - [~] Period designs. The card element guide shows original narrow faces sized from two documented baseball cards. More periods, dedicated backs, metadata layouts and finishes remain open.
 - [ ] Configurable visual presentation, card dimensions, colour and finishes; keyboard, touch and reduced-motion support.
 

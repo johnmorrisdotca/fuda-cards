@@ -367,6 +367,15 @@
 - The first Linux x64 Chromium element pass recorded 82 passes and one CI-only WebKit skip. The back-face pixel comparison differed at desktop yaw 260, and the combined slow-network capture reached the five-minute browser limit. The pair now waits for artwork and fonts and shares an identical crop. The back-face test passed a focused Linux ARM64 run. Each slow-network viewport now gets a separate browser with the same lifetime limit and page coverage.
 - Verified all 85 local Chromium element cases on port 8070 across the x64 suite and ARM64 rechecks. The back-face comparison passed, and both slow-network viewports passed all 14 scenes without exposing pixels outside the cards. All 18 live 3D freeze cases passed on both architectures. The x64 demo run on port 8071 passed all 24 applicable Chromium cases, including three screenshot comparisons and the axe scans. WebKit remains a CI check.
 
+## 2026-12-28 — Card packs (MODULES-54)
+
+- Added a bilingual demo with wax paper, silver film and foil wrappers. The flap lifts and the cards come out in order. The viewer can skip or replay the deal, change the layout and select a card with the pointer or arrow keys.
+- The demo uses the existing stack spacing and shared 3D view. Each sample card has a still image. Only the selected card can go live. Reduced motion shows all the cards at once and keeps them still.
+- Each pack links to its count source. The booster includes the Energy card described in the materials guide. Check the two baseball references against the original listings before release.
+- Added tests for counts, layout, order, replay, motion settings and focus changes. This stage was offline. The build and tests remain for the next check.
+- Corrected the stack spacing to use card width and moved the test click onto the exposed part of card 01. Added a check for the height of the rendered stack. The full diff passed the whitespace check. The browser tests still need a run.
+- GitHub's browser run failed three pack tests. The fade of card art and the Animate button still ran with reduced motion, because a later rule overrode the one that turns it off. The other two were test faults: a rounding difference between CSS delays, and a click above the rotated first card. All five pack tests and eight pile tests then passed in the Playwright image in software.
+
 ## 2026-12-28 — Collection displays
 
 - MODULES-28 adds stepped shelves, ten case settings and live inspection with the shared card viewer. The page size still limits the last row when the host supplies a partial grid.

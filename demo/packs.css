@@ -1,0 +1,177 @@
+.pack-controls {
+  justify-content: center;
+  margin-block: 0.5rem;
+  --control-height: 48px;
+}
+
+#pack {
+  width: auto;
+  max-width: 100%;
+  min-height: 48px;
+}
+
+#status {
+  width: min(100%, 17rem);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+#table {
+  container-type: inline-size;
+  max-width: 840px;
+  margin-inline: auto;
+  padding: 0;
+  aspect-ratio: 1.74;
+  isolation: isolate;
+  --card: 25cqw;
+}
+
+#table fuda-card {
+  position: absolute;
+  width: var(--card);
+  left: 68%;
+  top: 52%;
+  z-index: calc(var(--order) + 3);
+  transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--angle));
+  cursor: pointer;
+}
+
+#table fuda-card[aria-current] {
+  z-index: 100;
+}
+
+#table fuda-card:focus-visible {
+  outline: 3px solid var(--felt-ink);
+  outline-offset: 3px;
+}
+
+#table[data-state="opening"] fuda-card {
+  --step: 480ms;
+  pointer-events: none;
+  animation: deal var(--step) ease-in-out backwards;
+  animation-delay: calc(550ms + var(--order) * var(--step));
+}
+
+#wrapper {
+  position: absolute;
+  left: 18%;
+  top: 57%;
+  z-index: 2;
+  width: 28cqw;
+  height: 39cqw;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  background: var(--skin);
+  border-radius: 1cqw;
+  box-shadow:
+    inset 0 0 0 1px #fff4,
+    inset 0 -1cqw 1.5cqw #0003,
+    0 1.6cqw 2cqw #0005;
+  perspective: 60cqw;
+  pointer-events: none;
+}
+
+#wrapper::before,
+#wrapper::after,
+.flap {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 3.5cqw;
+  background: var(--seal);
+}
+
+#wrapper::before {
+  bottom: 0;
+  border-radius: 0 0 0.8cqw 0.8cqw;
+  box-shadow: 0 -1px 0 #0003;
+}
+
+#wrapper::after {
+  top: 0;
+  height: 1.4cqw;
+  border-radius: 50%;
+  background: linear-gradient(#141318, #4a4341 55%, #18161b);
+  box-shadow: 0 1px 0 #fff7;
+}
+
+.flap {
+  bottom: 98%;
+  transform-origin: bottom;
+  transform: rotateX(55deg);
+  border-radius: 0.6cqw 0.6cqw 0 0;
+}
+
+#table[data-wrapper="wax"] {
+  --skin:
+    linear-gradient(115deg, transparent 64%, #ab815829 64.5%, transparent 66%),
+    linear-gradient(63deg, transparent 18%, #fff8 18.4%, transparent 19%),
+    repeating-linear-gradient(17deg, #7854270a 0 1px, transparent 1px 4px),
+    linear-gradient(95deg, #b28b5f, #f5e1b6 6%, #ecd4a9 70%, #fff1d3 94%, #b49066);
+  --seal: linear-gradient(160deg, #f4e0b9 48%, #b9976b 50%, #e8ca95 52%);
+}
+
+#table[data-wrapper="film"] {
+  --skin:
+    linear-gradient(123deg, transparent 35%, #fff8 38%, transparent 46%),
+    linear-gradient(96deg, #667887, #d4dce1 8%, #8497a4 23%, #fff 47%, #98aab5 81%, #e6ebef 93%, #52616c);
+  --seal: repeating-linear-gradient(0deg, #7c8892, #e8edf0 0.5cqw, #919da8 0.8cqw);
+}
+
+#table[data-wrapper="foil"] {
+  --skin:
+    linear-gradient(135deg, transparent 30%, #fffc 32%, transparent 35%),
+    linear-gradient(120deg, #102d44, #3993a8 28%, #a1dbdb 36%, #164863 58%, #42788e 73%, #d1edf0 84%, #19435a);
+  --seal: repeating-linear-gradient(90deg, #234459, #b4d8e2 0.36cqw, #39667c 0.6cqw);
+}
+
+#table[data-state="opening"] #wrapper {
+  animation: open-pack 550ms ease-out;
+}
+
+#table[data-state="opening"] .flap {
+  animation: lift 550ms ease-out;
+}
+
+@keyframes open-pack {
+  from {
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes lift {
+  0%,
+  60% {
+    transform: rotateX(180deg);
+  }
+}
+
+@keyframes deal {
+  0%,
+  12% {
+    opacity: 0;
+    z-index: 1;
+    left: 18%;
+    top: 57%;
+    transform: translate(-50%, -50%) rotate(-4deg);
+  }
+  38% {
+    opacity: 1;
+    z-index: 1;
+    left: 18%;
+    top: 36%;
+    transform: translate(-50%, -50%) rotate(-4deg);
+  }
+  62% {
+    z-index: 99;
+    left: 43%;
+    top: 36%;
+    transform: translate(-50%, -50%) rotate(6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #table[data-state="opening"] :is(#wrapper, .flap, fuda-card) {
+    animation: none;
+  }
+}
